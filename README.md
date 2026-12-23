@@ -47,13 +47,15 @@ To change things later, tap **More** on the first screen, then hold down the **H
 
 <br clear="both">
 
-## The four games
+## The five games
 
-<img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a button for each of the four games and Luke waving">
+<img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a button for each of the five games and Luke waving">
 
-There are four buttons, one for each game: **Find the word**, **Sound train**, **Say the word** and **Find the sentence**. They go roughly from easiest to hardest, so start at the top.
+There are five buttons, one for each game: **Find the word**, **Sound train**, **Say the word**, **Build the word** and **Find the sentence**. They go roughly from easiest to hardest, so start at the top.
 
 **What helps first:** knowing the sound most letters make, such as "mmm" for m. If your child isn't there yet, sing the sounds together for a while, then come back.
+
+**Games marked "Experimental"** use my letter sounds, which are still being improved.
 
 **After ten words** I park the trucks and say "All done! Great driving!" That makes it easier to put the phone down. You can tap **Keep playing**, or turn this off in Settings, under **Games**.
 
@@ -94,7 +96,17 @@ A truck rolls in with a word on it. Your child says it out loud, and the truck d
 
 A Bluetooth selfie remote usually works as the volume up button, so you can sit back and look innocent.
 
-### 4. Find the sentence
+### 4. Build the word
+
+<img src="docs/img/game-build.png" width="420" alt="A train with room for three cars, one of them filled, and two loose cars below">
+
+I say a word, and your child drags the cars onto the train to make it. Each car says its sound as it hooks on. When the train is full, I join the sounds, and off it goes.
+
+- **A car in the wrong place just rolls back.** After two of those, the car that fits starts to hop.
+- **Tap a car** to hear its sound. The yellow button says the word again.
+- **More cars to pick from** appear as it gets easier.
+
+### 5. Find the sentence
 
 <img src="docs/img/game-sentences.png" width="420" alt="Three trains, each carrying a short sentence with one word on each car">
 
@@ -108,6 +120,7 @@ Tap **More** on the first screen.
 
 - **Find the letter.** I make a sound, such as "mmm". Your child taps the truck with that letter.
 - **Say the letter.** Your child sees a letter and says its sound. It works like Say the word: you open the road, and you secretly make the truck go.
+- Both letter games are marked "Experimental" for now.
 - **Letter pairs.** Switch this on to add **sh**, **ch** and **th**, and later ee, oo and more.
 - **How it's going.** Hold this button for one second. It shows which words your child knows, which sounds get mixed up, and one thing to try together away from the screen. It's a guess from taps, not a test, and it stays on your phone.
 - **Settings** live here too.
