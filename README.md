@@ -46,9 +46,9 @@ To change things later, hold down the **Hold for settings** button for one secon
 
 ## The three games
 
-<img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a big play button and Luke waving">
+<img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a button for each of the three games and Luke waving">
 
-The big truck is the first game. The two small ones below it are the others. The one with a speech bubble is **Say the word**, and the long one is **Find the sentence**.
+There are three buttons, one for each game: **Find the word**, **Find the sentence** and **Say the word**. Start with the first one.
 
 <br clear="both">
 
@@ -74,8 +74,8 @@ This one needs you, and it has a secret.
 
 A truck rolls in with a word on it. Your child says it out loud, and the truck drives off as if it heard them. **Really, it's you, pressing a volume button.**
 
-- **To start,** touch and hold the big padlock symbol on the screen for two seconds. Until you do, the road is closed and I'm busy digging, so your child won't get stuck if they open it alone.
-- **Volume up:** they said it! The truck goes. Press it again for the next word.
+- **To start,** touch and hold the big padlock symbol on the screen for two seconds. It fills up green, then opens. A card reminds you which button does what. Until then, the road is closed and I'm busy digging, so your child won't get stuck if they open it alone.
+- **Volume up:** they said it! The truck goes, and a picture appears. Press volume up again for the next word.
 - **Volume down:** I sound the word out to help.
 
 A Bluetooth selfie remote usually works as the volume up button, so you can sit back and look innocent.
@@ -85,7 +85,7 @@ A Bluetooth selfie remote usually works as the volume up button, so you can sit 
 The game comes with trucks and tools. There are ten more sets to add: farm animals, zoo animals, bugs and garden, food, clothes, my body, at home, things that go, sky and weather, and sea animals.
 
 1. Hold the **Hold for settings** button, then tap **Word sets**.
-2. Tap **See more sets**, then **Add** next to the ones you like.
+2. Tap **See more sets**, then **Add** next to the ones you like, or **Add them all**.
 3. Use the switches to choose which sets to play. Mix as many as you want.
 
 You need the internet to add a set. After that, it works without it.
