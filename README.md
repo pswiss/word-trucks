@@ -55,7 +55,7 @@ There are five buttons, one for each game: **Find the word**, **Sound train**, *
 
 **What helps first:** knowing the sound most letters make, such as "mmm" for m. If your child isn't there yet, sing the sounds together for a while, then come back.
 
-**Games marked "Experimental"** use my letter sounds, which are still being improved.
+**Games marked "Experimental"** are new, and their letter sounds are still being improved.
 
 **After ten words** I park the trucks and say "All done! Great driving!" That makes it easier to put the phone down. You can tap **Keep playing**, or turn this off in Settings, under **Games**.
 

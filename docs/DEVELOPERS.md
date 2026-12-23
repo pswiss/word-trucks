@@ -33,7 +33,7 @@ If you copy this project, change the library address in `game/index.html` (`LIB`
 
 ## Sound train
 
-`game/sounds.js` has every sound and syllable clip, and says how each word is split over the cars. The clips were cut from the word recordings by the scripts in `tools/media/sounds/`. Only words listed there appear in that game, whichever sets are switched on.
+`game/sounds.js` has every sound and syllable clip, and says how each word is split over the cars. The letter sounds are from Buzzphonics, and the syllables were made with Luke's voice. The scripts are in `tools/media/sounds/`: `soundset.py` picks the letter sounds and `pack2.py` writes the file. Only words listed there appear in that game, whichever sets are switched on.
 
 ## Adding a word set
 

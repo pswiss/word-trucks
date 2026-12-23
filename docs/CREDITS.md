@@ -37,7 +37,8 @@ These are from Wikimedia Commons. Each was resized. The photos marked CC BY-SA s
 ## Words and voices
 
 - The word lists and sentences are CC0.
-- The recordings were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache 2.0 text-to-speech model, and are released under CC0. The engine and horn sounds were made in code, and are CC0 too.
+- The single letter sounds, such as "m" and "sh", come from [Buzzphonics](https://github.com/hellodeborahuk/buzzphonics), copyright 2022 Debbie Dann, under the [MIT License](../licenses/Buzzphonics-MIT.txt). They were trimmed and set to one loudness.
+- All other recordings were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache 2.0 text-to-speech model, and are released under CC0. The engine and horn sounds were made in code, and are CC0 too.
 - The title music was written for this game and made in code. It is CC0.
 
 - The voice inside the app is the same model, in `game/voice/`: the 8-bit version from [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), cut into parts and otherwise unchanged, under the [Apache License 2.0](../licenses/Apache-2.0.txt). `game/voice/luke.bin` is part of its `am_fenrir` voice.
