@@ -1,6 +1,7 @@
 package com.truckwords.game;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -97,7 +98,8 @@ public class Main extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return true;
+                // the page may load itself again, and go nowhere else
+                return !r.getUrl().toString().startsWith(ORIGIN);
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -220,6 +222,23 @@ public class Main extends Activity {
                 public void run() {
                     ClipboardManager c = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                     c.setPrimaryClip(ClipData.newPlainText("Word set request", t));
+                }
+            });
+        }
+
+        /** Erases everything the app has stored, as "Clear storage" in the phone's settings does. Android then closes the app. */
+        @JavascriptInterface
+        public boolean erase() {
+            ActivityManager m = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            return m != null && m.clearApplicationUserData();
+        }
+
+        @JavascriptInterface
+        public void restart() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    startAgain();
                 }
             });
         }

@@ -119,7 +119,7 @@ Yes. Your child's name and progress stay on your phone. The app goes online only
 
 ## Starting fresh
 
-To hand the game to another child, or just begin again, go to Settings, then **Help**, and tap **Erase everything**. I'll list what goes and ask you once more. After that, the app is as good as new.
+To hand the game to another child, or just begin again, go to Settings, then **Help**, and tap **Erase everything**. I'll list what goes and ask you once more. The app then closes. Open it again, and it's as good as new.
 
 ## Something isn't working?
 
