@@ -32,11 +32,11 @@ These are from Wikimedia Commons. Each was resized. The photos marked CC BY-SA s
 ## Drawings
 
 - Luke the mole, the trucks, the trains, the scenery and the tool drawings were made for this game. They are released into the public domain under [CC0 1.0](../licenses/CC0-1.0.txt).
-- The pictures for the built-in sentences, for the words in, on, man, gas and fix, and for all the extra word sets use [Noto Emoji](https://github.com/googlefonts/noto-emoji), copyright Google LLC, under the [Apache License 2.0](../licenses/Apache-2.0.txt). The emoji were placed on backgrounds, resized and saved as JPEG. The backgrounds and layouts are CC0.
+- The pictures for the built-in phrases, for the words in, on, man, gas and fix, and for all the extra word sets use [Noto Emoji](https://github.com/googlefonts/noto-emoji), copyright Google LLC, under the [Apache License 2.0](../licenses/Apache-2.0.txt). The emoji were placed on backgrounds, resized and saved as JPEG. The backgrounds and layouts are CC0.
 
 ## Words and voices
 
-- The word lists and sentences are CC0.
+- The word lists and phrases are CC0.
 - The single letter sounds, such as "m" and "sh", come from [Buzzphonics](https://github.com/hellodeborahuk/buzzphonics), copyright 2022 Debbie Dann, under the [MIT License](../licenses/Buzzphonics-MIT.txt). They were trimmed and set to one loudness. Only "ar" is Luke's own.
 - All other recordings were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache 2.0 text-to-speech model, and are released under CC0. The engine and horn sounds were made in code, and are CC0 too.
 - The title music was written for this game and made in code. It is CC0.

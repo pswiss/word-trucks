@@ -51,7 +51,7 @@ To change things later, tap **More** on the first screen, then hold down the **H
 
 <img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a button for each of the five games and Luke waving">
 
-There are five buttons, one for each game: **Find the word**, **Sound train**, **Say the word**, **Build the word** and **Find the sentence**. They go roughly from easiest to hardest, so start at the top.
+There are five buttons, one for each game: **Find the word**, **Sound train**, **Say the word**, **Build the word** and **Find the phrase**. They go roughly from easiest to hardest, so start at the top.
 
 **What helps first:** knowing the sound most letters make, such as "mmm" for m. If your child isn't there yet, sing the sounds together for a while, then come back.
 
@@ -106,11 +106,11 @@ I say a word, and your child drags the cars onto the train to make it. Each car 
 - **Tap a car** to hear its sound. The yellow button says the word again.
 - **More cars to pick from** appear as it gets easier.
 
-### 5. Find the sentence
+### 5. Find the phrase
 
-<img src="docs/img/game-sentences.png" width="420" alt="Three trains, each carrying a short sentence with one word on each car">
+<img src="docs/img/game-sentences.png" width="420" alt="Three trains, each carrying a short phrase with one word on each car">
 
-The same idea, with a short sentence. Each car carries one word.
+The same idea, with a short phrase. Each car carries one word.
 
 ## The More page
 

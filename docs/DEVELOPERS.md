@@ -51,11 +51,11 @@ Put a JSON file in `sets/`, using lowercase letters, digits and hyphens in its n
 }
 ```
 
-- `word`: one word of 2 to 12 letters, or a sentence of 3 to 7 words. Letters only.
+- `word`: one word of 2 to 12 letters, or a phrase of 3 to 7 words. Letters only.
 - `emoji`: used for the picture if there is no `img`.
 - `img`: a JPEG, PNG or WebP picture, about 900 pixels wide.
 - `say` and `slow`: the word at normal speed, and slowly. `sec` is the length of `slow` in seconds. Without them, Luke records the words on the device. If that fails, the device's own voice is used.
-- `voices`: recordings of other words that appear in the sentences.
+- `voices`: recordings of other words that appear in the phrases.
 
 Only add pictures and recordings that are free to share, and credit them in [CREDITS.md](CREDITS.md).
 
