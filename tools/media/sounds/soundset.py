@@ -21,6 +21,7 @@ def shift(a,r=.82):
 def buzz(k):return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",Bz+k+".m4a","-af","highpass=f=100,highpass=f=100","-ac","1","-ar","24000","-f","f32le","-"],capture_output=True).stdout,"float32").astype("float64")
 VOW=dict(ee="ˈi.",oo="ˈu.",oa="ˈO.",ai="ˈA.",ar="ˈɑɹ.",ow="ˈW.");VOW["or"]="ˈɔɹ."
 for k in "a b k d e f g h i j l m n o p qu r s t u v w x y z sh ch th ee oo oa ai ar or ow".split():
+    if k=="ar" and SET=="3":continue # Luke says this one: see ar.py
     if SET=="3":a=buzz({"k":"c","oo":"ooo"}.get(k,k));src="buzz"
     elif k in("sh","ch","th"):
         a=buzz(k);src="buzz"
