@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "parts": [
+  {
+   "file": "voice/luke-1.bin",
+   "bytes": 11545159,
+   "sha256": "c68d952db571532dc0531fc09e3faca39a83aff5f473089df57d11fc1df993a0"
+  },
+  {
+   "file": "voice/luke-2.bin",
+   "bytes": 11545159,
+   "sha256": "2220fbec607b686fa53df95ee00346ead83fdaad3e38dcfbf997d11ceeddb8aa"
+  },
+  {
+   "file": "voice/luke-3.bin",
+   "bytes": 11545159,
+   "sha256": "70115308bc25d3a710b92368992f5703a69e2bfecaf9450f8f0d8aae0a3f948b"
+  },
+  {
+   "file": "voice/luke-4.bin",
+   "bytes": 11545159,
+   "sha256": "557bd8d3d07a3c7833c8e74e64dfd6702669bfab694d2ed7da8a6a6830d16ef1"
+  },
+  {
+   "file": "voice/luke-5.bin",
+   "bytes": 11545159,
+   "sha256": "eca75ef5fc9942090293fd7ffb7b8b59c3bf42dda0a094f0be2bd484b2817003"
+  },
+  {
+   "file": "voice/luke-6.bin",
+   "bytes": 11545159,
+   "sha256": "816520eee18985574cdd6ef39bee0583d363ad79794cc687724d5a48f30f36f4"
+  },
+  {
+   "file": "voice/luke-7.bin",
+   "bytes": 11545159,
+   "sha256": "7f07e771b9a46d9180b68e38acc0c9884d6664ffe25dc9a81b737099d5311608"
+  },
+  {
+   "file": "voice/luke-8.bin",
+   "bytes": 11545158,
+   "sha256": "f82123ea51150c506a23bab5846f4708a4cc009fe3cd02fffa1d8238a7f6e779"
+  }
+ ]
+}

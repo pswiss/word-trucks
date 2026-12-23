@@ -28,15 +28,16 @@ If your phone asks about an "unknown developer" or offers to scan the app, that'
 
 ## The first time you open it
 
-<img src="docs/img/setup.png" align="right" width="210" alt="The first setup page, asking for the child's name, how to say it, and boy or girl">
+<img src="docs/img/setup.png" align="right" width="210" alt="The first setup page, asking for the child's name, and boy or girl">
 
-I'll ask you three quick questions:
+There are four quick pages:
 
-- **Who's playing?** Your child's name, so I can say hello. If I say it wrong, spell it the way it sounds and tap **Hear Luke say it**. Boy or girl only picks "he" or "she" where the settings show the level. You can skip it.
+- **Who's playing?** Your child's name, so I can say hello. Boy or girl only picks "he" or "she" where the settings show the level. You can skip it.
+- **My voice (recommended).** Connect to Wi-Fi and tap **Download Luke's voice**. It's 92 MB, one time only. I'll practice for a moment, then say hello to your child by name. If I say it wrong, spell it the way it sounds, such as `shi vawn`, and tap **Hear Luke say it**.
 - **Trucks or trains.** Some kids are truck kids. Some are train kids. Some want both.
 - **Which words to play with.**
 
-You can skip any of it with **Next**. Then I'll show you around in five short pages. Tap **Skip** if you'd rather just play, and find the tour again later in Settings, under **Help**.
+You can skip any of it. Then I'll show you around in five short pages. Tap **Skip** if you'd rather just play, and find the tour again later in Settings, under **Help**.
 
 To change things later, hold down the **Hold for settings** button for one second. It needs a long press so small fingers don't wander in.
 
@@ -98,6 +99,12 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 
 <img src="docs/img/luke-listen.png" align="right" width="170" alt="Luke cupping his ear to listen">
 
+## If you skipped my voice
+
+That's fine. Your phone's own voice says your child's name, and I say the rest. To get my voice later, hold the **Hold for settings** button and tap **Download Luke's voice** under **Child**.
+
+With my voice on your phone, I also record any words you type in yourself. After the download, all of this works without the internet.
+
 ## A few tips from me
 
 - **Let them lead.** If they want to play twice and wander off, that's a fine day.
@@ -108,12 +115,16 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 
 ## Is it private?
 
-Yes. Your child's name and progress stay on your phone. The app goes online only to look for word sets on this page and to download the ones you choose. The daily look can be switched off. It never sends your child's name or progress.
+Yes. Your child's name and progress stay on your phone. The app goes online only to look for word sets on this page, and to download the sets you choose and my voice if you want it. The daily look can be switched off. When I learn a name, your phone does all the work itself. It never sends your child's name or progress.
+
+## Starting fresh
+
+To hand the game to another child, or just begin again, go to Settings, then **Help**, and tap **Erase everything**. I'll list what goes and ask you once more. After that, the app is as good as new.
 
 ## Something isn't working?
 
 - **No sound?** Turn up the volume while the game is open, and check the phone isn't connected to a speaker in another room.
-- **I don't say your child's name?** Your phone may not have an English voice turned on. Look in the phone's settings for **Text-to-speech**.
+- **I don't say your child's name?** Your phone may not have an English voice turned on. Look in the phone's settings for **Text-to-speech**, or download my voice in the app's settings.
 - **It won't install?** Your phone needs Android 7 or newer.
 - **The word sets won't load?** Check the internet connection and tap **See more sets** again.
 

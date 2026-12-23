@@ -7,8 +7,8 @@
    "icon": "🐷",
    "words": 14,
    "sentences": 6,
-   "bytes": 697844,
-   "rev": "2c159ae858"
+   "bytes": 706802,
+   "rev": "744c028c4b"
   },
   {
    "file": "sets/zoo-animals.json",
@@ -16,8 +16,8 @@
    "icon": "🦁",
    "words": 16,
    "sentences": 6,
-   "bytes": 782774,
-   "rev": "f4f78c32eb"
+   "bytes": 790777,
+   "rev": "dc3f4a5b39"
   },
   {
    "file": "sets/bugs-and-garden.json",
@@ -25,8 +25,8 @@
    "icon": "🐞",
    "words": 14,
    "sentences": 6,
-   "bytes": 723121,
-   "rev": "0589772563"
+   "bytes": 727120,
+   "rev": "657bf256a1"
   },
   {
    "file": "sets/food.json",
@@ -34,8 +34,8 @@
    "icon": "🍎",
    "words": 16,
    "sentences": 6,
-   "bytes": 880539,
-   "rev": "57e9596dd4"
+   "bytes": 884859,
+   "rev": "aeb63fc211"
   },
   {
    "file": "sets/clothes.json",
@@ -43,8 +43,8 @@
    "icon": "👕",
    "words": 16,
    "sentences": 6,
-   "bytes": 752273,
-   "rev": "fabe75e14a"
+   "bytes": 757230,
+   "rev": "ba46237b53"
   },
   {
    "file": "sets/my-body.json",
@@ -52,8 +52,8 @@
    "icon": "👀",
    "words": 15,
    "sentences": 6,
-   "bytes": 685940,
-   "rev": "6b711d4b95"
+   "bytes": 684340,
+   "rev": "543ae5a6e4"
   },
   {
    "file": "sets/at-home.json",
@@ -61,8 +61,8 @@
    "icon": "🏠",
    "words": 16,
    "sentences": 6,
-   "bytes": 740043,
-   "rev": "b45928e9d7"
+   "bytes": 736841,
+   "rev": "0b4b319bf1"
   },
   {
    "file": "sets/things-that-go.json",
@@ -70,8 +70,8 @@
    "icon": "🚀",
    "words": 15,
    "sentences": 6,
-   "bytes": 871702,
-   "rev": "e01c62b7e7"
+   "bytes": 870902,
+   "rev": "b5cb20da26"
   },
   {
    "file": "sets/sky-and-weather.json",
@@ -79,8 +79,8 @@
    "icon": "🌈",
    "words": 14,
    "sentences": 6,
-   "bytes": 653661,
-   "rev": "ceddedda14"
+   "bytes": 664858,
+   "rev": "8c069e8f5c"
   },
   {
    "file": "sets/sea-animals.json",
@@ -88,8 +88,8 @@
    "icon": "🐳",
    "words": 14,
    "sentences": 6,
-   "bytes": 835826,
-   "rev": "761c7c0468"
+   "bytes": 847025,
+   "rev": "2605aef5e0"
   }
  ]
 }
