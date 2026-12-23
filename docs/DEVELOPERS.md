@@ -7,13 +7,13 @@ The game is one plain web page, with no build step and no dependencies. The Andr
 | `game/` | The game. Open `index.html` through a local web server, for example `python3 -m http.server` in that folder. |
 | `android/` | The Android wrapper: one Java file, a manifest, icons and `build.sh`. |
 | `sets/`, `index.json` | The downloadable word sets, and the list of them that the app reads. |
-| `voice/` | Luke's voice, which the app downloads in parts if a grown-up asks for it. |
 | `tests/` | Browser tests with Playwright: `npm i playwright`, `npx playwright install chromium`, then `node tests/play.cjs` and `node tests/settings.cjs`. |
 | `tools/make_index.py` | Rebuilds `index.json`. |
 | `tools/word-sets/`, `tools/media/` | The scripts that made the pictures and voices. They are kept as a record: replace `/path/to/work` before running one. |
-| `word-trucks.apk` | The latest app. |
 
 ## Building the app
+
+The finished app is not in the repository. Each version is attached to a [release](https://github.com/pswiss/word-trucks/releases) as `word-trucks.apk`.
 
 `android/build.sh` needs a JDK, Ubuntu's `aapt`, `dalvik-exchange`, `zipalign` and `apksigner` packages, and an `android.jar`.
 
@@ -50,7 +50,7 @@ Put a JSON file in `sets/`, using lowercase letters, digits and hyphens in its n
 - `word`: one word of 2 to 12 letters, or a sentence of 3 to 7 words. Letters only.
 - `emoji`: used for the picture if there is no `img`.
 - `img`: a JPEG, PNG or WebP picture, about 900 pixels wide.
-- `say` and `slow`: the word at normal speed, and slowly. `sec` is the length of `slow` in seconds. Without them, Luke records the words on the device if his voice was downloaded, and otherwise the device's own voice is used.
+- `say` and `slow`: the word at normal speed, and slowly. `sec` is the length of `slow` in seconds. Without them, Luke records the words on the device. If that fails, the device's own voice is used.
 - `voices`: recordings of other words that appear in the sentences.
 
 Only add pictures and recordings that are free to share, and credit them in [CREDITS.md](CREDITS.md).

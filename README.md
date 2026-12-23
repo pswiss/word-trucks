@@ -8,7 +8,9 @@ Word Trucks is a free game for young children who are starting to read. I say a 
 
 There are no ads, no accounts and nothing to buy.
 
-### [⬇️ Download the app for Android](https://github.com/pswiss/word-trucks/raw/main/word-trucks.apk)
+### [⬇️ Download the app for Android](https://github.com/pswiss/word-trucks/releases/latest/download/word-trucks.apk)
+
+It's about 73 MB, because my voice is packed inside. Wi-Fi is best.
 
 <img src="docs/img/luke-wave.png" align="right" width="170" alt="Luke waving">
 
@@ -28,12 +30,11 @@ If your phone asks about an "unknown developer" or offers to scan the app, that'
 
 ## The first time you open it
 
-<img src="docs/img/setup.png" align="right" width="210" alt="The first setup page, asking for the child's name, and boy or girl">
+<img src="docs/img/setup.png" align="right" width="210" alt="The first setup page, asking for the child's name, how to say it, and boy or girl">
 
-There are four quick pages:
+There are three quick pages:
 
-- **Who's playing?** Your child's name, so I can say hello. Boy or girl only picks "he" or "she" where the settings show the level. You can skip it.
-- **My voice (recommended).** Connect to Wi-Fi and tap **Download Luke's voice**. It's 92 MB, one time only. I'll practice for a moment, then say hello to your child by name. If I say it wrong, spell it the way it sounds, such as `shi vawn`, and tap **Hear Luke say it**.
+- **Who's playing?** Your child's name, so I can say hello. Tap **Hear Luke say it** to check. I may need a few seconds to practice. If I say it wrong, spell it the way it sounds, such as `shi vawn`. Boy or girl only picks "he" or "she" where the settings show the level. You can skip it.
 - **Trucks or trains.** Some kids are truck kids. Some are train kids. Some want both.
 - **Which words to play with.**
 
@@ -99,12 +100,6 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 
 <img src="docs/img/luke-listen.png" align="right" width="170" alt="Luke cupping his ear to listen">
 
-## If you skipped my voice
-
-That's fine. Your phone's own voice says your child's name, and I say the rest. To get my voice later, hold the **Hold for settings** button and tap **Download Luke's voice** under **Child**.
-
-With my voice on your phone, I also record any words you type in yourself. After the download, all of this works without the internet.
-
 ## A few tips from me
 
 - **Let them lead.** If they want to play twice and wander off, that's a fine day.
@@ -115,7 +110,7 @@ With my voice on your phone, I also record any words you type in yourself. After
 
 ## Is it private?
 
-Yes. Your child's name and progress stay on your phone. The app goes online only to look for word sets on this page, and to download the sets you choose and my voice if you want it. The daily look can be switched off. When I learn a name, your phone does all the work itself. It never sends your child's name or progress.
+Yes. Your child's name and progress stay on your phone. The app goes online only to look for word sets on this page and to download the sets you choose. The daily look can be switched off. When I learn a name, your phone does all the work itself. It never sends your child's name or progress.
 
 ## Starting fresh
 
@@ -124,7 +119,7 @@ To hand the game to another child, or just begin again, go to Settings, then **H
 ## Something isn't working?
 
 - **No sound?** Turn up the volume while the game is open, and check the phone isn't connected to a speaker in another room.
-- **I don't say your child's name?** Your phone may not have an English voice turned on. Look in the phone's settings for **Text-to-speech**, or download my voice in the app's settings.
+- **I don't say your child's name?** I learn it in the first few seconds. If I only say "Hi!", go to Settings, then **Child**, and tap **Hear Luke say it**.
 - **It won't install?** Your phone needs Android 7 or newer.
 - **The word sets won't load?** Check the internet connection and tap **See more sets** again.
 

@@ -1,7 +1,7 @@
 // Luke says the child's name, and the words a parent types in, in his own voice. The voice (Kokoro, Apache 2.0) runs on the phone itself, so the name never leaves it.
-// The voice is a one-time download from the game's GitHub page. What it makes are short recordings, kept on the phone, so nobody waits for them during a game.
+// The voice is packed with the game, in parts. What it makes are short recordings, kept on the phone, so nobody waits for them during a game.
 const Voice=(()=>{
-  const VOCAB={"ˈ":156,"ˌ":157,"ə":83,"ɑ":69,"æ":72,"ʌ":138,"ɔ":76,"W":39,"I":25,"ɛ":86,"ɜ":87,"ɹ":123,"A":24,"ɪ":102,"i":51,"O":31,"Y":41,"ʊ":135,"u":63,"b":44,"ʧ":133,"d":46,"ð":81,"f":48,"ɡ":92,"h":50,"ʤ":82,"k":53,"l":54,"m":55,"n":56,"ŋ":112,"p":58,"s":61,"ʃ":131,"t":62,"θ":119,"v":64,"w":65,"j":52,"z":68,"ʒ":147," ":16,"!":5,",":3,".":4,"…":10},STORE='luke-voice-1',RATE=24000,UP=1.16,LAST=58;
+  const VOCAB={"ˈ":156,"ˌ":157,"ə":83,"ɑ":69,"æ":72,"ʌ":138,"ɔ":76,"W":39,"I":25,"ɛ":86,"ɜ":87,"ɹ":123,"A":24,"ɪ":102,"i":51,"O":31,"Y":41,"ʊ":135,"u":63,"b":44,"ʧ":133,"d":46,"ð":81,"f":48,"ɡ":92,"h":50,"ʤ":82,"k":53,"l":54,"m":55,"n":56,"ŋ":112,"p":58,"s":61,"ʃ":131,"t":62,"θ":119,"v":64,"w":65,"j":52,"z":68,"ʒ":147," ":16,"!":5,",":3,".":4,"…":10},PARTS=8,SIZE=92361271,RATE=24000,UP=1.16,LAST=58;
   // ---- from letters to sounds. First a dictionary (CMUdict), then rules, so any spelling gives something to say ----
   let dict=null;
   const ODD={siobhan:'ʃəvˈɔn',saoirse:'sˈɜɹʃə',niamh:'nˈiv',aoife:'ˈifə',aarav:'ˈɑɹəv',ximena:'himˈAnə',camila:'kəmˈilə',xiomara:'siOmˈɑɹə',joaquin:'wɑkˈin'};
@@ -31,22 +31,6 @@ const Voice=(()=>{
     if(low.every(x=>x.length>3&&D.has(x)))return low.map(one).join(' ');
     let hit=raw.findIndex(x=>x.length>1&&x===x.toUpperCase());if(hit<0||raw.every(x=>x===x.toUpperCase()))hit=0;
     return low.map((x,i)=>stress((x.length>1&&D.has(x)&&!/[^aeiou]e?[aeiouy]$/.test(x)?D.get(x):spell(x).join('')),i===hit)).join('')}
-  // ---- the download, in parts, so a broken connection only costs one part ----
-  let base='';const url=f=>base+f,box=()=>caches.open(STORE);
-  const plan=async()=>{const c=await box(),h=await c.match('plan');return h?h.json():null};
-  async function have(){try{const p=await plan();if(!p)return false;const c=await box();for(const x of p.parts)if(!await c.match(x.file))return false;return true}catch{return false}}
-  async function get(tell){
-    const c=await box(),p=await(await fetch(url('voice/index.json'),{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'})).json(),all=p.parts.reduce((n,x)=>n+x.bytes,0);let done=0;
-    if(!p.parts.every(x=>/^voice\/luke-\d+\.bin$/.test(x.file)))throw Error('list');
-    for(const x of p.parts){
-      if(!await c.match(x.file)){
-        const r=await fetch(url(x.file),{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error(r.status);
-        const rd=r.body.getReader(),bits=[];let n=0;for(;;){const{done:e,value}=await rd.read();if(e)break;bits.push(value);n+=value.length;tell(Math.min(1,(done+n)/all))}
-        const b=await new Blob(bits).arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');
-        if(h!==x.sha256)throw Error('damaged');await c.put(x.file,new Response(b))}
-      done+=x.bytes;tell(done/all)}
-    await c.put('plan',new Response(JSON.stringify(p)))}
-  const drop=()=>caches.delete(STORE);
   // ---- the voice itself, in a worker so the screen stays smooth. It stays loaded for a minute, for the next word ----
   const WORK=`let s;onmessage=async({data:d})=>{try{if(d.model){ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={mjs:d.mjs};ort.env.wasm.wasmBinary=d.wasm;s=await ort.InferenceSession.create(d.model,{executionProviders:['wasm']});postMessage({a:1});return}
     const n=d.ids.length,r=await s.run({tokens:new ort.Tensor('int64',BigInt64Array.from([0,...d.ids,0].map(BigInt)),[1,n+2]),style:new ort.Tensor('float32',d.style,[1,256]),speed:new ort.Tensor('float32',[d.speed],[1])});
@@ -56,9 +40,10 @@ const Voice=(()=>{
   const ask=(m,move=[])=>new Promise((y,n)=>{const t=setTimeout(()=>{close();n(Error('slow'))},240000),w=wk;w.onmessage=e=>{clearTimeout(t);e.data.e?n(Error(e.data.e)):y(e.data.a)};w.onerror=e=>{clearTimeout(t);close();n(Error(e.message||'worker'))};w.postMessage(m,move)});
   async function open(){
     clearTimeout(off);if(wk)return;
-    const c=await box(),P=await plan();if(!P)throw Error('no voice');const parts=[];for(const x of P.parts)parts.push(await(await c.match(x.file)).blob());
-    const f=async(n,k)=>(await fetch('voice/'+n))[k]();
-    const[o,mjs,wasm,st,model]=await Promise.all([f('ort.wasm.min.js','text'),f('ort-wasm-simd-threaded.mjs','text'),f('ort-wasm-simd-threaded.wasm','arrayBuffer'),f('luke.bin','arrayBuffer'),new Blob(parts).arrayBuffer()]);
+    
+    const f=async(n,k)=>{const r=await fetch('voice/'+n);if(!r.ok)throw Error(n);return r[k]()};
+    const all=new Uint8Array(SIZE);let at=0;for(let i=1;i<=PARTS;i++){const b=new Uint8Array(await f(`luke-${i}.bin`,'arrayBuffer'));if(at+b.length>SIZE)throw Error('voice size');all.set(b,at);at+=b.length}if(at!==SIZE)throw Error('voice size');const model=all.buffer;
+    const[o,mjs,wasm,st]=await Promise.all([f('ort.wasm.min.js','text'),f('ort-wasm-simd-threaded.mjs','text'),f('ort-wasm-simd-threaded.wasm','arrayBuffer'),f('luke.bin','arrayBuffer')]);
     const U=[o+'\n;'+WORK,mjs.replace(/\(new URL\("[^"]+\.wasm",import\.meta\.url\)\)\.href/g,'"voice.wasm"')].map(x=>URL.createObjectURL(new Blob([x],{type:'text/javascript'})));style=st;wk=new Worker(U[0]);
     try{await ask({mjs:U[1],wasm,model},[wasm,model])}catch(e){close();throw e}finally{U.forEach(URL.revokeObjectURL)}}
   // Luke is pitched up by playing the sound faster, so it is spoken slower first. speed is how fast it should sound in the end
@@ -87,4 +72,4 @@ const Voice=(()=>{
   const name=text=>turn(async()=>{const p=await sounds(text);if(!p)throw Error('no sounds');return wav(await run(`hˈI, ${p}!`,.95))});
   const word=text=>turn(async()=>{const p=await sounds(text);if(!p)throw Error('no sounds');let a=tail(await run(`ðə wˈɜɹd ɪz… ${p}.`,.8));a=trim(a||await run(p+'.',.75));return{say:wav(a),slow:wav(slow(a)),sec:Math.round(a.length*2/RATE/UP*100)/100}});
   const sentence=text=>turn(async()=>{const D=await words();return wav(await run(text.toLowerCase().split(' ').map(w=>D.get(w)||stress(spell(w).join(''),true)).join(' ')+'.',.8))});
-  return{sounds,have,get,drop:()=>{close();return drop()},name,word,sentence,set base(v){base=v}}})();
+  return{sounds,close,name,word,sentence}})();
