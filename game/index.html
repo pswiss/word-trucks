@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Truck word game</title>
+<title>Word Trucks</title>
 <meta name="claude:search" content="A listen-and-tap reading game for young children, for Android. The game says a short word and toy trucks roll in carrying written words, or trains carrying short sentences. Tapping the right truck shows a truck, tool or garage picture; a wrong tap makes a mole in a hard hat say oops, with a two second red light. Bright construction-site look. Also called a sight word, CVC word or phonics game.">
 <style>
 @font-face{font-family:Andika;src:url(andika.woff2) format("woff2");font-weight:700}
@@ -174,7 +174,7 @@ summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}s
 <button id="home" aria-label="Back to start"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#fff"/><path d="M12 26 26 13l14 13M16 24v15h20V24" fill="none" stroke="#1f2b36" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 </main>
 <button id="win" hidden aria-label="Next word"><span id="pic"><img id="pb" alt="" aria-hidden="true"><img id="ph" alt=""></span><span id="bar"><span id="word"></span><span id="next"><svg viewBox="0 0 60 60"><path d="M6 30h44M32 10l20 20-20 20" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-<section id="start"><h1 id="ttl">Word trucks</h1><button id="go" class="ico" aria-label="Play: listen and find the word"></button><div id="row"><button id="go2" class="ico" aria-label="Say it game"></button><button id="go3" class="ico" aria-label="Sentence game"></button></div><button id="more"><i></i><b>Hold for settings</b></button>
+<section id="start"><h1 id="ttl">Word Trucks</h1><button id="go" class="ico" aria-label="Play: listen and find the word"></button><div id="row"><button id="go2" class="ico" aria-label="Say it game"></button><button id="go3" class="ico" aria-label="Sentence game"></button></div><button id="more"><i></i><b>Hold for settings</b></button>
 <div id="luke" aria-hidden="true"></div><button id="mus" aria-label="Music"><svg viewBox="0 0 30 30" aria-hidden="true"><g><path d="M11 23V7l13-3v16" fill="none" stroke="#1f2b36" stroke-width="3" stroke-linejoin="round"/><ellipse cx="8" cy="23" rx="4.4" ry="3.6" fill="#1f2b36"/><ellipse cx="21" cy="20" rx="4.4" ry="3.6" fill="#1f2b36"/></g><path class="no" d="M4 4l22 22" stroke="#c9301f" stroke-width="4" stroke-linecap="round"/></svg></button></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="top"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34q60-34 130-14t120-8 150 14v34H0z" fill="#9ccfd6"/><path d="M0 46q90-22 190-6t210-8v28H0z" fill="#6fae7c"/></svg><svg class="peek" viewBox="-40 0 250 240" aria-hidden="true"></svg><h2 id="dt" tabindex="-1" autofocus>Settings</h2></div>
 <div id="scr"><div id="tabs" role="tablist"><button role="tab" data-t="kid"><em aria-hidden="true">👋</em>Child</button><button role="tab" data-t="games"><em class="i1" aria-hidden="true"></em>Games</button><button role="tab" data-t="lists"><em aria-hidden="true">🔤</em>Word sets</button><button role="tab" data-t="play"><em aria-hidden="true">📈</em>Difficulty</button><button role="tab" data-t="sayt"><em aria-hidden="true">🎤</em>Say it</button><button role="tab" data-t="about"><em aria-hidden="true">💡</em>Help</button></div>
@@ -199,7 +199,7 @@ summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}s
 </section><section class="card "><h3>Progress</h3><div class="row"><button id="reset">Start progress over</button></div></section></div>
 <div class="tab" id="t-sayt"><section class="card "><h3>How it works</h3><p>A truck or train rolls in with a word on it. Your child says the word, and you secretly make it go, as if it heard your child. There is no wrong answer.</p><p>If your child opens this game alone, the road is closed and Luke is digging. It stays that way until a grown-up opens it.</p>
 <h3>Open the road</h3><p>On the screen, touch and hold the padlock symbol under the road sign for two seconds.</p><h3>While you play</h3><div class="nat"><ol><li><b>Volume up</b>, or a Bluetooth selfie remote: they said it, so it goes. After the picture, press it again for the next word.</li><li><b>Volume down</b>: the word is read slowly, to help them.</li></ol><p>These buttons change the volume as usual everywhere else in the app.</p><h3>Without the buttons</h3></div><ol><li><b>They said it:</b> hold the top right corner of the screen for half a second.</li><li><b>Help them:</b> hold the bottom left corner for half a second.</li></ol><p>The road closes again when you leave the game, or after three minutes without you.</p></section></div>
-<div class="tab" id="t-about"><section class="card "><h3>Show me around</h3><p>A quick look at how the games work.</p><div class="row" style="margin-top:0"><button class="btn" id="retour">See the tour again</button><button class="btn q" id="again">Go through setup again</button></div></section><section class="card "><h3>Good to know</h3><p>The yellow button says the word again. After two misses, the right truck starts to hop. After a miss, the next word is one they know.</p></section><section class="card "><h3>Credits</h3><p>Everything here is free to share and to use, including commercially. The sentence pictures and extra word sets use Google's Noto Emoji. Luke's voice is Kokoro, which is free to use. The tune was written for this game. The photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.3</p></section></div></div>
+<div class="tab" id="t-about"><section class="card "><h3>Show me around</h3><p>A quick look at how the games work.</p><div class="row" style="margin-top:0"><button class="btn" id="retour">See the tour again</button><button class="btn q" id="again">Go through setup again</button></div></section><section class="card "><h3>Good to know</h3><p>The yellow button says the word again. After two misses, the right truck starts to hop. After a miss, the next word is one they know.</p></section><section class="card "><h3>Credits</h3><p>Everything here is free to share and to use, including commercially. The sentence pictures and extra word sets use Google's Noto Emoji. Luke's voice is Kokoro, which is free to use. The tune was written for this game. The photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.3.1</p></section></div></div>
 <div id="foot"><button id="bk">Back</button><div class="dots" id="sd"><i></i><i></i><i></i></div><button id="ok">Done</button></div></dialog>
 <dialog id="tour" aria-labelledby="th"><div id="stage"><div class="gnd"></div><div class="dirtg"></div><button id="tskip">Skip</button><div></div></div><div id="say2" aria-live="polite"><h2 id="th" tabindex="-1"></h2><p id="tp"></p></div><div id="tfoot"><button id="tback">Back</button><div class="dots" id="td"></div><button id="tnext">Next</button></div></dialog>
 <script src="trains.js"></script><script src="music.js"></script><script src="voice.js"></script><script src="lists.js"></script><script src="audio.js"></script><script src="words.js"></script>
@@ -233,7 +233,7 @@ function icons(){
   $('go').innerHTML=one(style('word'),COL[0],'<path d="M86 44l76 50-76 50z" fill="#2f9e52" stroke="#1f2b36" stroke-width="7" stroke-linejoin="round"/>');
   $('go2').innerHTML=one(style('say'),'#ffc421',`<path d="M60 60h64q26 0 26 24t-26 24H92l-22 22v-22H60q-26 0-26-24t26-24z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M168 64q14 20 0 40M188 52q24 32 0 64" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`);
   $('go3').innerHTML=train(style('sent'),'#1f7fd1',['a','b']).replace(/<text.*?<\/text>/g,'').replace(/(<svg[^>]*>)(.*)(<g transform)/s,`$1$2<path d="M34 50h34M34 66h34M34 82h20M140 50h34M140 66h34M140 82h20" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>$3`);
-  const n=style('word')==='train'?'trains':'trucks';$('ttl').textContent=S.name?`${S.name}\u2019s word ${n}`:`Word ${n}`;
+  const n=style('word')==='train'?'Trains':'Trucks';$('ttl').textContent=S.name?`${S.name}\u2019s Word ${n}`:`Word ${n}`;
 }
 const save=()=>{try{localStorage.truckWords=JSON.stringify(S)}catch{}};
 // One audio element, unlocked by the Play tap, so later sounds may play by themselves
@@ -532,7 +532,7 @@ mo.onkeydown=e=>{if(e.key==='Enter')openSet(mo.classList.contains('news')?'lists
 const tab=n=>{for(const b of $('tabs').children){const on=b.dataset.t===n;b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on;}$('scr').scrollTop=0};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 B.classList.toggle('isweb',!N);
-$('how').textContent=N?'Paste the request into Claude. When the words come back, hold your finger on them, tap Share and choose Truck words. You can also copy them and paste them above.':'Paste the request into Claude, then copy the words that come back and paste them above.';
+$('how').textContent=N?'Paste the request into Claude. When the words come back, hold your finger on them, tap Share and choose Word Trucks. You can also copy them and paste them above.':'Paste the request into Claude, then copy the words that come back and paste them above.';
 $('list').onchange=()=>{S.off=[...S.off.filter(w=>!BUILT.includes(w)),...BUILT.filter(w=>!$('w-'+w).checked)];save()};
 // word lists
 const count=a=>{const s=a.filter(x=>x.w.includes(' ')).length,w=a.length-s,p=(n,t)=>n?[n+' '+t+(n===1?'':'s')]:[];return[...p(w,'word'),...p(s,'sentence')].join(', ')};
@@ -558,7 +558,7 @@ async function keep(a,lib){
 }
 // The library of word sets. The app reads it from the game's public GitHub page, when a grown-up taps the button and, unless it is switched off, once a day to see if anything is new
 const LIB=N?'https://raw.githubusercontent.com/pswiss/word-trucks/main/':'library/';
-$('ld').textContent=N?'Free word sets from the Word trucks page on GitHub. This needs the internet. Nothing about your child is sent.':'Free word sets, ready to add.';
+$('ld').textContent=N?'Free word sets from the Word Trucks page on GitHub. This needs the internet. Nothing about your child is sent.':'Free word sets, ready to add.';
 Voice.base=LIB;
 const grab=async f=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const x=await fetch(LIB+f,{signal:c.signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(!x.ok)throw Error(x.status);return await x.json()}finally{clearTimeout(t)}};
 let busyLib=false;

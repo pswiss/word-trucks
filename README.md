@@ -1,10 +1,10 @@
-![Luke the mole waves beside two trucks that carry the words "Word trucks"](docs/img/luke-hello.png)
+![Luke the mole waves beside two trucks that carry the words "Word Trucks"](docs/img/luke-hello.png)
 
-# Word trucks
+# Word Trucks
 
 **Hi, grown-ups! I'm Luke. I'm a mole, I wear a hard hat, and I help kids find words.**
 
-Word trucks is a free game for young children who are starting to read. I say a word. Trucks roll in, each carrying a different word. Your child taps the one they heard, and off it zooms!
+Word Trucks is a free game for young children who are starting to read. I say a word. Trucks roll in, each carrying a different word. Your child taps the one they heard, and off it zooms!
 
 There are no ads, no accounts and nothing to buy.
 

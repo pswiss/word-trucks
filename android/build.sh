@@ -14,7 +14,7 @@ zipalign -f 4 b/u.apk b/a.apk
 KEY=${KEY:-key.jks}
 if [ ! -f "$KEY" ]; then
   : "${KEY_PASS:?Set KEY_PASS to a password for the new signing key}"
-  keytool -genkeypair -keystore "$KEY" -storepass:env KEY_PASS -alias k -keyalg RSA -keysize 2048 -validity 12000 -dname "CN=Word trucks"
+  keytool -genkeypair -keystore "$KEY" -storepass:env KEY_PASS -alias k -keyalg RSA -keysize 2048 -validity 12000 -dname "CN=Word Trucks"
 fi
 export KEY_PASS
 apksigner sign --ks "$KEY" --ks-pass env:KEY_PASS --out "$OUT" b/a.apk
