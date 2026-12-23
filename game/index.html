@@ -64,7 +64,7 @@ button:focus-visible{outline:5px solid #fff;outline-offset:3px;border-radius:18p
 #next svg{width:56%}
 #start{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:2.4vh;padding:20px;text-align:center}
 #start h1{margin:0;background:#fff;border:5px solid var(--ink);border-radius:18px;padding:.15em .6em .2em;font-size:clamp(34px,6.4vmin,60px);line-height:1.1}
-#more{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 18px;min-height:44px}
+#more,#prg,#hubgo{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 18px;min-height:44px}
 dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;color:var(--ink);background:#ffd45a;font-size:16px;-webkit-user-select:text;user-select:text}dialog[open]{display:flex;flex-direction:column}dialog,body{overflow:clip}
 #top{flex:none;position:relative;overflow:hidden;height:calc(96px + var(--st));background:linear-gradient(#5db8e8,#c5ecf7);border-bottom:4px solid var(--ink)}#top>svg{position:absolute;left:0;bottom:0;width:100%;height:60px}#top .peek{left:auto;right:max(14px,var(--sr));bottom:-52px;width:auto;height:142px;overflow:visible}
 #scr{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;scroll-padding:14px}#scr>*{max-width:860px;margin-left:auto;margin-right:auto}
@@ -88,7 +88,11 @@ dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;p
 .lst{border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:14px}.lst>label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:19px}.lst .w{cursor:pointer}.lst .w img{width:46px;height:32px;object-fit:cover;border-radius:6px}.lst .w input{position:absolute;opacity:0;width:1px;height:1px}
 #lib .set{display:flex;align-items:center;gap:12px;min-height:66px}#lib .set b{flex:1;line-height:1.25;font-size:19px}#lib .btn{flex:none}#lib .all{margin-bottom:12px}#lib .btn:disabled{background:#e2f4e6}
 #ask{background:#f0f3f5;border-radius:12px;padding:12px 14px}
-#more{position:relative;overflow:hidden}#more i{position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:0 50%}#more.hold i{transform:none;transition:transform .9s linear}#more b{position:relative}
+#more,#prg,#hubgo{position:relative}#more,#prg{overflow:hidden}.hb i{position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:0 50%}#more.hold i,#prg.hold i{transform:none;transition:transform .9s linear}#more b,#prg b{position:relative}#hubgo{min-width:120px}#hubgo.news::after{content:'';position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;background:var(--o);border:3px solid var(--ink)}
+#hub{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:2vh;padding:calc(20px + var(--st)) 20px 20px;text-align:center;overflow:auto}#hub h1{margin:0;background:#fff;border:5px solid var(--ink);border-radius:18px;padding:.1em .7em .15em;font-size:clamp(30px,5.6vmin,52px);line-height:1.1}#hub .gl{--h:clamp(56px,11vh,120px);display:grid;gap:1.4vh;width:min(100%,480px)}#hub .gr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#hback{position:absolute;left:calc(14px + var(--sl));top:calc(14px + var(--st));width:52px;height:52px}
+#hub label{display:flex;align-items:center;gap:12px;background:#fff;border:5px solid var(--ink);border-radius:20px;padding:8px 16px;text-align:left;font-size:clamp(17px,4.6vmin,22px);line-height:1.2;cursor:pointer}#hub label span{flex:1}#hub small{display:block;font-size:14px}
+@media(orientation:landscape) and (max-height:520px){#hub .gl{grid-template-columns:1fr 1fr;width:min(100%,640px);--h:clamp(52px,20vh,90px)}#hub label{grid-column:1/-1}}
+.solo #tabs,.solo #bk,.solo .dots{display:none}#t-prog .chips span{border:2px solid #b9c3cb;border-radius:12px;background:#fff;padding:5px 12px;font-size:18px}#t-prog .big{font-size:20px;background:#fff4d1;border-radius:14px;padding:12px 14px}
 .dirt{opacity:0}
 #row{--h:clamp(52px,10vh,120px);display:grid;gap:1.2vh;width:min(100%,480px)}.gb{display:flex;align-items:center;gap:14px;width:100%;height:var(--h);padding:0 16px 0 12px;background:#fff;border:5px solid var(--ink);border-radius:20px;text-align:left;transition:transform .1s}.gb:active{transform:scale(.97)}.gb .pc{flex:0 0 46%;display:grid;justify-items:center;align-items:center}.gb .ico{width:min(100%,calc((var(--h) - 26px)*1.42))}#go3 .ico,#go4 .ico{width:min(100%,calc((var(--h) - 26px)*2.3))}.gb svg{display:block;width:100%;height:auto;overflow:visible}.gb b{font-size:clamp(20px,5.8vmin,32px);line-height:1.12}
 .train #trucks{grid-template-columns:minmax(0,1fr);gap:1.2vh;align-content:center}.train #trucks .truck{width:100%}.train .truck svg{height:auto;max-height:23vh}.train #trucks .go>.veh{animation:chug 1.2s forwards}.train .truck.go .bd{animation:none}.train .truck.go .car{animation:tug .34s 2;animation-delay:calc(var(--i)*.035s)}.train .in .bd{animation:none}
@@ -193,15 +197,16 @@ summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}s
 <g id="hat"><path d="M36 82a69 66 0 0 1 138 0z" fill="#ffc421"/><path d="M136 28q36 18 38 54h-26q4-32-12-54z" fill="#dc9c00"/><path d="M92 14h26v68H92z" fill="#ffe27a"/><rect x="22" y="76" width="166" height="15" rx="7" fill="#dc9c00"/></g></g>
 <g id="shov"><path d="M-6 210L60 96" stroke="#c98046" stroke-width="11" stroke-linecap="round"/><path d="M-30 196l30 18-16 34q-34 6-40-14z" fill="#cfd7de" stroke="#1f2b36" stroke-width="5" stroke-linejoin="round"/></g><g class="dirt" fill="#8a5a36"><circle cx="-34" cy="190" r="9" opacity="0"/><circle cx="-20" cy="176" r="7"/><circle cx="-46" cy="172" r="6"/></g><g id="zz" fill="#fff" font-size="40"><text x="176" y="60">z</text><text x="196" y="28">z</text></g>
 <path d="M-20 240q10-34 64-30 20-16 42-4 26-12 48 2 30-12 46 6 36 0 44 26v200H-20z" fill="#5c3820"/></svg></div>
-<div id="guide" role="dialog" aria-labelledby="gh" hidden><section><h2 id="gh">You're in charge now</h2><p>Your child reads the word out loud. You secretly make the <span id="gv"></span> go.</p><div class="kv"><b class="nat">Volume up</b><b class="web">Hold the top right corner</b><span>They said it! Off it goes. Press it again for the next word.</span></div><div class="kv q"><b class="nat">Volume down</b><b class="web">Hold the bottom left corner</b><span>Help: the word is read slowly.</span></div><p class="nat">A Bluetooth selfie remote works as volume up.</p><button id="gstart">Start</button></section></div>
+<div id="guide" role="dialog" aria-labelledby="gh" hidden><section><h2 id="gh">You're in charge now</h2><p id="gp"></p><div class="kv"><b class="nat">Volume up</b><b class="web">Hold the top right corner</b><span>They said it! Off it goes. Press it again for the next one.</span></div><div class="kv q"><b class="nat">Volume down</b><b class="web">Hold the bottom left corner</b><span id="gh2"></span></div><p class="nat">A Bluetooth selfie remote works as volume up.</p><button id="gstart">Start</button></section></div>
 <div id="vari" role="radiogroup" aria-label="One car for each"><button role="radio" data-v="sound">Sounds</button><button role="radio" data-v="syl">Syllables</button></div>
 <button id="home" aria-label="Back to start"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#fff"/><path d="M12 26 26 13l14 13M16 24v15h20V24" fill="none" stroke="#1f2b36" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 </main>
 <button id="win" hidden aria-label="Next word"><span id="pic"><img id="pb" alt="" aria-hidden="true"><img id="ph" alt=""></span><span id="bar"><span id="word"></span><span id="next"><svg viewBox="0 0 60 60"><path d="M6 30h44M32 10l20 20-20 20" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
 <button id="redo" hidden aria-label="Hear it again"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#ffc421" stroke="#1f2b36" stroke-width="10"/><path d="M48 80h28l38-32v104l-38-32H48z" fill="#1f2b36"/><path d="M130 76q18 24 0 48M148 58q34 42 0 84" fill="none" stroke="#1f2b36" stroke-width="10" stroke-linecap="round"/></svg></button>
 <section id="fin" hidden><div class="lk"></div><h2>All done! Great driving!</h2><div class="park"></div><div class="fb"><button id="fend">Finish</button><button id="fmore">Keep playing</button></div></section>
-<section id="start"><h1 id="ttl">Word Trucks</h1><div id="row"><button id="go" class="gb"><span class="pc"><span class="ico"></span></span><b>Find the word</b></button><button id="go4" class="gb"><span class="pc"><span class="ico"></span></span><b>Sound train</b></button><button id="go2" class="gb"><span class="pc"><span class="ico"></span></span><b>Say the word</b></button><button id="go3" class="gb"><span class="pc"><span class="ico"></span></span><b>Find the sentence</b></button></div><button id="more"><i></i><b>Hold for settings</b></button>
+<section id="start"><h1 id="ttl">Word Trucks</h1><div id="row"><button id="go" class="gb"><span class="pc"><span class="ico"></span></span><b>Find the word</b></button><button id="go4" class="gb"><span class="pc"><span class="ico"></span></span><b>Sound train</b></button><button id="go2" class="gb"><span class="pc"><span class="ico"></span></span><b>Say the word</b></button><button id="go3" class="gb"><span class="pc"><span class="ico"></span></span><b>Find the sentence</b></button></div><button id="hubgo"><b>More</b></button>
 <div id="luke" aria-hidden="true"></div><button id="mus" aria-label="Music"><svg viewBox="0 0 30 30" aria-hidden="true"><g><path d="M11 23V7l13-3v16" fill="none" stroke="#1f2b36" stroke-width="3" stroke-linejoin="round"/><ellipse cx="8" cy="23" rx="4.4" ry="3.6" fill="#1f2b36"/><ellipse cx="21" cy="20" rx="4.4" ry="3.6" fill="#1f2b36"/></g><path class="no" d="M4 4l22 22" stroke="#c9301f" stroke-width="4" stroke-linecap="round"/></svg></button></section>
+<section id="hub" hidden><button id="hback" aria-label="Back to the games"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#fff" stroke="#1f2b36" stroke-width="2"/><path d="M29 14 17 26l12 12M18 26h19" fill="none" stroke="#1f2b36" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button><h1>More</h1><div class="gl"><button id="go5" class="gb"><span class="pc"><span class="ico"></span></span><b>Find the letter</b></button><button id="go6" class="gb"><span class="pc"><span class="ico"></span></span><b>Say the letter</b></button><label><span>Letter pairs<small>Adds sh, ch and th, then ee, oo and more</small></span><input type="checkbox" class="sw" id="prs"></label></div><div class="gr"><button id="prg" class="hb"><i></i><b>Hold for how it’s going</b></button><button id="more" class="hb"><i></i><b>Hold for settings</b></button></div></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="top"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34q60-34 130-14t120-8 150 14v34H0z" fill="#9ccfd6"/><path d="M0 46q90-22 190-6t210-8v28H0z" fill="#6fae7c"/></svg><svg class="peek" viewBox="-40 0 250 240" aria-hidden="true"></svg><h2 id="dt" tabindex="-1" autofocus>Settings</h2></div>
 <div id="scr"><div id="tabs" role="tablist"><button role="tab" data-t="kid"><em aria-hidden="true">👋</em>Child</button><button role="tab" data-t="games"><em class="i1" aria-hidden="true"></em>Games</button><button role="tab" data-t="lists"><em aria-hidden="true">🔤</em>Word sets</button><button role="tab" data-t="play"><em aria-hidden="true">📈</em>Difficulty</button><button role="tab" data-t="sayt"><em aria-hidden="true">🎤</em>Say it</button><button role="tab" data-t="about"><em aria-hidden="true">💡</em>Help</button></div>
 <div class="tab only" id="t-with"><section class="card duo"><div class="pair" aria-hidden="true"><em>🧑</em><em>📱</em><em>🧒</em></div><h3>Word Trucks is for two</h3><p>Play it sitting next to your child. It isn’t made for leaving them alone with the phone.</p><ul><li><b>Let them do the tapping.</b> You’re there to help and to cheer.</li><li><b>If they get stuck, just tell them.</b> No quizzing needed.</li><li><b>Say the sounds and words out loud too,</b> along with Luke.</li></ul></section><section class="card"><h3>Good to know first</h3><p>It helps if your child already knows the sound most letters make, such as “mmm” for m.</p><p>And keep reading stories together. Talking about a book gives them the words and ideas that no app can.</p></section></div>
@@ -226,7 +231,7 @@ summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}s
 </section><section class="card "><h3>Progress</h3><div class="row"><button id="reset">Start progress over</button></div></section></div>
 <div class="tab" id="t-sayt"><section class="card "><h3>How it works</h3><p>A truck or train rolls in with a word on it. Your child says the word, and you secretly make it go, as if it heard your child. There is no wrong answer.</p><p>If your child opens this game alone, the road is closed and Luke is digging. It stays that way until a grown-up opens it.</p>
 <h3>Open the road</h3><p>On the screen, touch and hold the padlock symbol under the road sign for two seconds.</p><h3>While you play</h3><div class="nat"><ol><li><b>Volume up</b>, or a Bluetooth selfie remote: they said it, so it goes. After the picture, press it again for the next word.</li><li><b>Volume down</b>: the word is read slowly, to help them.</li></ol><p>These buttons change the volume as usual everywhere else in the app.</p><h3>Without the buttons</h3></div><ol><li><b>They said it:</b> hold the top right corner of the screen for half a second.</li><li><b>Help them:</b> hold the bottom left corner for half a second.</li></ol><p>The road closes again when you leave the game, or after three minutes without you.</p></section></div>
-<div class="tab" id="t-about"><section class="card "><h3>Show me around</h3><p>A quick look at how the games work.</p><div class="row" style="margin-top:0"><button class="btn" id="retour">See the tour again</button><button class="btn q" id="again">Go through setup again</button></div></section><section class="card "><h3>Good to know</h3><p>The yellow button says the word again. After two misses, the right truck starts to hop. After a miss, the next word is one they know.</p></section><section class="card "><h3>Start fresh</h3><p>Erase everything and begin again, as if the app was just installed.</p><div class="row" style="margin-top:0"><button class="btn q" id="wipe">Erase everything…</button></div><div id="wbox" hidden><p><b>This erases, for good:</b></p><ul><li>your child's name, and how to say it</li><li>their progress and levels</li><li>all your settings</li><li>word sets you added, with your own words and photos</li><li>Luke's recordings of the name and of your own words</li></ul><p>It can't be undone. The game and its trucks and tools words stay.</p><p id="wcl"><b>The app closes when it's done.</b> Open it again to start fresh.</p><div class="row"><button class="btn red" id="wyes">Yes, erase everything</button><button class="btn q" id="wno">Keep everything</button></div><p id="werr" role="alert"></p></div></section><section class="card "><h3>Credits</h3><p>Everything here is free to share and to use, including commercially. The sentence pictures and extra word sets use Google's Noto Emoji. Luke's voice is Kokoro, which is free to use. The tune was written for this game. The photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.7</p></section></div></div>
+<div class="tab" id="t-about"><section class="card "><h3>Show me around</h3><p>A quick look at how the games work.</p><div class="row" style="margin-top:0"><button class="btn" id="retour">See the tour again</button><button class="btn q" id="again">Go through setup again</button></div></section><section class="card "><h3>Good to know</h3><p>The yellow button says the word again. After two misses, the right truck starts to hop. After a miss, the next word is one they know.</p></section><section class="card "><h3>Start fresh</h3><p>Erase everything and begin again, as if the app was just installed.</p><div class="row" style="margin-top:0"><button class="btn q" id="wipe">Erase everything…</button></div><div id="wbox" hidden><p><b>This erases, for good:</b></p><ul><li>your child's name, and how to say it</li><li>their progress and levels</li><li>all your settings</li><li>word sets you added, with your own words and photos</li><li>Luke's recordings of the name and of your own words</li></ul><p>It can't be undone. The game and its trucks and tools words stay.</p><p id="wcl"><b>The app closes when it's done.</b> Open it again to start fresh.</p><div class="row"><button class="btn red" id="wyes">Yes, erase everything</button><button class="btn q" id="wno">Keep everything</button></div><p id="werr" role="alert"></p></div></section><section class="card "><h3>Credits</h3><p>Everything here is free to share and to use, including commercially. The sentence pictures and extra word sets use Google's Noto Emoji. Luke's voice is Kokoro, which is free to use. The tune was written for this game. The photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.8</p></section></div><div class="tab" id="t-prog" hidden></div></div>
 <div id="foot"><button id="bk">Back</button><div class="dots" id="sd"><i></i><i></i><i></i></div><button id="ok">Done</button></div></dialog>
 <dialog id="tour" aria-labelledby="th"><div id="stage"><div class="gnd"></div><div class="dirtg"></div><button id="tskip">Skip</button><div></div></div><div id="say2" aria-live="polite"><h2 id="th" tabindex="-1"></h2><p id="tp"></p></div><div id="tfoot"><button id="tback">Back</button><div class="dots" id="td"></div><button id="tnext">Next</button></div></dialog>
 <script src="trains.js"></script><script src="music.js"></script><script src="voice.js"></script><script src="lists.js"></script><script src="audio.js"></script><script src="sounds.js"></script><script src="words.js"></script>
@@ -250,7 +255,7 @@ const train=(st,c,ws,W=trainW(ws,st))=>{let x=6;const wh=(x,r=17)=>`<g class="wh
 // Saved progress. s: right-in-a-row per word. lvl 0-7 and run: the self-adjusting difficulty. off: unticked words.
 // mode 'auto' adjusts itself; 'me' uses the grown-up's ch (trucks), lens (word lengths) and lv (how alike the words look).
 let S={v:2,s:{},n:0,lvl:0,run:0,slips:[],off:[],mode:'auto',ch:3,lens:[3],lv:'auto',tl:0,trun:0,
-  parts:'sound',jn:0,jy:0,back:[],stop:true,name:'',snd:'',sex:'',st:{word:'truck',sent:'train',say:'truck'},base:true,setup:0,tour:0,music:true,auto:true};
+  parts:'sound',jn:0,jy:0,back:[],ls:{},ln:0,lpn:0,hard:{},said:{},pairs:false,stop:true,name:'',snd:'',sex:'',st:{word:'truck',sent:'train',say:'truck'},base:true,setup:0,tour:0,music:true,auto:true};
 try{const o=JSON.parse(localStorage.truckWords||'{}');
   if(o.s&&o.v!==2){o.v=2;o.lvl=Math.min(3,(o.n||0)/8|0);if((o.on||[]).some(g=>g!=='short'))o.lvl=4;o.lv='auto';delete o.on;delete o.g}
   if(o.noBuilt)o.base=false;delete o.noBuilt;S={...S,...o,st:{...S.st,...o.st}}}catch{}
@@ -261,6 +266,8 @@ function icons(){
   $('go2').querySelector('.ico').innerHTML=one(style('say'),'#ffc421',`<path d="M60 60h64q26 0 26 24t-26 24H92l-22 22v-22H60q-26 0-26-24t26-24z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M168 64q14 20 0 40M188 52q24 32 0 64" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`);
   $('go3').querySelector('.ico').innerHTML=train(style('sent'),'#1f7fd1',['a','b']).replace(/<text.*?<\/text>/g,'').replace(/(<svg[^>]*>)(.*)(<g transform)/s,`$1$2<path d="M34 50h34M34 66h34M34 82h20M140 50h34M140 66h34M140 82h20" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>$3`);
   $('go4').querySelector('.ico').innerHTML=train('train',COL[2],['s','o']);
+  const T=x=>`<text x="119" y="94" dominant-baseline="central" font-size="120" text-anchor="middle" fill="${INK}">${x}</text>`;$('go5').querySelector('.ico').innerHTML=one(style('word'),COL[3],T('m'));
+  $('go6').querySelector('.ico').innerHTML=one(style('say'),COL[2],`<path d="M46 34h146q26 0 26 24v48q0 24-26 24H98l-24 24v-24H46q-26 0-26-24V58q0-24 26-24z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><text x="119" y="80" dominant-baseline="central" font-size="78" text-anchor="middle" fill="${INK}">s</text>`);
   const n=style('word')==='train'?'Trains':'Trucks';$('ttl').textContent=S.name?`${S.name}\u2019s Word ${n}`:`Word ${n}`;
 }
 let wiped=false;const save=()=>{if(!wiped)try{localStorage.truckWords=JSON.stringify(S)}catch{}};
@@ -324,7 +331,31 @@ function mixTrains(on,base){
   SENT={};for(const l of on)l.words.forEach((x,i)=>{if(x.w.includes(' '))SENT[x.w]??={...(x.img?{img:x.img}:Lists.pic(x,i)),alt:x.w}});
   if(base||!Object.keys(SENT).length)for(const k of TRAINS)SENT[k]??={img:'img/s_'+k.replace(/ /g,'_')+'.jpg',alt:'A drawing: '+k};
 }
-const item=k=>WORDS[k]||SENT[k];
+// The letter games: Find the word and Say the word with one letter, or a pair such as sh, on each truck. lm is true while one is open
+// Each letter has a word or two to show for it. Letters join in this order, and pairs only when a grown-up switches them on
+let lm=false,lw=null;
+const LET={s:'sun saw',a:'ant\u{1F41C} apple\u{1F34E}',t:'tape tiger\u{1F42F}',p:'pig\u{1F437} panda\u{1F43C}',i:'in',n:'nut nose\u{1F443}',m:'mud moon\u{1F319}',d:'dog\u{1F436} duck\u{1F986}',g:'gas goat\u{1F410}',o:'octopus\u{1F419} ox\u{1F402}',c:'can cat\u{1F431}',k:'key kite\u{1FA81}',e:'egg\u{1F95A} engine',u:'up umbrella\u2614',r:'rain\u{1F327}\uFE0F rocket\u{1F680}',h:'hat\u{1F3A9} hen\u{1F414}',b:'bus bat\u{1F987}',f:'fox\u{1F98A} fish\u{1F41F}',l:'lion\u{1F981} leaf\u{1F343}',j:'jack jet\u2708\uFE0F',v:'van',w:'web\u{1F578}\uFE0F wash',x:'box\u{1F4E6} fox\u{1F98A}',y:'yo-yo\u{1FA80}',z:'zebra\u{1F993}',qu:'queen\u{1F478}',
+  sh:'ship\u{1F6A2} sheep\u{1F411}',ch:'chick\u{1F424} cheese\u{1F9C0}',th:'thumb\u{1F44D} tooth\u{1F9B7}',ee:'bee\u{1F41D} tree\u{1F333}',oo:'moon\u{1F319} spoon\u{1F944}',ai:'rain\u{1F327}\uFE0F train\u{1F682}',oa:'boat\u26F5 goat\u{1F410}',ar:'car star\u2B50',or:'corn\u{1F33D} fork\u{1F374}',ow:'cow\u{1F42E}'};
+const LONE=Object.keys(LET).slice(0,26),PAIRS=Object.keys(LET).slice(26),LOOK={b:'dp',d:'bp',p:'bd',m:'nw',n:'mhu',h:'nb',u:'nv',v:'wu',w:'vm',i:'lj',l:'it',j:'i',c:'oe',o:'ca',a:'oe',e:'ac',f:'t',t:'fl'};
+const ls_=g=>'s_'+(SAME[g]||g),got=()=>lm?S.ls:S.s;
+const lpool=()=>[...LONE.slice(0,8+(S.ln>>1)),...S.pairs?PAIRS.slice(0,3+(S.lpn>>1)):[]];
+function lpick(){
+  const L=lpool().filter(g=>!recent.includes(g)),any=a=>a[Math.random()*a.length|0],good=L.filter(g=>S.ls[g]>0),bad=L.filter(g=>S.hard[g]>=1),p=S.pairs?L.filter(g=>g[1]):[];
+  if(calm&&good.length)return any(good);const x=Math.random();return bad.length&&x<.3?any(bad):p.length&&x<.65?any(p):x<.8?any(L.filter(g=>!g[1]).slice(-5)):any(L);
+}
+// The word that shows a letter: its picture, its recording, and its parts with the letter as one of them
+function showFor(g){const a=LET[g].split(' '),x=a[Math.random()*a.length|0],w=x.match(/^[a-z-]+/)[0],e=x.slice(w.length),i=g==='x'||w==='tooth'?w.lastIndexOf(g):w.indexOf(g),q=[w.slice(0,i),g,w.slice(i+g.length)];
+  return{...(e?Lists.pic({e},Math.random()*6|0):FIRST[w]),alt:w,say:e?'p_'+w:w,parts:q.filter(Boolean),i:i?1:0}}
+function loptions(g){
+  const n=(S.mode==='me'?S.ch:S.ln>=20&&!calm?4:3)-1,snd=x=>SAME[x]||x,ok=x=>snd(x)!==snd(g),easy=x=>!(LOOK[g]||'').includes(x)&&!('ei'.includes(x)&&'ei'.includes(g));
+  const o=!calm&&S.ls[g]>=2?shuf([...LOOK[g]||'']).filter(ok).slice(0,1):[],same=g[1]&&S.pairs?shuf(PAIRS.filter(x=>x!==g)).slice(0,1):[];
+  for(const x of[...same,...shuf(lpool()),...shuf(LONE)])if(o.length<n&&x!==g&&ok(x)&&easy(x)&&!o.some(y=>snd(y)===snd(x)))o.push(x);return shuf([g,...o]);
+}
+// Which sounds are tricky: a number for each that rises with a miss and fades with a right answer. Only the How it's going page and the letter games use it
+const NORM={ck:'k',ll:'l',gg:'g',ss:'s'},hard=(g,d)=>{g=NORM[g]||g;const v=Math.max(0,Math.min(6,(S.hard[g]||0)+d));if(v)S.hard[g]=v;else delete S.hard[g]};
+// a wrong word that differs in one or two places says which sounds were mixed up
+const slip=(w,x)=>{const D=SOUNDS[w]?.[0];if(!D||x.length!==w.length)return;let i=0;const m=D.filter(g=>{const y=x.substr(i,g.length);i+=g.length;return y!==g});if(m.length<3)for(const g of m)hard(g,1)};
+const item=k=>lm?lw:WORDS[k]||SENT[k];
 const tpool=()=>{const[,a,b]=TL[S.tl],n=Object.keys(SENT),f=n.filter(k=>nw(k)>=a&&nw(k)<=b);return[f.length>2?f:n.sort((x,y)=>Math.abs(nw(x)-b)-Math.abs(nw(y)-b)).slice(0,4)]};
 function toptions(k){
   const L=TL[S.tl],n=(calm?2:L[0])-1,a=k.split(' '),same=x=>{const b=x.split(' ');return a.filter(w=>b.includes(w)).length-Math.abs(a.length-b.length)};
@@ -333,7 +364,7 @@ function toptions(k){
   return shuf([k,...o.slice(0,n)]);
 }
 function pick(){
-  let g=tm?tpool():pool();const flat=g.flat();
+  if(lm)return lpick();let g=tm?tpool():pool();const flat=g.flat();
   // after a miss, the next word is one he already knows
   if(calm){const k=flat.filter(w=>w!==cur&&S.s[w]>0).sort((a,b)=>S.s[b]-S.s[a]).slice(0,5);if(k.length)return k[Math.random()*k.length|0]}
   const fresh=a=>a.filter(w=>!recent.includes(w));
@@ -341,7 +372,7 @@ function pick(){
   return c[Math.random()*c.length|0];
 }
 function options(w){
-  if(tm)return toptions(w);
+  if(lm)return loptions(w);if(tm)return toptions(w);
   const auto=S.mode==='auto',L=LV[S.lvl],n=(calm&&auto?3:auto?L[0]:S.ch)-1,st=S.s[w]||0;
   // a word he is new to always gets easy company
   const k=calm?0:auto?Math.min(L[2],st):S.lv==='easy'?0:S.lv==='hard'?n:Math.min(n,st>>1);
@@ -351,6 +382,7 @@ function options(w){
 }
 // up a level after four first-try answers in a row; down one after two misses on a word, or misses on two of the last four words
 function score(ok){
+  if(lm){if(ok){S.ln++;if(cur[1])S.lpn++;return S.ln%4===0}return}
   if(tm){if(ok){if(++S.trun>=4){S.trun=0;S.tl=Math.min(TL.length-1,S.tl+1);return true}}else{S.trun=0;if(miss===2&&!eased){eased=true;S.tl=Math.max(0,S.tl-1)}}return}
   if(S.mode!=='auto')return;
   if(ok){S.slips=[...S.slips,0].slice(-4);if(++S.run>=4){S.run=0;S.slips=[];S.lvl=Math.min(LV.length-1,S.lvl+1);return true}}
@@ -369,15 +401,15 @@ const TRICKS={duck:560,jump:1050,toss:920,giggle:1060,dance:1220,peek:1420,dizzy
 const endTrick=e=>{clearTimeout(e.tt);delete e.dataset.r};
 const trick=e=>{if(e.dataset.r)return false;const K=Object.keys(TRICKS).filter(k=>k!==lastTrick);lastTrick=K[Math.random()*K.length|0];e.dataset.r=lastTrick;e.tt=setTimeout(()=>endTrick(e),TRICKS[lastTrick]);return true};
 $('body').addEventListener('click',()=>{if(!G.classList.contains('wait')&&C.dataset.m!=='cheer')trick(C)});
-async function say(){const t=++turn;$('say').classList.add('talk');mood('listen');await play(cur);if(t===turn){$('say').classList.remove('talk');mood('')}}
+async function say(){const t=++turn;$('say').classList.add('talk');mood('listen');if(lm){await play(ls_(cur));if(t===turn)await nap(420);if(t===turn)await play(ls_(cur))}else await play(cur);if(t===turn){$('say').classList.remove('talk');mood('')}}
 async function round(){
-  const t=++turn;cur=pick();recent=[cur,...recent].slice(0,Math.min(3,(tm?tpool():pool()).flat().length-1));miss=0;eased=false;busy=false;idle();mood('');
+  const t=++turn;cur=pick();recent=[cur,...recent].slice(0,Math.min(3,(lm?lpool():tm?tpool():pool()).flat().length-1));if(lm)lw=showFor(cur);miss=0;eased=false;busy=false;idle();mood('');
   const O=options(cur);calm=false;G.style.setProperty('--n',O.length);G.classList.toggle('four',!tm&&O.length>3);
   G.classList.remove('wait');$('win').hidden=true;$('say').classList.remove('talk');
   if(tm){const st=style('sent'),W=Math.max(...O.map(k=>trainW(k.split(' '),st)));$('trucks').innerHTML=O.map((k,i)=>`<button class="truck" data-w="${k}" aria-label="${k}">${train(st,COL[i],k.split(' '),W)}</button>`).join('')}
   else{
-  $('trucks').innerHTML=O.map((w,i)=>`<button class="truck" data-w="${w}" aria-label="${w}">${one(style('word'),COL[i],`<text x="119" y="94" dominant-baseline="central" font-size="${94}" text-anchor="middle" fill="${INK}" letter-spacing="1">${w}</text>`)}</button>`).join('');
-  for(const x of $('trucks').querySelectorAll('text')){const l=x.getComputedTextLength();if(l>196)x.setAttribute('font-size',94*196/l)}
+  $('trucks').innerHTML=O.map((w,i)=>`<button class="truck" data-w="${w}" aria-label="${w}">${one(style('word'),COL[i],`<text x="119" y="94" dominant-baseline="central" font-size="${lm?124:94}" text-anchor="middle" fill="${INK}" letter-spacing="1">${w}</text>`)}</button>`).join('');
+  for(const x of $('trucks').querySelectorAll('text')){const l=x.getComputedTextLength();if(l>196)x.setAttribute('font-size',x.getAttribute('font-size')*196/l)}
   }
   G.classList.remove('in');void G.offsetWidth;G.classList.add('in');
   new Image().src=item(cur).img;
@@ -385,7 +417,7 @@ async function round(){
 }
 async function wrong(b){
   calm=true;
-  busy=true;const t=++turn;miss++;later(cur);row=0;S.s[cur]=Math.min(1,(S.s[cur]||0)>>1);score(false);save();mood('');
+  busy=true;const t=++turn;miss++;row=0;got()[cur]=Math.min(1,(got()[cur]||0)>>1);if(lm)hard(cur,2);else{later(cur);if(!tm)slip(cur,b.dataset.w)}score(false);save();mood('');
   $('say').classList.remove('talk');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');endTrick(C);G.classList.add('wait');G.classList.remove('in');
   play('oops');await nap(2000);if(t!==turn)return;
   G.classList.remove('wait');b.classList.remove('no');busy=false;
@@ -396,7 +428,7 @@ async function wrong(b){
 const fit=()=>{const W=$('word');if($('win').hidden||!W.firstChild)return;W.style.setProperty('--k',1);if(tm){const wide=innerWidth>innerHeight;W.style.whiteSpace=wide?'nowrap':'';W.style.setProperty('--k',wide?Math.min(1.3,innerWidth*.66/W.scrollWidth):Math.min(1,innerWidth*.9/Math.max(...[...W.children].map(e=>e.offsetWidth))));return}W.style.whiteSpace='';W.style.setProperty('--k',Math.min(1,innerWidth*(innerHeight>innerWidth?.88:innerHeight<=520?.36:.62)/(W.lastChild.getBoundingClientRect().right-W.firstChild.getBoundingClientRect().left)))};
 addEventListener('resize',fit);
 async function right(b){
-  busy=true;const t=++turn;if(!miss)S.s[cur]=(S.s[cur]||0)+1;S.n++;row=miss?0:row+1;const up=!miss&&score(true);save();
+  busy=true;const t=++turn;if(!miss){got()[cur]=(got()[cur]||0)+1;for(const g of lm?[cur]:SOUNDS[cur]?.[0]||[])hard(g,lm?-1:-.5)}S.n++;row=miss?0:row+1;const up=!miss&&score(true);save();
   drive(b,t,!!up||row%3===0&&row>0);
 }
 // The picture page. Comes back true if something else has started meanwhile
@@ -414,6 +446,7 @@ async function drive(b,t,big){
   for(const x of $('trucks').children)x.classList.add(x===b?'go':'bye');b.classList.remove('hint');
   const tr=b.getBoundingClientRect();look(tr.right,tr.top);
   fx(style(sm?'say':tm?'sent':'word')==='train'?'choo':'zoom'+(Math.random()*3|0));await nap(tm?1120:740);if(t!==turn)return;
+  if(lm){if(await reveal(w,lw.parts,t))return;$('word').children[lw.i].classList.add('lit');await play(ls_(w));if(t!==turn)return;await nap(350);if(t!==turn)return;await play(lw.say);if(t!==turn)return;$('next').style.visibility='';return}
   if(await reveal(w,tm?w.split(' '):[...w],t))return;const L=[...$('word').children];
   await sweep(w,L,t);if(t!==turn)return;await nap(150);if(t!==turn)return;
   await play(w);if(t!==turn)return;$('next').style.visibility='';
@@ -423,7 +456,7 @@ const sweep=async(w,L,t)=>{
   if(tm){for(const[i,x]of w.split(' ').entries()){L[i].classList.add('lit');await play(x);if(t!==turn)return}return}
   const step=WORDS[w].slow*1000/L.length;L.forEach((e,i)=>{setTimeout(()=>t===turn&&e.classList.add('lit'),i*step)});return play(w+'_slow')};
 // The say it game. sm is '' (not playing), 'shut' (road closed) or 'open'. Only a grown-up's secret signals move it on
-let sm='',sayBusy=false,shutT;
+let sm='',sayBusy=false,helped=false,shutT;
 // Sound train: one car for each sound, or for each syllable. jm is true while it is open. Luke makes every sound, and there is nothing to get wrong
 let jm=false,at_=0,P=[],J=null,jt;
 const GAP=46,carW=t=>Math.max(128,t.length*58+66),syl=()=>S.parts==='syl',deck=()=>syl()?SYLLABLES:SOUNDS;
@@ -486,10 +519,10 @@ const keys=on=>N?.keys(!!on);
 function shut(){sm='shut';turn++;sayBusy=false;busy=true;$('win').hidden=true;G.hidden=false;G.classList.remove('wait','hello','in');G.classList.add('sayit');G.style.setProperty('--n',1);$('trucks').innerHTML=WALL;mood('dig');keys(0)}
 const stay=()=>{clearTimeout(shutT);shutT=setTimeout(()=>sm==='open'&&shut(),180000)};
 async function sayRound(){
-  const t=++turn,f=pool().flat(),known=f.filter(w=>S.s[w]>0);let c=(known.length>3?known:f).filter(w=>!recent.includes(w));if(!c.length)c=f;
-  cur=c[Math.random()*c.length|0];recent=[cur,...recent].slice(0,Math.min(3,f.length-1));$('win').hidden=true;sayBusy=true;
-  $('trucks').innerHTML=`<button class="truck" data-w="${cur}" aria-label="${cur}">${one(style('say'),COL[Math.random()*4|0],`<text x="119" y="94" dominant-baseline="central" font-size="94" text-anchor="middle" fill="${INK}" letter-spacing="1">${[...cur].map(c=>`<tspan>${c}</tspan>`).join('')}</text>`)}</button>`;
-  const x=$('trucks').querySelector('text'),l=x.getComputedTextLength();if(l>196)x.setAttribute('font-size',94*196/l);
+  const t=++turn,f=lm?lpool():pool().flat(),known=f.filter(w=>got()[w]>0);helped=false;let c=(known.length>3?known:f).filter(w=>!recent.includes(w));if(!c.length)c=f;
+  cur=c[Math.random()*c.length|0];if(lm)cur=lpick();recent=[cur,...recent].slice(0,Math.min(3,f.length-1));if(lm)lw=showFor(cur);$('win').hidden=true;sayBusy=true;
+  $('trucks').innerHTML=`<button class="truck" data-w="${cur}" aria-label="${cur}">${one(style('say'),COL[Math.random()*4|0],`<text x="119" y="94" dominant-baseline="central" font-size="${lm?124:94}" text-anchor="middle" fill="${INK}" letter-spacing="1">${[...cur].map(c=>`<tspan>${c}</tspan>`).join('')}</text>`)}</button>`;
+  const x=$('trucks').querySelector('text'),l=x.getComputedTextLength();if(l>196)x.setAttribute('font-size',x.getAttribute('font-size')*196/l);
   G.classList.remove('in');void G.offsetWidth;G.classList.add('in');mood('');await nap(640);if(t!==turn)return;mood('listen');sayBusy=false;
 }
 // Holding the button opens the road, then a card tells the grown-up what to press
@@ -497,11 +530,11 @@ let ut;
 $('trucks').addEventListener('pointerdown',e=>{const b=e.target.closest('#unl');if(!b)return;b.classList.add('hold');clearTimeout(ut);ut=setTimeout(()=>{if(sm!=='shut')return;b.classList.add('open');play('boing');setTimeout(()=>{if(sm==='shut')guide()},380)},2000)});
 for(const n of['pointerup','pointercancel','pointerleave'])$('trucks').addEventListener(n,()=>{clearTimeout(ut);$('unl')?.classList.remove('hold')});
 $('trucks').addEventListener('contextmenu',e=>e.preventDefault());
-function guide(){sm='open';sayBusy=true;$('unl').classList.remove('hold');$('guide').hidden=false;$('gv').textContent=style('say');stay()}
+function guide(){sm='open';sayBusy=true;$('unl').classList.remove('hold');$('guide').hidden=false;$('gp').textContent=`Your child ${lm?'says the sound of the letter':'reads the word out loud'}. You secretly make the ${style('say')} go.`;$('gh2').textContent=lm?'Help: Luke makes the sound.':'Help: the word is read slowly.';stay()}
 $('gstart').onclick=()=>{$('guide').hidden=true;keys(1);unlock()};
 async function unlock(){
   sm='open';sayBusy=true;const t=++turn;$('trucks').innerHTML='';G.classList.add('hello');look(innerWidth/2,innerHeight/2);stay();
-  $('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';await luke('l_say_'+style('say'));G.classList.remove('hello');if(t===turn)sayRound();
+  $('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';await luke((lm?'l_slet_':'l_say_')+style('say'));G.classList.remove('hello');if(t===turn)sayRound();
 }
 // k is 'up' (he said it) or 'down' (help him)
 async function signal(k){
@@ -509,7 +542,8 @@ async function signal(k){
   if(!$('win').hidden){if(k==='up'&&$('next').style.visibility==='')go_();return}
   const b=$('trucks').querySelector('.truck');if(sayBusy||!b)return;
   sayBusy=true;const t=++turn;
-  if(k==='up'){drive(b,t,true);return}
+  if(k==='up'){if(!helped){if(lm){S.ls[cur]=(S.ls[cur]||0)+1;S.ln++;if(cur[1])S.lpn++;hard(cur,-1)}else S.said[cur]=(S.said[cur]||0)+1}S.n++;save();drive(b,t,true);return}
+  helped=true;if(lm){hard(cur,1);save();mood('wave');const x=b.querySelector('text');x.style.fill='#c93a0a';await play(ls_(cur));if(t!==turn)return;await nap(400);if(t!==turn)return;await play(ls_(cur));if(t!==turn)return;x.style.fill='';mood('listen');sayBusy=false;return}
   later(cur);const L=[...b.querySelectorAll('tspan')];L.forEach(e=>e.style.fill='');mood('wave');const w=cur,step=WORDS[w].slow*1000/L.length;
   L.forEach((e,i)=>setTimeout(()=>{if(t===turn)e.style.fill='#c93a0a'},i*step));
   await play(w+'_slow');if(t!==turn)return;await nap(200);if(t!==turn)return;await play(w);if(t!==turn)return;L.forEach(e=>e.style.fill='');mood('listen');sayBusy=false;
@@ -530,16 +564,20 @@ $('win').onclick=()=>{if($('next').style.visibility==='')go_()};
 // Each session opens with the mole waving and saying what to do. A tap skips it. Coming back after 10 minutes is a new session
 let last=0,skip=null;addEventListener('pointerdown',()=>{last=Date.now()});
 const hello=async t=>{G.classList.add('hello');$('trucks').innerHTML='';look(innerWidth/2,innerHeight/2);$('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';$('hi').style.fontSize=S.name.length>5?`calc(clamp(22px,5vmin,46px)*${Math.max(.45,9/(S.name.length+4))})`:'';
-  const v=style(tm?'sent':'word');if((tm||jm)&&N)await nap(500);await Promise.race([luke(...jm?['l_play_train','l_cars']:['l_play_'+v,(tm?'l_words_':'l_word_')+v]).then(()=>nap(200)),new Promise(r=>skip=r)]);skip=null;if(t===turn)hush();G.classList.remove('hello');if(t===turn)go_()};
-let met=false,metT=false,metJ=false;
+  const v=style(tm?'sent':'word');if((tm||jm)&&N)await nap(500);await Promise.race([luke(...jm?['l_play_train','l_cars']:lm?['l_play_'+v,'l_let_'+v]:['l_play_'+v,(tm?'l_words_':'l_word_')+v]).then(()=>nap(200)),new Promise(r=>skip=r)]);skip=null;if(t===turn)hush();G.classList.remove('hello');if(t===turn)go_()};
+let met=false,metT=false,metJ=false,metL=false;
+const hub=on=>{$('hub').hidden=!on;$('start').hidden=on;if(on)$('prs').checked=S.pairs};
+$('hubgo').onclick=()=>hub(true);$('hback').onclick=()=>hub(false);$('prs').onchange=()=>{S.pairs=$('prs').checked;save()};
+$('go5').onclick=()=>{lm=true;recent=[];$('hub').hidden=true;G.hidden=false;busy=true;const t=++turn;if(metL)play(style('word')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{metL=true;hello(t)}};
+$('go6').onclick=()=>{lm=true;recent=[];$('hub').hidden=true;play('boing');shut()};
 $('go4').onclick=()=>{jm=true;recent=[];G.classList.add('join');variShow();N?.wide?.(true);$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(metJ)play('choo').then(()=>{if(t===turn)jround()});else{metJ=true;if(N||!S.name){A.src=AUDIO.boing;A.play().then(()=>{},()=>{})}hello(t)}};
 $('go3').onclick=()=>{tm=true;recent=[];G.classList.add('train');N?.wide?.(true);$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(metT)play(style('sent')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{metT=true;if(N||!S.name){A.src=AUDIO.boing;A.play().then(()=>{},()=>{})}hello(t)}};
 $('go').onclick=()=>{recent=[];$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(met)play(style('word')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{met=true;hello(t)}};
 G.addEventListener('click',e=>{if(skip&&!e.target.closest('#home'))skip()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(last&&Date.now()-last>6e5){met=metT=metJ=false;done=0;$('fin').hidden=true;if(!G.hidden){$('win').hidden=true;$('home').click()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(last&&Date.now()-last>6e5){met=metT=metJ=metL=false;done=0;$('fin').hidden=true;if(!G.hidden){$('win').hidden=true;$('home').click()}}});
 // Empties the screen, so that the next game never starts with the last one still showing
 const sweepUp=()=>{$('trucks').innerHTML='';$('win').hidden=true;$('word').innerHTML='';$('ph').removeAttribute('src');$('pb').removeAttribute('src');$('say').classList.remove('talk');G.classList.remove('in','nudge')};
-$('home').onclick=()=>{turn++;sweepUp();if(skip)skip();hush();busy=true;mood('');clearTimeout(i1);clearTimeout(i2);clearTimeout(shutT);$('guide').hidden=true;if(sm){sm='';keys(0)}$('redo').hidden=true;if(tm||jm){tm=jm=false;N?.wide?.(false)}G.classList.remove('wait','sayit','hello','train','four','join');cur='';calm=false;G.hidden=true;$('start').hidden=false};
+$('home').onclick=()=>{turn++;sweepUp();if(skip)skip();hush();busy=true;mood('');clearTimeout(i1);clearTimeout(i2);clearTimeout(shutT);$('guide').hidden=true;if(sm){sm='';keys(0)}$('redo').hidden=true;if(tm||jm){tm=jm=false;N?.wide?.(false)}G.classList.remove('wait','sayit','hello','train','four','join');cur='';calm=false;G.hidden=true;hub(lm);lm=false};
 const NM={3:'2 and 3 letters',4:'4 letters',5:'5 letters',6:'6 or more letters'};
 $('list').innerHTML=Object.keys(NM).map(g=>`<section><b>${NM[g]}</b><div>${BUILT.filter(w=>len(w)===+g).map(w=>`<label><input type="checkbox" id="w-${w}" value="${w}"><span>${w}</span></label>`).join('')}</div></section>`).join('');
 // Words for the child: he or she once chosen, and "your child" until then
@@ -562,11 +600,11 @@ $('lens').onchange=()=>{S.lens=Object.keys(NM).filter(g=>$('len-'+g).checked).ma
 $('lvs').onchange=e=>{S.lv=e.target.value;save()};
 $('cred').textContent=BUILT.map(w=>w+': '+WORDS[w].by).join('. ')+'. Lettering: Andika by SIL, Open Font License. Links to every photo and license: github.com/pswiss/word-trucks';
 // Settings open only after a one-second hold, so he can't wander in
-let ht;const mo=$('more'),openSet=t=>{$('dlg').classList.remove('setup');$('wbox').hidden=true;$('dt').textContent='Settings';$('ok').textContent='Done';show();mine();tab(t||'kid');if(!$('dlg').open)$('dlg').showModal();music()};
+let ht;const mo=$('more'),openSet=t=>{$('dlg').classList.remove('setup','solo');$('wbox').hidden=true;$('dt').textContent='Settings';$('ok').textContent='Done';show();mine();tab(t||'kid');if(!$('dlg').open)$('dlg').showModal();music()};
 // The first start asks the main questions, one page at a time
 const STEP={with:'Play it together',kid:'Who\u2019s playing?',games:'Trucks or trains?',lists:'Which words?'};let at=0,steps=[];
 const step1=n=>{at=n;for(const t of document.querySelectorAll('.tab'))t.hidden=t.id!=='t-'+steps[n];$('dt').textContent=STEP[steps[n]];$('bk').style.visibility=n?'':'hidden';$('sd').innerHTML=steps.length>1?steps.map((_,i)=>`<i${i===n?' class="at"':''}></i>`).join(''):'';$('ok').textContent=n===steps.length-1?'Done':'Next';$('scr').scrollTop=0};
-const guide1=list=>{steps=list;$('dlg').classList.add('setup');show();mine();step1(0);if(!$('dlg').open)$('dlg').showModal();music()};
+const guide1=list=>{steps=list;$('dlg').classList.remove('solo');$('dlg').classList.add('setup');show();mine();step1(0);if(!$('dlg').open)$('dlg').showModal();music()};
 const setup=()=>guide1(['with','kid','games','lists']);
 $('bk').onclick=()=>step1(at-1);
 $('dlg').addEventListener('close',()=>{S.setup=1;if(steps.includes('with')&&$('dlg').classList.contains('setup'))S.duo=1;save();ready();icons();hush();upShow();upCheck();if(!S.tour)tour();else music()});$('again').onclick=setup;
@@ -607,10 +645,39 @@ async function record(){
     if(part)(l.voices??={})[w]=r?.say||'-';else for(const x of l.words)if(x.w===w)r?Object.assign(x,r,{made:1}):x.mute=1;
     if(!await Lists.put(l))break;const old=lists.find(x=>x.id===id);if(old){old.words=l.words;old.voices=l.voices}n++;mix()}}
   finally{recording=false;note(bad?'Luke\u2019s voice stopped working, so your phone\u2019s voice reads the words you typed.':n?'Luke has recorded all the words you typed.':'')}}
-mo.onpointerdown=e=>{mo.classList.add('hold');ht=setTimeout(()=>{mo.classList.remove('hold');openSet(mo.classList.contains('news')?'lists':undefined)},900)};
-for(const n of['pointerup','pointerleave','pointercancel'])mo.addEventListener(n,()=>{clearTimeout(ht);mo.classList.remove('hold')});
-mo.onkeydown=e=>{if(e.key==='Enter')openSet(mo.classList.contains('news')?'lists':undefined)};mo.oncontextmenu=e=>e.preventDefault();
-const tab=n=>{for(const b of $('tabs').children){const on=b.dataset.t===n;b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on;}$('t-with').hidden=true;$('scr').scrollTop=0};
+for(const[e,go]of[[mo,()=>openSet(mo.classList.contains('news')?'lists':undefined)],[$('prg'),()=>openProg()]]){
+  e.onpointerdown=()=>{e.classList.add('hold');ht=setTimeout(()=>{e.classList.remove('hold');go()},900)};
+  for(const n of['pointerup','pointerleave','pointercancel'])e.addEventListener(n,()=>{clearTimeout(ht);e.classList.remove('hold')});
+  e.onkeydown=k=>{if(k.key==='Enter')go()};e.oncontextmenu=k=>k.preventDefault()}
+// ---- How it's going: for the grown-up. Made from the taps so far, and it never leaves the phone ----
+const START={s:'a sock or a spoon',a:'an apple or an ant',t:'a table or a towel',p:'a pillow or a pan',n:'a nose or a napkin',m:'milk or a mat',d:'a door or a dog',g:'a gate or some grapes',o:'an orange or an octopus',c:'a cup or a coat',k:'a key or a kitchen',r:'a rug or a red thing',h:'a hat or a hand',b:'a ball or a bed',f:'a foot or a fork',l:'a lamp or a leg',j:'a jar or some juice',v:'a van or some vegetables',w:'a window or a wall',y:'something yellow',z:'a zipper',qu:'a quilt',sh:'a shoe or a shirt',ch:'a chair or some cheese',th:'a thumb'};
+const INSIDE={i:'pig and big',e:'bed and red',u:'mud and bug',x:'box and fox',ee:'tree and bee',oo:'moon and spoon',ai:'rain and train',oa:'boat and goat',ar:'car and star',or:'corn and fork',ow:'cow and down'};
+let tryN=0;
+const tricky=()=>Object.entries(S.hard).filter(([g,v])=>v>=1.5&&LET[g]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,4);
+function ideas(){
+  const t=tricky(),g=t[0]||[...'smtbf'][(S.n||0)%5],w=S.back.map(b=>b[0]).find(w=>SOUNDS[w])||Object.keys(S.s).find(w=>SOUNDS[w]?.[2]===1)||'sun',q=SOUNDS[w][0].join(' \u2026 ');
+  return[START[g]?`Look around the house together for things that start with the sound of \u201c${g}\u201d, like ${START[g]}.`:`Take turns with words that rhyme and have \u201c${g}\u201d in them, like ${INSIDE[g]}.`,
+    `In the car or the bath, say a word in slow pieces, then join it yourself: \u201c${q}\u201d, \u201c${w}\u201d. If your child joins in, great.`,
+    'Read a favorite book together, and talk about the pictures. Let your child turn the pages.',
+    `Draw \u201c${g}\u201d with a finger in flour, sand or bubbles, and make its sound as you draw.`];
+}
+function openProg(){
+  const box=$('t-prog'),el=(t,x,...k)=>{const e=document.createElement(t);if(x)Object.assign(e,x);e.append(...k);return e};box.replaceChildren();
+  const card=(h,...k)=>box.append(el('section',{className:'card'},el('h3',{textContent:h}),...k)),chips=a=>el('div',{className:'chips'},...a.map(x=>el('span',{textContent:x}))),p=x=>el('p',{textContent:x});
+  const has=w=>!w.includes(' '),by=o=>Object.keys(o).filter(has).sort((a,b)=>o[b]-o[a]),know=by(S.s).filter(w=>S.s[w]>1),near=by(S.s).filter(w=>S.s[w]===1),said=by(S.said),T=tricky(),lets=Object.keys(LET).filter(g=>S.ls[g]>1),back=S.back.map(b=>b[0]);
+  const I=ideas(),idea=el('p',{className:'big',textContent:I[tryN%I.length]}),more=el('button',{className:'btn q',textContent:'Another idea'});more.onclick=()=>{tryN++;idea.textContent=I[tryN%I.length]};
+  card('One thing to try away from the screen',idea,more);
+  if(!S.n&&!know.length)card('Nothing to show yet',p('Play a few rounds together, then come back here.'));
+  else{
+    card('Words they know',know.length?p(`Found first try, more than once: ${know.length}.`):p('None yet. A word shows up here once your child has found it first try, twice.'),...know.length?[chips(know.slice(0,60))]:[],...near.length?[p('Getting there:'),chips(near.slice(0,20))]:[]);
+    if(said.length)card('Words they read out loud',p('In Say the word, without help.'),chips(said.slice(0,60)));
+    if(lets.length)card('Letter sounds they know',p('Right first try, more than once.'),chips(lets));
+    card('Tricky just now',...T.length?[p('Sounds that get mixed up:'),chips(T)]:[],...back.length?[p('Words that will quietly come back in Sound train:'),chips(back)]:[],...T.length||back.length?[]:[p('Nothing stands out.')]);
+  }
+  box.append(el('p',{textContent:'This is a guess from taps, not a test. It stays on this phone.'}));
+  $('dlg').classList.remove('setup');$('dlg').classList.add('solo');$('dt').textContent='How it\u2019s going';$('ok').textContent='Done';for(const t of document.querySelectorAll('.tab'))t.hidden=t!==box;if(!$('dlg').open)$('dlg').showModal();$('scr').scrollTop=0;music();
+}
+const tab=n=>{for(const b of $('tabs').children){const on=b.dataset.t===n;b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on;}$('t-with').hidden=$('t-prog').hidden=true;$('scr').scrollTop=0};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 B.classList.toggle('isweb',!N);
 $('how').textContent=N?'Paste the request into Claude. When the words come back, hold your finger on them, tap Share and choose Word Trucks. You can also copy them and paste them above.':'Paste the request into Claude, then copy the words that come back and paste them above.';
@@ -657,13 +724,13 @@ async function shop(){
   $('lib').replaceChildren(all,...rows.map(r=>r.el));
 }
 $('shop').onclick=shop;
-// ---- The daily look for new and updated sets. It only leaves a note for grown-ups on the title screen, and says nothing if there is no internet ----
+// ---- The daily look for new and updated sets. It only leaves a dot on the More button and a note next to Settings, and says nothing if there is no internet ----
 // S.known: revisions already seen, by set name. S.pend: what to offer. A set that a grown-up made has no revision and no recordings, so it is never offered an update
 let lastTry=0,busyUp=false;
 const pending=()=>(S.pend||[]).filter(x=>{const h=lists.find(l=>l.name===x.name);return x.up?h&&h.rev!==x.rev:!h});
 function upShow(){
   const P=pending(),U=P.filter(x=>x.up),W=P.filter(x=>!x.up),names=a=>a.map(x=>x.name).join(', ');$('asw').checked=S.auto;
-  $('more').classList.toggle('news',P.length>0);$('more').querySelector('b').textContent=P.length?'Grown-ups: hold for new word sets':'Hold for settings';
+  for(const e of[$('more'),$('hubgo')])e.classList.toggle('news',P.length>0);$('more').querySelector('b').textContent=P.length?'Grown-ups: hold for new word sets':'Hold for settings';
   if(busyUp)return;$('upc').hidden=!P.length;if(P.length)$('upt').textContent=[W.length?`New: ${names(W)}.`:'',U.length?`Updated: ${names(U)}.`:'',`${(P.reduce((n,x)=>n+x.bytes,0)/1e6).toFixed(1)} MB in all.`,U.length?'Progress and your own photos stay.':''].filter(Boolean).join(' ');
 }
 async function upCheck(now){
@@ -711,7 +778,7 @@ $('bs').onchange=()=>{if(!$('bs').checked&&!lists.some(l=>l.on)){$('bs').checked
 const shrink=async f=>{try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.82)}catch{return''}};
 // a list shared to the app from another app
 // Runs whenever the app comes back to the front: whatever happened meanwhile, there is a screen to use
-window.awake=()=>{for(const d of document.querySelectorAll('dialog'))d.scrollTop=0;scrollTo(0,0);if(!$('dlg').open&&!$('tour').open&&G.hidden&&$('start').hidden)$('start').hidden=false;return 1};
+window.awake=()=>{for(const d of document.querySelectorAll('dialog'))d.scrollTop=0;scrollTo(0,0);if(!$('dlg').open&&!$('tour').open&&G.hidden&&$('start').hidden&&$('hub').hidden)$('start').hidden=false;return 1};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});addEventListener('pageshow',awake);
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('scroll',()=>{d.scrollTop=0});
 window.nativeShared=()=>{const t=N?.shared();if(!t)return;if(!G.hidden||!$('win').hidden){$('win').hidden=true;$('home').click()}openSet('lists');const a=t.trim()[0]==='{'?Lists.many(t):[];if(a.length)keep(a);else preview(t)};
@@ -746,7 +813,7 @@ const TOUR=()=>[
  ['Say it is your secret',`Your child reads a word out loud, and you secretly make the ${style('say')} go. To start, touch and hold the padlock symbol on the screen. ${N?`Then press volume up when they say the word, or volume down to help.`:'Then hold the top right corner of the screen each time.'}`,
   N?`<svg class="ph" viewBox="0 0 230 330" aria-hidden="true"><g class="u"><rect x="196" y="66" width="20" height="52" rx="8" fill="#f26b21" stroke="${INK}" stroke-width="6"/></g><g class="d"><rect x="196" y="126" width="20" height="52" rx="8" fill="#ffc421" stroke="${INK}" stroke-width="6"/></g><rect x="26" y="8" width="174" height="314" rx="26" fill="#fff" stroke="${INK}" stroke-width="9"/><rect x="42" y="30" width="142" height="270" rx="8" fill="#c5ecf7"/><path d="M42 226h142v74H42z" fill="#55616c"/><svg x="92" y="236" width="42" height="49" viewBox="0 0 100 116">${PAD}</svg><svg x="52" y="132" width="122" height="104" viewBox="0 0 330 238">${TRK('#ffc421','up')}</svg></svg>`:`<div class="lk dig">${lukeSvg}</div>`],
  ['Short sentences come last',`Find the sentence plays the same game, with one word on each car. It can wait until your child knows some words.`,`<div class="ico" style="width:min(94%,620px);margin-bottom:11%">${train(style('sent'),COL[1],['a','red','van'])}</div>`],
- ['Settings need a long press',`Hold the button for one second to change the words, the level, or trucks and trains. This tour is there too, under Help.`,`<div class="hdemo"><i></i><b>Hold for settings</b></div>`]];
+ ['There\u2019s more',`Tap More on the first screen for two letter sound games. How it\u2019s going and Settings are there too, and open when you hold the button for one second. Find this tour again in Settings, under Help.`,`<div class="hdemo"><i></i><b>Hold for settings</b></div>`]];
 let tp=0;
 function tourPage(n){const T=TOUR();tp=n;const[h,t,a]=T[n];$('th').textContent=h;$('tp').textContent=t;$('stage').lastElementChild.innerHTML=a;$('td').innerHTML=T.map((_,i)=>`<i class="${i===n?'at':''}"></i>`).join('');$('tback').style.visibility=n?'':'hidden';$('tnext').textContent=n===T.length-1?'Let\u2019s play':'Next'}
 const tour=()=>{tourPage(0);if($('dlg').open)$('dlg').close();if(!$('tour').open)$('tour').showModal();music()};
@@ -772,7 +839,7 @@ $('wyes').onclick=async()=>{
   let left=true;await soon((async()=>{left=!!localStorage.length||(await caches.keys()).length>0||(await Lists.all()).length>0})());
   if(left){wiped=false;y.textContent='Try again';no.textContent=N?'Something could not be erased. You can also do it in your phone\u2019s settings: open Apps, Word Trucks, Storage, then tap Clear storage or Clear data.':'Something could not be erased.';no.scrollIntoView({block:'nearest'});return}
   if(N?.restart)N.restart();else location.reload()};
-$('reset').onclick=()=>{S.s={};S.n=0;S.lvl=0;S.run=0;S.slips=[];S.tl=S.trun=S.jn=S.jy=0;S.back=[];save();show();$('reset').textContent='Progress cleared';setTimeout(()=>{$('reset').innerHTML='Start progress over';show()},2500)};
+$('reset').onclick=()=>{S.s={};S.n=0;S.lvl=0;S.run=0;S.slips=[];S.tl=S.trun=S.jn=S.jy=0;S.back=[];S.ls={};S.hard={};S.said={};S.ln=S.lpn=0;save();show();$('reset').textContent='Progress cleared';setTimeout(()=>{$('reset').innerHTML='Start progress over';show()},2500)};
 document.addEventListener('gesturestart',e=>e.preventDefault());
 G.hidden=true;mix();icons();
 }</script></body></html>

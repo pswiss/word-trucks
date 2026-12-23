@@ -8,7 +8,7 @@ await Promise.all([['ph',360,800,1],['la',800,360,1],['ip',1180,820,0],['pp',820
   else{window.speechSynthesis.speak=u=>{SPOKE.push(u.text+u.rate);LOG.push(u.text);setTimeout(()=>u.onend(),u.rate<.6?900:400)}}},nat);
  await p.goto('http://localhost:8140/');await p.waitForTimeout(200);await p.screenshot({path:`/tmp/x_${n}_0.png`});
  // settings: a quick tap must not open them
- await p.click('#more');t('quick tap keeps settings shut',await p.evaluate(()=>!dlg.open));
+ await p.click('#hubgo');await p.click('#more');t('quick tap keeps settings shut',await p.evaluate(()=>!dlg.open));await p.click('#hback');
  // say it game
  await p.click('#go2');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_1.png`});
  await p.click('#wall');await p.click('#wall');await p.mouse.click(w*.5,h*.3);if(nat){t('keys off while shut',await p.evaluate(()=>!window.KEYS));await p.evaluate(()=>{nativeKey('up');nativeKey('up');nativeKey('up')})}
@@ -22,7 +22,7 @@ await Promise.all([['ph',360,800,1],['la',800,360,1],['ip',1180,820,0],['pp',820
  await sig('up');await p.waitForFunction(()=>!win.hidden&&next.style.visibility==='',null,{timeout:9000});t('up shows picture',true);await sig('up');await p.waitForTimeout(1200);const w2=await p.evaluate(()=>win.hidden&&document.querySelector('.truck')?.dataset.w);t('next word '+w1+'>'+w2,w2&&w2!==w1);
  await p.click('#home');if(nat)t('keys off',await p.evaluate(()=>KEYS===false));
  // lists
- const bx=await p.locator('#more').boundingBox();await p.mouse.move(bx.x+9,bx.y+9);await p.mouse.down();await p.waitForTimeout(1000);await p.mouse.up();t('hold opens settings',await p.evaluate(()=>dlg.open));await p.screenshot({path:`/tmp/x_${n}_4.png`});
+ await p.evaluate(()=>hubgo.click());const bx=await p.locator('#more').boundingBox();await p.mouse.move(bx.x+9,bx.y+9);await p.mouse.down();await p.waitForTimeout(1000);await p.mouse.up();t('hold opens settings',await p.evaluate(()=>dlg.open));await p.screenshot({path:`/tmp/x_${n}_4.png`});
  if(nat){await p.evaluate(()=>{ok.click();SH='Farm animals: pig 🐷, hen 🐔, cow 🐄, dog 🐶, <img src=x onerror=alert(1)>, sheep 🐑, up';nativeShared()})}else{await p.click('[data-t=lists]');await p.click('#own>summary');await p.fill('#txt','Farm animals: pig 🐷, hen 🐔, cow 🐄, dog 🐶, sheep 🐑, up');await p.click('#check')}
  await p.waitForTimeout(150);await p.screenshot({path:`/tmp/x_${n}_5.png`});await p.click('#add');await p.waitForTimeout(300);
  await p.setInputFiles('#file',{name:'l.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({name:'Two',words:[{word:'bee',emoji:'🐝'},{word:'duck',img:'data:image/svg+xml,x'}]}))});await p.waitForTimeout(200);t('file added '+await p.textContent('#msg'),/Added "Two"/.test(await p.textContent('#msg')));await p.waitForTimeout(300);

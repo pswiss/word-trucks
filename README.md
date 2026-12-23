@@ -43,7 +43,7 @@ There are four quick pages:
 
 You can skip any of it. Then I'll show you around in six short pages. Tap **Skip** if you'd rather just play, and find the tour again later in Settings, under **Help**.
 
-To change things later, hold down the **Hold for settings** button for one second. It needs a long press so small fingers don't wander in.
+To change things later, tap **More** on the first screen, then hold down the **Hold for settings** button for one second. It needs a long press so small fingers don't wander in.
 
 <br clear="both">
 
@@ -100,17 +100,31 @@ A Bluetooth selfie remote usually works as the volume up button, so you can sit 
 
 The same idea, with a short sentence. Each car carries one word.
 
+## The More page
+
+<img src="docs/img/more.png" align="right" width="210" alt="The More page: Find the letter, Say the letter, a switch for letter pairs, and two buttons for grown-ups">
+
+Tap **More** on the first screen.
+
+- **Find the letter.** I make a sound, such as "mmm". Your child taps the truck with that letter.
+- **Say the letter.** Your child sees a letter and says its sound. It works like Say the word: you open the road, and you secretly make the truck go.
+- **Letter pairs.** Switch this on to add **sh**, **ch** and **th**, and later ee, oo and more.
+- **How it's going.** Hold this button for one second. It shows which words your child knows, which sounds get mixed up, and one thing to try together away from the screen. It's a guess from taps, not a test, and it stays on your phone.
+- **Settings** live here too.
+
+<br clear="both">
+
 ## More words
 
 The game comes with trucks and tools. There are ten more sets to add: farm animals, zoo animals, bugs and garden, food, clothes, my body, at home, things that go, sky and weather, and sea animals.
 
-1. Hold the **Hold for settings** button, then tap **Word sets**.
+1. Tap **More**, hold the **Hold for settings** button, then tap **Word sets**.
 2. Tap **See more sets**, then **Add** next to the ones you like, or **Add them all**.
 3. Use the switches to choose which sets to play. Mix as many as you want.
 
 You need the internet to add a set. After that, it works without it.
 
-**New sets find you.** About once a day, when you open the app, it looks here for new and updated sets. If there are any, the settings button on the title screen says **Grown-ups: hold for new word sets**. Nothing downloads until you say so, and progress is kept. To look right away, go to **Word sets** and tap **Check for new words now**. To turn the daily look off, switch off **Check by itself** there.
+**New sets find you.** About once a day, when you open the app, it looks here for new and updated sets. If there are any, the **More** button on the title screen gets an orange dot, and the settings button behind it says **Grown-ups: hold for new word sets**. Nothing downloads until you say so, and progress is kept. To look right away, go to **Word sets** and tap **Check for new words now**. To turn the daily look off, switch off **Check by itself** there.
 
 You can also make your own set. In **Word sets**, open **Make your own set** and type something like this:
 
