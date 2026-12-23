@@ -56,7 +56,7 @@ The big truck is the first game. The two small ones below it are the others. The
 
 I say a word, and your child taps the truck that carries it. When they get it, they see a picture and hear the word slowly, then at normal speed.
 
-If they tap a different one, I say "Uh oh!", my hat falls over my eyes, and we wait two seconds. Then they try again. Nobody loses.
+If they tap a different one, I say "Oops!", my hat falls over my eyes, and we wait two seconds. Then they try again. Nobody loses.
 
 ### 2. Find the sentence
 

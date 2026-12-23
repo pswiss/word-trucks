@@ -3,7 +3,7 @@ import importlib.util
 src=open("var.py").read().split("for w in sys.argv")[0];exec(src)
 for w in sys.argv[1:]:
     if w=="U":
-        for i,t in enumerate(["Uh-oh!","Uh oh!","Uh oh. Hee hee!","Whoopsie! Uh oh!"]):
+        for i,t in enumerate(["Uh-oh!","Oops!","Uh oh. Hee hee!","Whoopsie! Oops!"]):
             for v in("am_puck","am_michael"):
                 a,s=k.create(t,voice=v,speed=.95,lang="en-us");o=np.where(abs(a)>.012)[0];a=a[max(0,o[0]-900):o[-1]+2400];sf.write(f"v/uh{i}_{v}.wav",a,s);print("uh",i,v,round(len(a)/s,2),asr(a),flush=True)
         continue
