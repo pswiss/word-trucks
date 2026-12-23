@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Word set maker</title>
+<meta name="description" content="Make your own word sets for Word Trucks, the free reading game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Andika;src:url(../game/andika.woff2);font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--sky:light-dark(#9ad5f3,#12263a);--sky2:light-dark(#cfeefb,#1c3a52);--hill:light-dark(#79b98a,#23503c);--road:light-dark(#56616b,#2b343c);--dirt:light-dark(#efe3d3,#1d1a18);--card:light-dark(#fff,#26323c);--ink:light-dark(#1f2b37,#eef4f8);--line:light-dark(#1f2b37,#8ea2b2);--soft:light-dark(#4d5b67,#b5c3ce);--y:#ffc421;--field:light-dark(#fff,#18222a);--bad:light-dark(#a32a17,#ffb1a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--dirt);color:var(--ink);font:17px/1.45 Andika,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:21px;line-height:1.2}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+header{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:auto -5% 0;height:62px;background:var(--hill);border-radius:50% 60% 0 0/100% 80% 0 0}
+header::after{content:'';position:absolute;inset:auto 0 0;height:22px;background:repeating-linear-gradient(90deg,var(--y) 0 34px,#0000 34px 70px) 0 9px/100% 4px no-repeat,var(--road)}
+header .in{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;position:relative;z-index:1}
+#sign{align-self:flex-start;position:relative;margin:34px 0 60px;border:5px solid var(--line);border-radius:18px;background:var(--card);padding:8px 20px}
+#sign::before{content:'';position:absolute;left:50%;top:-44px;height:40px;border-left:5px solid var(--line)}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.1}
+header img{height:clamp(130px,30vw,180px);display:block;margin-bottom:0}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 10px}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;min-height:46px;padding:6px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:translateY(2px)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid #2f7de0;outline-offset:2px}
+.go{background:var(--y);color:#1f2b37;border-color:#1f2b37}.quiet{border-color:#0000;background:none;text-decoration:underline;padding-inline:8px}
+#tabs button{flex:none;max-width:240px}#tabs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tabs [aria-pressed=true]{background:var(--y);color:#1f2b37}
+input,select{font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:3px solid var(--line);border-radius:14px;min-height:50px;padding:6px 14px;width:100%}
+label{display:block;font-weight:700}label input,label select{font-weight:400;margin-top:4px}
+#cols{display:grid;gap:16px;padding-bottom:48px}
+.card{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:14px;align-content:start}
+.two{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}.two input{margin-top:4px}#icon{text-align:center;padding:4px;font-size:24px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.sp{justify-content:space-between}
+.hint{color:var(--soft);font-size:15px;font-weight:400}.warn{color:var(--bad);font-size:16px}
+#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+#items li{position:relative}.w{width:100%;height:100%;padding:0;display:grid;grid-template-rows:auto 1fr;gap:0;overflow:hidden;background:var(--field)}
+.w img,#big{width:100%;aspect-ratio:3/2;object-fit:contain;display:block;background:#fff}
+.w b{padding:6px 8px;font-size:21px;line-height:1.2;overflow-wrap:break-word;align-self:center}.w b.ph{font-size:17px}
+.x{position:absolute;right:0;top:0;min-height:44px;width:44px;padding:0;border:0;background:none}.x i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#1f2b37;color:#fff;display:grid;place-items:center;font-size:16px;line-height:1}
+#none{border:3px dashed var(--soft);border-radius:16px;padding:26px 18px;text-align:center;color:var(--soft)}
+ol{margin:0;padding-left:24px}ol li+li{margin-top:4px}
+dialog{border:5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:16px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:#0b151dcc}
+dialog>div{display:grid;gap:12px}#big{border-radius:12px;max-height:32vh}
+#em{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;max-height:168px;overflow:auto;padding:4px}#em button{border-width:2px;padding:0;font-size:26px;min-height:48px}
+a{color:inherit}a.btn{text-decoration:none;justify-self:start}.btn input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.btn:focus-within{outline:4px solid #2f7de0}
+@media(min-width:880px){#cols{grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);align-items:start}#side{display:grid;gap:16px}#items{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media(max-width:879px){#side{display:grid;gap:16px}}
+@media(max-width:400px){#items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style></head><body>
+<header><div class="in"><div id="sign"><h1>Word set maker</h1></div><img src="../docs/img/luke-wave.png" alt="Luke the mole waving"></div></header>
+<main class="in">
+<div id="tabs" role="group" aria-label="Your sets"></div>
+<div id="cols">
+<section class="card" aria-label="This set">
+ <div class="two"><label for="icon">Icon<input id="icon" autocomplete="off" placeholder="🐷"></label><label for="name">Name of the set<input id="name" maxlength="40" autocomplete="off" placeholder="Farm animals"></label></div>
+ <p class="warn" id="nwarn" hidden></p>
+ <form class="add" id="addf"><label for="txt">Add words or phrases<input id="txt" autocomplete="off" autocapitalize="off" spellcheck="true" placeholder="pig, hen, the pig is wet"></label><button class="go">Add</button></form>
+ <p class="hint">Put commas between them, or paste a whole list. Words have 2 to 12 letters, phrases have 3 to 7 words.</p>
+ <p class="warn" id="msg" role="status" hidden></p>
+ <div class="row sp"><h2 id="count"></h2><div class="row"><button class="quiet" id="undo" hidden>Undo</button><span class="hint" id="state" role="status"></span></div></div>
+ <ul id="items"></ul>
+ <p id="none">No words yet. Type some above.</p>
+ <div class="row" id="miss" hidden><span id="misst"></span><button id="fill">Find emojis</button></div>
+ <div class="row"><button class="quiet" id="del">Delete this set</button></div>
+</section>
+<div id="side">
+<section class="card" id="ideas" hidden><h2>Get ideas from Claude</h2>
+ <label for="theme">What about?<input id="theme" maxlength="120" autocomplete="off" placeholder="Things at the beach"></label>
+ <label for="lvl">How hard?<select id="lvl"><option value="0">Three-letter words, like pig</option><option value="1" selected>Short words, like frog and ship</option><option value="2">Longer words too, like tractor</option></select></label>
+ <label for="kind">What to add<select id="kind"><option value="12,4" selected>12 words and 4 phrases</option><option value="12,0">12 words</option><option value="0,8">8 phrases</option></select></label>
+ <button class="go" id="ask">Add ideas</button><p class="hint" id="askm" role="status">They go straight into the set. Remove any you don't like.</p></section>
+<section class="card"><h2>Put it in the game</h2>
+ <button class="go" id="save">Save the set file</button>
+ <p class="hint" id="savem" role="status">Easiest on the phone that has the game, because the file has to be there.</p>
+ <ol><li>In Word Trucks, tap <b>More</b> and hold <b>Hold for settings</b>.</li><li>Tap <b>Word sets</b>, then <b>Load word sets</b>.</li><li>Pick the file. It's usually in Downloads.</li></ol>
+ <p class="hint">Changed a set? Load it again with the same name, and it replaces the old one.</p>
+ <div class="row"><button id="copy">Copy as text</button><button id="all" hidden>Save all sets</button></div>
+ <p class="hint">Copied text goes in <b>Make your own set</b>, on the same Word sets page. It keeps emojis but not photos.</p>
+ <p class="hint">Words play in Find the word and Say the word, and phrases in Find the phrase. Sound train and Build the word have their own built-in words.</p>
+ <label class="btn" style="justify-self:start">Open a set file<input type="file" id="open" accept=".json,application/json"></label></section>
+<section class="card" id="share" hidden><h2>Share it with everyone</h2>
+ <p>Made a set that other families would like? Send it to the owner of Word Trucks, who may add it to the game.</p>
+ <a class="btn" id="send" target="_blank" rel="noopener">Contact the owner on GitHub</a>
+ <p class="hint">You need a free GitHub account. Your words are filled in for you, and you can read them over before you post. Photos need one more step: save the set file and add it to your post.</p>
+ <p class="hint"><b>Anyone can read what you post.</b> Leave out children's names and photos of people.</p>
+ <p class="hint">Don't have the game yet? <a href="https://github.com/pswiss/word-trucks#readme">Get Word Trucks for Android</a>. It's free.</p></section>
+</div></div></main>
+<dialog id="dlg" aria-label="Edit word"><div>
+ <img id="big" tabindex="-1" autofocus style="outline:0" alt="How the picture looks in the game">
+ <label for="ew">Word or phrase<input id="ew" autocomplete="off" autocapitalize="off"></label>
+ <label for="es">Find an emoji, or type your own<input id="es" autocomplete="off" autocapitalize="off" placeholder="truck"></label>
+ <div id="em"></div>
+ <div class="row"><label class="btn">Use a photo<input type="file" id="ph" accept="image/*"></label><button id="noph">Remove photo</button></div>
+ <p class="hint">On a computer you can also copy a picture and paste it here.</p>
+ <p class="warn" id="em2" role="status" hidden></p>
+ <div class="row sp"><button class="quiet" id="erm">Remove word</button><button class="go" id="eok">Done</button></div>
+</div></dialog>
+<script src="../game/lists.js"></script><script src="maker.js"></script>
+</body></html>

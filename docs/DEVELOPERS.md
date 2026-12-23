@@ -7,6 +7,7 @@ The game is one plain web page, with no build step and no dependencies. The Andr
 | `game/` | The game. Open `index.html` through a local web server, for example `python3 -m http.server` in that folder. |
 | `android/` | The Android wrapper: one Java file, a manifest, icons and `build.sh`. |
 | `sets/`, `index.json` | The downloadable word sets, and the list of them that the app reads. |
+| `maker/` | The word set maker, a web page for parents. It uses `game/lists.js`, so it accepts the same words as the app. GitHub Pages serves it, and `.nojekyll` makes Pages serve the files as they are. |
 | `tests/` | Browser tests with Playwright: `npm i playwright`, `npx playwright install chromium`, then `node tests/play.cjs` and `node tests/settings.cjs`. |
 | `tools/make_index.py` | Rebuilds `index.json`. |
 | `tools/word-sets/`, `tools/media/` | The scripts that made the pictures and voices. They are kept as a record: replace `/path/to/work` before running one. |
@@ -36,6 +37,8 @@ If you copy this project, change the library address in `game/index.html` (`LIB`
 `game/sounds.js` has every sound and syllable clip, and says how each word is split over the cars. The letter sounds are from Buzzphonics, and the syllables were made with Luke's voice. The scripts are in `tools/media/sounds/`: `soundset.py` picks the letter sounds and `pack2.py` writes the file. Only words listed there appear in that game, whichever sets are switched on.
 
 ## Adding a word set
+
+The word set maker in `maker/` writes files in this format, and parents can send theirs in as an issue. Check every picture's license before you add a set.
 
 Put a JSON file in `sets/`, using lowercase letters, digits and hyphens in its name. Then run `python3 tools/make_index.py` from the top folder and commit both files. The app shows it straight away, with no app update. If you change a set, the app offers an update.
 
