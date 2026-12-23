@@ -31,6 +31,10 @@ If you copy this project, change the library address in `game/index.html` (`LIB`
 
 `game/voice.js` turns spelling into sounds with a dictionary and a few rules, and runs the voice in a web worker. It is used for the child's name and for words that a grown-up types in. Each recording is made once and kept, so the game never waits for it. The name and its recording never leave the device. Everything else that Luke says is recorded in `audio.js` and the word sets, in the same voice.
 
+## Sound train
+
+`game/sounds.js` has every sound and syllable clip, and says how each word is split over the cars. The clips were cut from the word recordings by the scripts in `tools/media/sounds/`. Only words listed there appear in that game, whichever sets are switched on.
+
 ## Adding a word set
 
 Put a JSON file in `sets/`, using lowercase letters, digits and hyphens in its name. Then run `python3 tools/make_index.py` from the top folder and commit both files. The app shows it straight away, with no app update. If you change a set, the app offers an update.

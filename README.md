@@ -6,6 +6,8 @@
 
 Word Trucks is a free game for young children who are starting to read. I say a word. Trucks roll in, each carrying a different word. Your child taps the one they heard, and off it zooms!
 
+**It's made for two.** Sit next to your child and play it together. It isn't meant for leaving them alone with the phone.
+
 There are no ads, no accounts and nothing to buy.
 
 ### [⬇️ Download the app for Android](https://github.com/pswiss/word-trucks/raw/main/word-trucks.apk)
@@ -32,23 +34,28 @@ If your phone asks about an "unknown developer" or offers to scan the app, that'
 
 <img src="docs/img/setup.png" align="right" width="210" alt="The first setup page, asking for the child's name, how to say it, and boy or girl">
 
-There are three quick pages:
+There are four quick pages:
 
+- **Play it together.** How to sit alongside, and what helps to know first.
 - **Who's playing?** Your child's name, so I can say hello. Tap **Hear Luke say it** to check. I may need a few seconds to practice. If I say it wrong, spell it the way it sounds, such as `shi vawn`. Boy or girl only picks "he" or "she" where the settings show the level. You can skip it.
 - **Trucks or trains.** Some kids are truck kids. Some are train kids. Some want both.
 - **Which words to play with.**
 
-You can skip any of it. Then I'll show you around in five short pages. Tap **Skip** if you'd rather just play, and find the tour again later in Settings, under **Help**.
+You can skip any of it. Then I'll show you around in six short pages. Tap **Skip** if you'd rather just play, and find the tour again later in Settings, under **Help**.
 
 To change things later, hold down the **Hold for settings** button for one second. It needs a long press so small fingers don't wander in.
 
 <br clear="both">
 
-## The three games
+## The four games
 
-<img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a button for each of the three games and Luke waving">
+<img src="docs/img/title.png" align="right" width="210" alt="The title screen, with a button for each of the four games and Luke waving">
 
-There are three buttons, one for each game: **Find the word**, **Find the sentence** and **Say the word**. Start with the first one.
+There are four buttons, one for each game: **Find the word**, **Sound train**, **Say the word** and **Find the sentence**. They go roughly from easiest to hardest, so start at the top.
+
+**What helps first:** knowing the sound most letters make, such as "mmm" for m. If your child isn't there yet, sing the sounds together for a while, then come back.
+
+**After ten words** I park the trucks and say "All done! Great driving!" That makes it easier to put the phone down. You can tap **Keep playing**, or turn this off in Settings, under **Games**.
 
 <br clear="both">
 
@@ -60,11 +67,18 @@ I say a word, and your child taps the truck that carries it. When they get it, t
 
 If they tap a different one, I say "Oops!", my hat falls over my eyes, and we wait two seconds. Then they try again. Nobody loses.
 
-### 2. Find the sentence
+### 2. Sound train
 
-<img src="docs/img/game-sentences.png" width="420" alt="Three trains, each carrying a short sentence with one word on each car">
+<img src="docs/img/game-sounds.png" width="420" alt="A train with one car for each sound: sh, i and p"> <img src="docs/img/game-syllables.png" width="420" alt="A train with one car for each syllable: trac and tor">
 
-The same idea, with a short sentence. Each car carries one word.
+Each car carries one sound, such as **m** or **sh**. Your child taps the cars. I make each sound, and the cars hook up. Then I say the sounds joined together, and off goes the train with a picture.
+
+- **There's nothing to get wrong.** I never ask for an answer.
+- **It leaves a little gap** before I say the word, and the gap grows as your child plays. If they jump in and say it first, great. If they don't, that's fine too.
+- **It starts short,** with words like "man". Words with "sh" and "ch" come later, then words like "truck".
+- **Tricky words come back.** If a word was hard in any game, it quietly turns up here again.
+- **The switch at the top** changes it to one car for each syllable, such as "trac" and "tor".
+- **Not tapping?** The yellow button does the next car for them.
 
 <img src="docs/img/luke-dig.png" align="right" width="170" alt="Luke with a shovel">
 
@@ -79,6 +93,12 @@ A truck rolls in with a word on it. Your child says it out loud, and the truck d
 - **Volume down:** I sound the word out to help.
 
 A Bluetooth selfie remote usually works as the volume up button, so you can sit back and look innocent.
+
+### 4. Find the sentence
+
+<img src="docs/img/game-sentences.png" width="420" alt="Three trains, each carrying a short sentence with one word on each car">
+
+The same idea, with a short sentence. Each car carries one word.
 
 ## More words
 
@@ -102,6 +122,8 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 
 ## A few tips from me
 
+- **Keep reading stories together.** Talking about a book gives your child words and ideas that no app can.
+- **If they get stuck, just tell them.** No quizzing needed.
 - **Let them lead.** If they want to play twice and wander off, that's a fine day.
 - **It adjusts itself.** It gets harder after a few right answers and easier after a couple of misses. You can also choose the level in Settings.
 - **Tap the yellow button** to hear the word again.
