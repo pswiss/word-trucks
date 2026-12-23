@@ -12,11 +12,11 @@ await Promise.all([['ph',360,800,1],['la',800,360,1],['ip',1180,820,0],['pp',820
  // say it game
  await p.click('#go2');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_1.png`});
  await p.click('#wall');await p.click('#wall');await p.mouse.click(w*.5,h*.3);if(nat){t('keys off while shut',await p.evaluate(()=>!window.KEYS));await p.evaluate(()=>{nativeKey('up');nativeKey('up');nativeKey('up')})}
- await p.waitForTimeout(200);t('stays shut for him',await p.evaluate(()=>!!document.getElementById('wall')));
+ await p.waitForTimeout(200);t('stays shut for the child',await p.evaluate(()=>!!document.getElementById('wall')));
  const cdp=await c.newCDPSession(p);const tl=(a)=>cdp.send('Input.dispatchTouchEvent',a);
  const u=await p.locator('#unl').boundingBox();await p.mouse.move(u.x+20,u.y+20);await p.mouse.down();await p.waitForTimeout(2200);await p.mouse.up();await p.click('#gstart');
  await p.waitForFunction(()=>document.querySelector('.sayit .truck'),null,{timeout:6000});await p.waitForTimeout(1000);await p.screenshot({path:`/tmp/x_${n}_2.png`});
- const w1=await p.evaluate(()=>document.querySelector('.truck').dataset.w);await p.click('.truck');await p.waitForTimeout(300);t('his tap does not advance',await p.evaluate(w=>win.hidden&&document.querySelector('.truck').dataset.w===w,w1));
+ const w1=await p.evaluate(()=>document.querySelector('.truck').dataset.w);await p.click('.truck');await p.waitForTimeout(300);t('a tap does not advance',await p.evaluate(w=>win.hidden&&document.querySelector('.truck').dataset.w===w,w1));
  const sig=async k=>{if(nat)return p.evaluate(k=>nativeKey(k),k);await tl({type:'touchStart',touchPoints:[k==='up'?{x:w-20,y:20,id:1}:{x:20,y:h-20,id:1}]});await p.waitForTimeout(600);await tl({type:'touchEnd',touchPoints:[]})};
  await sig('down');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_3.png`});await p.waitForTimeout(2600);t('help says word '+await p.evaluate(()=>LOG.slice(-2).join()),await p.evaluate(w=>LOG.at(-1)===w&&win.hidden,w1));
  await sig('up');await p.waitForFunction(()=>!win.hidden&&next.style.visibility==='',null,{timeout:9000});t('up shows picture',true);await sig('up');await p.waitForTimeout(1200);const w2=await p.evaluate(()=>win.hidden&&document.querySelector('.truck')?.dataset.w);t('next word '+w1+'>'+w2,w2&&w2!==w1);

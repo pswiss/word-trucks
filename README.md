@@ -32,7 +32,7 @@ If your phone asks about an "unknown developer" or offers to scan the app, that'
 
 I'll ask you three quick questions:
 
-- **Who's playing?** Your child's name, so I can say hello. If I say it wrong, spell it the way it sounds and tap **Hear Luke say it**. Boy or girl is so the settings can say "he" or "she".
+- **Who's playing?** Your child's name, so I can say hello. If I say it wrong, spell it the way it sounds and tap **Hear Luke say it**. Boy or girl only picks "he" or "she" where the settings show the level. You can skip it.
 - **Trucks or trains.** Some kids are truck kids. Some are train kids. Some want both.
 - **Which words to play with.**
 
@@ -72,7 +72,7 @@ This one needs you, and it has a secret.
 
 A truck rolls in with a word on it. Your child says it out loud, and the truck drives off as if it heard them. **Really, it's you, pressing a volume button.**
 
-- **To start,** hold the button that says **Grown-ups: hold to unlock** for two seconds. Until you do, the road is closed and I'm busy digging, so your child won't get stuck if they open it alone.
+- **To start,** touch and hold the big padlock symbol on the screen for two seconds. Until you do, the road is closed and I'm busy digging, so your child won't get stuck if they open it alone.
 - **Volume up:** they said it! The truck goes. Press it again for the next word.
 - **Volume down:** I sound the word out to help.
 
@@ -88,7 +88,7 @@ The game comes with trucks and tools. There are ten more sets to add: farm anima
 
 You need the internet to add a set. After that, it works without it.
 
-**New sets find you.** About once a day, when you open the app, it looks here for new and updated sets. If there are any, the settings button on the title screen says **Grown-ups: hold for new word sets**. Nothing downloads until you say so, and progress is kept. To turn this off, go to **Word sets** and switch off **Check by itself**.
+**New sets find you.** About once a day, when you open the app, it looks here for new and updated sets. If there are any, the settings button on the title screen says **Grown-ups: hold for new word sets**. Nothing downloads until you say so, and progress is kept. To look right away, go to **Word sets** and tap **Check for new words now**. To turn the daily look off, switch off **Check by itself** there.
 
 You can also make your own set. In **Word sets**, open **Make your own set** and type something like this:
 

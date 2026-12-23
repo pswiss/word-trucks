@@ -14,8 +14,10 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -43,6 +45,8 @@ public class Main extends Activity {
     private volatile boolean catchKeys;
     private String shared;
     private ValueCallback<Uri[]> picking;
+    private boolean left;
+    private boolean answered;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -79,6 +83,13 @@ public class Main extends Activity {
                 } catch (IOException e) {
                     return null;
                 }
+            }
+
+            /** Android may close the page to save memory while another app is in front. Then the game starts again. */
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                startAgain();
+                return true;
             }
 
             @Override
@@ -135,7 +146,8 @@ public class Main extends Activity {
                 js("nativeSpoken(" + id + ")");
             }
         });
-        takeShared(getIntent());
+        // after a restart the shared list has been taken already
+        if (state == null) takeShared(getIntent());
         setContentView(web);
         web.loadUrl(ORIGIN + "index.html");
     }
@@ -322,22 +334,53 @@ public class Main extends Activity {
         }
     }
 
-    @Override
-    protected void onPause() {
-        super.onPause();
-        web.onPause();
+    private void startAgain() {
+        if (web == null) return;
+        ViewGroup p = (ViewGroup) web.getParent();
+        if (p != null) p.removeView(web);
+        web.destroy();
+        web = null;
+        catchKeys = false;
+        if (picking != null) picking = null;
+        recreate();
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        left = true;
+        if (web != null) web.onPause();
+    }
+
+    /** On the way back the page is asked if it is awake. If it doesn't answer, the game starts again. */
+    @Override
     protected void onResume() {
         super.onResume();
+        if (web == null) return;
         web.onResume();
+        if (!left) return;
+        left = false;
+        answered = false;
+        final WebView asked = web;
+        asked.invalidate();
+        asked.evaluateJavascript("window.awake?awake():0", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String v) {
+                answered = true;
+            }
+        });
+        asked.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!answered && !left && web == asked) startAgain();
+            }
+        }, 8000);
     }
 
     @Override
     protected void onDestroy() {
         tts.shutdown();
-        web.destroy();
+        if (web != null) web.destroy();
         web = null;
         super.onDestroy();
     }
