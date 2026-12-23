@@ -106,7 +106,7 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 - **It adjusts itself.** It gets harder after a few right answers and easier after a couple of misses. You can also choose the level in Settings.
 - **Tap the yellow button** to hear the word again.
 - **Not a fan of my music?** It only plays on the title screen. Tap the little note there to turn it off.
-- **Tap me.** I like it. Mostly.
+- **Tap me.** I know eight tricks, and you never get the same one twice in a row.
 
 ## Is it private?
 
