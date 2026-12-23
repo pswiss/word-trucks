@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Truck word game</title>
-<meta name="claude:search" content="A listen-and-tap reading game for young children, made for iPad. The game says a short word and toy trucks roll in carrying written words, or trains carrying short sentences. Tapping the right truck shows a truck, tool or garage picture; a wrong tap makes a mole in a hard hat say oops, with a two second red light. Bright construction-site look. Also called a sight word, CVC word or phonics game.">
+<meta name="claude:search" content="A listen-and-tap reading game for young children, for Android. The game says a short word and toy trucks roll in carrying written words, or trains carrying short sentences. Tapping the right truck shows a truck, tool or garage picture; a wrong tap makes a mole in a hard hat say oops, with a two second red light. Bright construction-site look. Also called a sight word, CVC word or phonics game.">
 <style>
 @font-face{font-family:Andika;src:url(andika.woff2) format("woff2");font-weight:700}
 :root{color-scheme:light;--ink:#1f2b36;--y:#ffc421;--o:#f26b21;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
@@ -77,6 +77,7 @@ dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;p
 .art input,.seg input{position:absolute;opacity:0;width:1px;height:1px}.art label:has(:checked){border-color:var(--o);background:#fff4d1}.art label:has(:checked)::after{content:'';position:absolute;right:-8px;top:-10px;width:30px;height:30px;border-radius:50%;background:var(--o) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M8 15l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border:3px solid #fff}.art label:has(:focus-visible),.seg label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:2px}
 .gm{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid #e6ebee}.gm:first-child{border:0}.gm>div:first-child{flex:1}.gm h3{margin:0;font-size:18px}.gm p{margin:0;font-size:15px;line-height:1.35}.seg{flex:none;display:flex;background:#e6eaee;border-radius:16px;padding:4px}.seg label{min-height:46px;min-width:58px;border-radius:12px;font-size:26px;line-height:1;display:grid;place-items:center;cursor:pointer}.i1 svg,.i2 svg{display:block;width:44px;height:auto;overflow:visible}#tabs .i1 svg{width:34px}.seg label:has(:checked){background:#fff;box-shadow:0 2px 0 #0003,inset 0 0 0 3px var(--o)}
 @media(max-width:420px){dialog #top h2{font-size:21px;padding:3px 12px 5px}.kv{grid-template-columns:1fr!important;gap:2px!important}}@media(max-width:560px) and (orientation:portrait){.setup #stall{grid-auto-flow:row;grid-template-columns:1fr}.setup #stall svg,.setup #stall .ico{max-width:170px}}.setup #tt1{display:none}.setup #tt1+*{margin-top:0}
+#vb{height:14px;border-radius:7px;background:#e6eaee;overflow:hidden;margin-top:12px}#vb i{display:block;height:100%;width:0;background:#5cc777;transition:width .3s}#vb.busy i{width:35%!important;animation:slide 1.3s infinite alternate ease-in-out}@keyframes slide{to{transform:translateX(186%)}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:480px){#top{height:calc(58px + var(--st))}#top>svg{height:40px}#top .peek{height:104px;bottom:-44px}dialog #top h2{font-size:20px;bottom:7px;border-width:3px}#foot{padding-top:6px;padding-bottom:calc(6px + var(--sb))}#foot button,#tfoot button{min-height:44px}}
 #dt:focus{outline:0}#top h2{position:absolute;z-index:1;left:max(16px,var(--sl));bottom:16px;margin:0;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:3px 16px 5px;font-size:25px;line-height:1.2}
@@ -177,10 +178,10 @@ summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}s
 <div id="luke" aria-hidden="true"></div><button id="mus" aria-label="Music"><svg viewBox="0 0 30 30" aria-hidden="true"><g><path d="M11 23V7l13-3v16" fill="none" stroke="#1f2b36" stroke-width="3" stroke-linejoin="round"/><ellipse cx="8" cy="23" rx="4.4" ry="3.6" fill="#1f2b36"/><ellipse cx="21" cy="20" rx="4.4" ry="3.6" fill="#1f2b36"/></g><path class="no" d="M4 4l22 22" stroke="#c9301f" stroke-width="4" stroke-linecap="round"/></svg></button></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="top"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34q60-34 130-14t120-8 150 14v34H0z" fill="#9ccfd6"/><path d="M0 46q90-22 190-6t210-8v28H0z" fill="#6fae7c"/></svg><svg class="peek" viewBox="-40 0 250 240" aria-hidden="true"></svg><h2 id="dt" tabindex="-1" autofocus>Settings</h2></div>
 <div id="scr"><div id="tabs" role="tablist"><button role="tab" data-t="kid"><em aria-hidden="true">👋</em>Child</button><button role="tab" data-t="games"><em class="i1" aria-hidden="true"></em>Games</button><button role="tab" data-t="lists"><em aria-hidden="true">🔤</em>Word sets</button><button role="tab" data-t="play"><em aria-hidden="true">📈</em>Difficulty</button><button role="tab" data-t="sayt"><em aria-hidden="true">🎤</em>Say it</button><button role="tab" data-t="about"><em aria-hidden="true">💡</em>Help</button></div>
-<div class="tab" id="t-kid"><section class="card "><h3><label for="nm">Name</label></h3><input class="fld" id="nm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false"><p style="margin-top:8px">So Luke can say hello. It stays on this device.</p><h3><label for="snd">Does Luke say it wrong?</label></h3><p>Spell it the way it sounds.</p><input class="fld" id="snd" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Such as shi vawn"><div class="row" style="margin-top:12px"><button class="btn" id="hear">🔊 Hear Luke say it</button></div><p id="hmsg" role="status"></p></section><section class="card "><h3 id="bg1">Boy or girl?</h3><div class="art" id="sex" role="radiogroup" aria-labelledby="bg1"><label><input type="radio" name="sex" value="boy"><em aria-hidden="true">👦</em>Boy</label><label><input type="radio" name="sex" value="girl"><em aria-hidden="true">👧</em>Girl</label></div><p style="margin-top:12px">You can skip this. It only picks "he" or "she" where Settings shows the level.</p></section></div>
+<div class="tab" id="t-kid"><section class="card "><h3><label for="nm">Name</label></h3><input class="fld" id="nm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false"><p style="margin-top:8px">So Luke can say hello. It stays on this device.</p><h3><label for="snd">Does Luke say it wrong?</label></h3><p>Spell it the way it sounds.</p><input class="fld" id="snd" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Such as shi vawn"><div class="row" style="margin-top:12px"><button class="btn" id="hear">🔊 Hear Luke say it</button></div><p id="hmsg" role="status"></p><div id="vox" hidden><h3>Luke's own voice</h3><p id="vt"></p><div class="row" style="margin-top:0"><button class="btn" id="vy"></button><button class="btn q" id="vn">Remove the download</button></div><div id="vb" hidden><i></i></div></div></section><section class="card "><h3 id="bg1">Boy or girl?</h3><div class="art" id="sex" role="radiogroup" aria-labelledby="bg1"><label><input type="radio" name="sex" value="boy"><em aria-hidden="true">👦</em>Boy</label><label><input type="radio" name="sex" value="girl"><em aria-hidden="true">👧</em>Girl</label></div><p style="margin-top:12px">You can skip this. It only picks "he" or "she" where Settings shows the level.</p></section></div>
 <div class="tab" id="t-games"><section class="card "><h3 id="tt1">Trucks or trains?</h3><div class="art" id="stall" role="radiogroup" aria-labelledby="tt1"><label><input type="radio" name="stall" value="truck"><span class="v1"></span>Trucks</label><label><input type="radio" name="stall" value="train"><span class="v2 ico"></span>Trains</label><label><input type="radio" name="stall" value="both"><span class="v3"></span>Some of both</label></div></section><section class="card late"><div class="gm"><div><h3>Find the word</h3><p>Luke says a word. Your child taps the one that carries it.</p></div><div class="seg" id="st-word"><label><input type="radio" name="st-word" value="truck"><span class="i1" aria-hidden="true"></span><span class="vh">Trucks</span></label><label><input type="radio" name="st-word" value="train"><span class="i2" aria-hidden="true"></span><span class="vh">Trains</span></label></div></div><div class="gm"><div><h3>Find the sentence</h3><p>Luke says a short sentence, with one word on each car.</p></div><div class="seg" id="st-sent"><label><input type="radio" name="st-sent" value="truck"><span class="i1" aria-hidden="true"></span><span class="vh">Trucks</span></label><label><input type="radio" name="st-sent" value="train"><span class="i2" aria-hidden="true"></span><span class="vh">Trains</span></label></div></div><div class="gm"><div><h3>Say the word</h3><p>Your child says it, and you secretly make it go.</p></div><div class="seg" id="st-say"><label><input type="radio" name="st-say" value="truck"><span class="i1" aria-hidden="true"></span><span class="vh">Trucks</span></label><label><input type="radio" name="st-say" value="train"><span class="i2" aria-hidden="true"></span><span class="vh">Trains</span></label></div></div></section><section class="card late"><label class="gm" style="cursor:pointer"><div><h3>Title music</h3><p>It stops when a game starts, so the words are easy to hear.</p></div><input type="checkbox" class="sw" id="msw"></label></section></div>
 <div class="tab" id="t-lists"><section class="card late" id="upc" role="status" hidden><h3>New for you</h3><p id="upt"></p><div class="row"><button class="btn" id="upy">Download</button><button class="btn q" id="upn">Not now</button></div></section><section class="card "><h3>Word sets</h3><p>Switch on the ones to play. You can mix as many as you like.</p><p id="msg" hidden role="status"></p>
-<div id="sets"><section class="set" id="base"><label><em class="flip">🚚</em><b>Trucks and tools<small id="bn"></small></b><input type="checkbox" class="sw" id="bs"></label><details class="late"><summary>See the words</summary><p>Untick any word to leave it out.</p><div id="list"></div></details></section><div id="mine"></div></div>
+<div id="sets"><section class="set" id="base"><label><em class="flip">🚚</em><b>Trucks and tools<small id="bn"></small></b><input type="checkbox" class="sw" id="bs"></label><details class="late"><summary>See the words</summary><p>Untick any word to leave it out.</p><div id="list"></div></details></section><p id="rec" role="status" class="late" hidden></p><div id="mine"></div></div>
 </section><section class="card "><h3>Get more sets</h3><p id="ld"></p><div class="row" style="margin-top:0"><button class="btn" id="shop">See more sets</button></div><p id="lmsg" role="status" style="margin-top:10px"></p><div id="lib"></div><div class="late" style="margin-top:14px"><button class="btn q" id="upg">Check for new words now</button><p id="upm" role="status" style="margin-top:10px"></p></div><label class="gm late" style="cursor:pointer;margin-top:14px"><div><h3>Check by itself</h3><p>Looks for new and updated sets about once a day. It asks here before it downloads anything.</p></div><input type="checkbox" class="sw" id="asw"></label>
 </section><section class="card late"><h3>Load sets from a file</h3><p>Pick a word set file from Downloads. You can pick several at once.</p><div class="row" style="margin-top:0"><label class="btn">Load word sets<input type="file" id="file" multiple accept=".json,application/json,text/plain"></label></div>
 </section><section class="card late"><details class="late" id="own"><summary>Make your own set</summary><p>Type or paste words, with an emoji after each one for its picture. Sentences of three to seven words go to the sentence game. Then tap "Check the words".</p>
@@ -198,10 +199,10 @@ summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}s
 </section><section class="card "><h3>Progress</h3><div class="row"><button id="reset">Start progress over</button></div></section></div>
 <div class="tab" id="t-sayt"><section class="card "><h3>How it works</h3><p>A truck or train rolls in with a word on it. Your child says the word, and you secretly make it go, as if it heard your child. There is no wrong answer.</p><p>If your child opens this game alone, the road is closed and Luke is digging. It stays that way until a grown-up opens it.</p>
 <h3>Open the road</h3><p>On the screen, touch and hold the padlock symbol under the road sign for two seconds.</p><h3>While you play</h3><div class="nat"><ol><li><b>Volume up</b>, or a Bluetooth selfie remote: they said it, so it goes. After the picture, press it again for the next word.</li><li><b>Volume down</b>: the word is read slowly, to help them.</li></ol><p>These buttons change the volume as usual everywhere else in the app.</p><h3>Without the buttons</h3></div><ol><li><b>They said it:</b> hold the top right corner of the screen for half a second.</li><li><b>Help them:</b> hold the bottom left corner for half a second.</li></ol><p>The road closes again when you leave the game, or after three minutes without you.</p></section></div>
-<div class="tab" id="t-about"><section class="card "><h3>Show me around</h3><p>A quick look at how the games work.</p><div class="row" style="margin-top:0"><button class="btn" id="retour">See the tour again</button><button class="btn q" id="again">Go through setup again</button></div></section><section class="card "><h3>Good to know</h3><p>The yellow button says the word again. After two misses, the right truck starts to hop. After a miss, the next word is one they know.</p></section><section class="card "><h3>Credits</h3><p>Everything here is free to share and to use, including commercially. The sentence pictures and extra word sets use Google's Noto Emoji. The tune was written for this game. The photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.2.2</p></section></div></div>
+<div class="tab" id="t-about"><section class="card "><h3>Show me around</h3><p>A quick look at how the games work.</p><div class="row" style="margin-top:0"><button class="btn" id="retour">See the tour again</button><button class="btn q" id="again">Go through setup again</button></div></section><section class="card "><h3>Good to know</h3><p>The yellow button says the word again. After two misses, the right truck starts to hop. After a miss, the next word is one they know.</p></section><section class="card "><h3>Credits</h3><p>Everything here is free to share and to use, including commercially. The sentence pictures and extra word sets use Google's Noto Emoji. Luke's voice is Kokoro, which is free to use. The tune was written for this game. The photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.3</p></section></div></div>
 <div id="foot"><button id="bk">Back</button><div class="dots" id="sd"><i></i><i></i><i></i></div><button id="ok">Done</button></div></dialog>
 <dialog id="tour" aria-labelledby="th"><div id="stage"><div class="gnd"></div><div class="dirtg"></div><button id="tskip">Skip</button><div></div></div><div id="say2" aria-live="polite"><h2 id="th" tabindex="-1"></h2><p id="tp"></p></div><div id="tfoot"><button id="tback">Back</button><div class="dots" id="td"></div><button id="tnext">Next</button></div></dialog>
-<script src="trains.js"></script><script src="music.js"></script><script src="lists.js"></script><script src="audio.js"></script><script src="words.js"></script>
+<script src="trains.js"></script><script src="music.js"></script><script src="voice.js"></script><script src="lists.js"></script><script src="audio.js"></script><script src="words.js"></script>
 <script>{
 const $=i=>document.getElementById(i),B=document.body,G=$('game');
 const INK='#1f2b36',COL=['#e23b2e','#1f7fd1','#2f9e52','#8a4fbf'];
@@ -235,22 +236,28 @@ function icons(){
   const n=style('word')==='train'?'trains':'trucks';$('ttl').textContent=S.name?`${S.name}\u2019s word ${n}`:`Word ${n}`;
 }
 const save=()=>{try{localStorage.truckWords=JSON.stringify(S)}catch{}};
-// One audio element, unlocked by the Play tap, so iPad Safari lets later sounds play by themselves
+// One audio element, unlocked by the Play tap, so later sounds may play by themselves
 const A=new Audio(),FX=new Audio();A.preload='auto';
 // engine noises have their own player, so the picture and the word need not wait for them
 const fx=k=>{FX.src=AUDIO[k];FX.play().catch(()=>{})};
 let turn=0,pt=0;
 // Words that came without a recording are read by the device's own voice
 const N=window.Native,waits={};let sid=0;window.nativeSpoken=id=>{waits[id]?.();delete waits[id]};
-const speak=(w,rate,pitch=1)=>new Promise(r=>{const max=2500+w.length*130;
+// (pitched to sit near Luke's voice)
+const speak=(w,rate,pitch=1.35)=>new Promise(r=>{const max=2500+w.length*130;
   if(N){const id=++sid;waits[id]=r;setTimeout(()=>nativeSpoken(id),max);N.say(w,rate,pitch,id);return}
-  const y=window.speechSynthesis;if(!y)return r();y.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=rate;u.pitch=pitch;u.onend=u.onerror=r;setTimeout(r,max);y.speak(u)});
-const hush=()=>{A.pause();FX.pause();if(N)N.hush();else window.speechSynthesis?.cancel()};
-const play=k=>new Promise(r=>{const id=++pt;let t;const end=()=>{clearTimeout(t);A.removeEventListener('ended',end);r()};A.addEventListener('ended',end);t=setTimeout(end,6000);if(!AUDIO[k]){A.pause();speak(k.replace('_slow',''),k.endsWith('_slow')?.42:.8).then(end);return}A.src=AUDIO[k];A.play().catch(()=>{if(id===pt)end()})});
-// Luke the mole's own lines. With a name he speaks in the device's voice, pitched up; without one, or if it stays silent, in his recorded voice
-async function luke(text,rec){
-  if(S.name){if(N)for(let i=0;i<8&&!N.voice();i++)await nap(150);if(!N||N.voice()){const a=Date.now();await speak(`Hi, ${S.snd||S.name}! ${text}`,.95,1.35);if(Date.now()-a>500)return}}
-  await play(rec);
+  const y=window.speechSynthesis;if(!y)return r();y.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=rate;const guy=y.getVoices().find(v=>/^en/.test(v.lang)&&/Aaron|Alex|Reed|Evan|Nathan|\bMale/.test(v.name));if(guy)u.voice=guy;u.pitch=guy?pitch:.95;u.onend=u.onerror=r;setTimeout(r,max);y.speak(u)});
+let lk=0;const hush=()=>{lk++;A.pause();FX.pause();if(N)N.hush();else window.speechSynthesis?.cancel()};
+const play=k=>new Promise(r=>{const id=++pt;let t;const end=()=>{clearTimeout(t);A.removeEventListener('ended',end);r()};A.addEventListener('ended',end);t=setTimeout(end,6000);if(k==='l_name'){A.src=clip.a;A.play().catch(()=>{if(id===pt)end()});return}if(!AUDIO[k]){A.pause();speak(k.replace('_slow',''),k.endsWith('_slow')?.42:.8).then(end);return}A.src=AUDIO[k];A.play().catch(()=>{if(id===pt)end()})});
+// Luke's own lines, one recording after another. "Hi" and the child's name come from Luke's own voice if the phone has made that recording,
+// and otherwise the device's voice says the name. The recording and the name stay on this phone
+let clip={};try{clip=JSON.parse(localStorage.truckName||'{}')}catch{}
+const nameKey=()=>(S.snd||S.name).trim(),ownHi=()=>!!S.name&&clip.k===nameKey()&&/^data:audio\/wav/.test(clip.a);
+async function luke(...lines){
+  const me=++lk;
+  if(ownHi())await play('l_name');
+  else{await play('l_hi');if(me===lk&&S.name){if(N)for(let i=0;i<8&&!N.voice();i++)await nap(150);if(me===lk&&(!N||N.voice()))await speak(`${S.snd||S.name}!`,.95)}}
+  for(const l of lines){if(me!==lk)return;await play(l)}
 }
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -264,7 +271,7 @@ function mix(){
   for(const k in AUDIO)if(!RECORDED.has(k))delete AUDIO[k];
   const decks=base?[BUILT]:[];
   for(const l of on){const d=[];decks.push(d);
-    for(const k in l.voices||{})AUDIO[k]??=l.voices[k];
+    for(const k in l.voices||{})if(l.voices[k]!=='-')AUDIO[k]??=l.voices[k];
     l.words.forEach((x,i)=>{if(x.say)AUDIO[x.w]??=x.say;if(x.w.includes(' '))return;if(x.slow)AUDIO[x.w+'_slow']??=x.slow;d.push(x.w);
       if(BUILT.includes(x.w)&&(base||!x.img))return;if(WORDS[x.w]?.set)return;
       WORDS[x.w]={...(x.img?{img:x.img}:Lists.pic(x,i)),alt:x.w,slow:FIRST[x.w]?.slow||(x.slow?x.sec||1.1:1.2),near:x.near?.length>2?x.near:FIRST[x.w]?.near||Lists.near(x.w,BUILT),set:1}})}
@@ -402,7 +409,7 @@ function guide(){sm='open';sayBusy=true;$('unl').classList.remove('hold');$('gui
 $('gstart').onclick=()=>{$('guide').hidden=true;keys(1);unlock()};
 async function unlock(){
   sm='open';sayBusy=true;const t=++turn;$('trucks').innerHTML='';G.classList.add('hello');look(innerWidth/2,innerHeight/2);stay();
-  $('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';await luke(`Say the word, and the ${style('say')} will go!`,style('say')==='train'?'sayhello_t':'sayhello');G.classList.remove('hello');if(t===turn)sayRound();
+  $('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';await luke('l_say_'+style('say'));G.classList.remove('hello');if(t===turn)sayRound();
 }
 // k is 'up' (he said it) or 'down' (help him)
 async function signal(k){
@@ -431,7 +438,7 @@ $('win').onclick=()=>{if($('next').style.visibility==='')sm?sayRound():round()};
 // Each session opens with the mole waving and saying what to do. A tap skips it. Coming back after 10 minutes is a new session
 let last=0,skip=null;addEventListener('pointerdown',()=>{last=Date.now()});
 const hello=async t=>{G.classList.add('hello');$('trucks').innerHTML='';look(innerWidth/2,innerHeight/2);$('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';$('hi').style.fontSize=S.name.length>5?`calc(clamp(22px,5vmin,46px)*${Math.max(.45,9/(S.name.length+4))})`:'';
-  const v=style(tm?'sent':'word');if(tm&&N)await nap(500);await Promise.race([luke(`Let's play word ${v}s! Touch the ${v} with the word${tm?'s':''} I say.`,tm?(v==='train'?'hellotrain':'hello_st'):v==='train'?'hello_wt':'hello').then(()=>nap(200)),new Promise(r=>skip=r)]);skip=null;if(t===turn)hush();G.classList.remove('hello');if(t===turn)round()};
+  const v=style(tm?'sent':'word');if(tm&&N)await nap(500);await Promise.race([luke('l_play_'+v,(tm?'l_words_':'l_word_')+v).then(()=>nap(200)),new Promise(r=>skip=r)]);skip=null;if(t===turn)hush();G.classList.remove('hello');if(t===turn)round()};
 let met=false,metT=false;
 $('go3').onclick=()=>{tm=true;recent=[];G.classList.add('train');N?.wide?.(true);$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(metT)play(style('sent')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{metT=true;if(N||!S.name){A.src=AUDIO.boing;A.play().then(()=>{},()=>{})}hello(t)}};
 $('go').onclick=()=>{recent=[];$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(met)play(style('word')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{met=true;hello(t)}};
@@ -446,6 +453,7 @@ $('list').innerHTML=Object.keys(NM).map(g=>`<section><b>${NM[g]}</b><div>${BUILT
 // The games and the help say "your child". Only the two level lines use he or she, and only after a parent has picked one
 const WHO=()=>({boy:'He',girl:'She'})[S.sex]||'Your child';
 const show=()=>{
+  vox();
   $('nm').value=S.name;$('snd').value=S.snd;for(const e of $('sex').querySelectorAll('input'))e.checked=e.value===S.sex;
   const sv=Object.keys(S.st).map(style),both=sv.join()==='truck,train,truck',same=sv.every(x=>x===sv[0]);for(const e of $('stall').querySelectorAll('input'))e.checked=e.value==='both'?both:same&&e.value===sv[0];
   for(const k in S.st)for(const e of $('st-'+k).querySelectorAll('input'))e.checked=e.value===style(k);
@@ -468,16 +476,56 @@ const STEP=[['kid','Who\u2019s playing?'],['games','Trucks or trains?'],['lists'
 const step1=n=>{at=n;for(const b of $('tabs').children)$('t-'+b.dataset.t).hidden=b.dataset.t!==STEP[n][0];$('dt').textContent=STEP[n][1];$('bk').style.visibility=n?'':'hidden';$('ok').textContent=n<2?'Next':'Done';[...$('sd').children].forEach((e,i)=>e.classList.toggle('at',i===n));$('scr').scrollTop=0};
 const setup=()=>{$('dlg').classList.add('setup');show();mine();step1(0);if(!$('dlg').open)$('dlg').showModal();music()};
 $('bk').onclick=()=>step1(at-1);
-$('dlg').addEventListener('close',()=>{S.setup=1;save();icons();hush();upShow();upCheck();if(!S.tour)tour();else music()});$('again').onclick=setup;
+$('dlg').addEventListener('close',()=>{S.setup=1;save();if(voxHas&&S.name&&!ownHi())voxMake();icons();hush();upShow();upCheck();if(!S.tour)tour();else music()});$('again').onclick=setup;
 const clean=(e,n)=>e.value.replace(/[^\p{L}\p{M} .'\u2019-]/gu,'').replace(/\s+/g,' ').trim().slice(0,n);
-$('nm').oninput=()=>{S.name=clean($('nm'),16);save()};$('snd').oninput=()=>{S.snd=clean($('snd'),40);save()};
+$('nm').oninput=()=>{S.name=clean($('nm'),16);save();vox()};$('snd').oninput=()=>{S.snd=clean($('snd'),40);save();vox()};
 for(const i of['nm','snd'])$(i).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('sex').onchange=e=>{S.sex=e.target.value;save();show()};
 for(const k in S.st)$('st-'+k).onchange=e=>{S.st[k]=e.target.value;save();icons();show()};
 $('stall').onchange=e=>{const v=e.target.value;S.st=v==='both'?{word:'truck',sent:'train',say:'truck'}:{word:v,sent:v,say:v};save();icons();show()};
 for(const e of document.querySelectorAll('.i1'))e.innerHTML=truck(COL[0],'');for(const e of document.querySelectorAll('.i2'))e.innerHTML=loco(COL[1],'');
 document.querySelector('.v1').innerHTML=one('truck',COL[0],'');document.querySelector('.v2').innerHTML=one('train',COL[1],'');document.querySelector('.v3').innerHTML=`<svg viewBox="0 0 330 238"><svg x="0" y="0" width="200" height="144">${one('truck',COL[0],'')}</svg><svg x="130" y="94" width="200" height="144">${loco(COL[1],'')}</svg></svg>`;
-$('hear').onclick=async()=>{const m=$('hmsg');m.textContent='';if(!S.name){m.textContent='Type a name first.';return}if(N&&!N.voice()){m.textContent='This phone has no English text-to-speech voice. Turn one on in the phone\u2019s settings, under text-to-speech.';return}if(gain)gain.gain.setTargetAtTime(0,ac.currentTime,.05);await speak(`Hi, ${S.snd||S.name}! Let's play word ${style('word')}s!`,.95,1.35);music()};
+const hearIt=async()=>{if(gain)gain.gain.setTargetAtTime(0,ac.currentTime,.05);await luke('l_play_'+style('word'));music()};
+$('hear').onclick=async()=>{const m=$('hmsg');m.textContent='';if(!S.name){m.textContent='Type a name first.';return}
+  if(voxHas&&!ownHi()&&await voxMake())return hearIt();
+  if(!ownHi()&&N&&!N.voice())m.textContent='This phone has no English text-to-speech voice, so Luke skips the name. Turn one on in the phone\u2019s settings, under text-to-speech.';
+  hearIt()};
+// ---- Luke's own voice for the name: a one-time download, then the phone makes the recording by itself ----
+let voxHas=false,voxBusy='';
+function vox(msg){
+  if(!N)return;$('vox').hidden=false;const own=ownHi();$('vy').disabled=!!voxBusy;$('vn').hidden=!voxHas||!!voxBusy;$('vb').hidden=!voxBusy;$('vb').classList.toggle('busy',voxBusy==='make');
+  $('vy').textContent=voxBusy==='get'?'Downloading\u2026':voxBusy==='make'?'Luke is practicing\u2026':voxHas?(own?'Say it once more':'Teach Luke the name'):'Download Luke\u2019s voice';$('vy').hidden=!voxHas&&own;
+  $('vt').textContent=msg||(voxBusy==='get'?'You can carry on. Keep the app open until it is done.':voxBusy==='make'?'This can take a minute. The name stays on this phone.':own?`Luke says \u201cHi, ${S.name}!\u201d in his own voice.${voxHas?' If it sounds wrong, change the spelling above and tap Hear Luke say it. You can remove the download to free 92 MB. What Luke has recorded stays.':''}`:voxHas?'Luke\u2019s voice is on this phone. He still has to learn this name.':'Right now your phone\u2019s voice says the name and any words you type in. Luke can say them himself after a one-time 92 MB download, so use Wi-Fi. After that it works offline. The name never leaves this phone.')}
+async function voxMake(){
+  if(voxBusy||!S.name)return false;voxBusy='make';vox();const k=nameKey();let msg='';
+  try{clip={k,a:await Voice.name(k)};try{localStorage.truckName=JSON.stringify(clip)}catch{}}
+  catch(e){console.warn(e);msg=/no sounds/.test(e.message)?'I can\u2019t read that name. Spell it by sound in English letters above, such as shi vawn.':'Luke\u2019s voice didn\u2019t work on this phone, so your phone\u2019s voice will say the name.'}
+  voxBusy='';vox(msg);return!msg}
+$('vy').onclick=async()=>{
+  if(voxBusy)return;
+  if(!voxHas){voxBusy='get';const bar=$('vb').firstChild;bar.style.width='0';vox();
+    try{await Voice.get(f=>{bar.style.width=f*100+'%';$('vy').textContent=`Downloading\u2026 ${Math.floor(f*100)}%`});voxHas=true;voxBusy='';record()}
+    catch(e){console.warn(e);voxBusy='';vox(/quota/i.test(e.name+e.message)?'There is not enough free space on this phone.':'The download stopped. Check the internet connection and tap again. It carries on where it left off.');return}
+    navigator.storage?.persist?.().catch(()=>{})}
+  if(!S.name){vox('Luke\u2019s voice is ready. Type a name above.');return}
+  if((ownHi()||await voxMake())&&$('dlg').open)hearIt()};
+$('vn').onclick=async()=>{await Voice.drop();voxHas=false;vox()};
+if(N)Voice.have().then(h=>{voxHas=h;vox();if(h)record()});
+// Words and sentences that a grown-up typed in come without a recording. With Luke's voice on the phone, he records them once, ahead of time
+let recording=false;
+async function record(){
+  if(recording||!voxHas)return;recording=true;let n=0,bad=0;
+  const note=t=>{$('rec').hidden=!t;$('rec').textContent=t};
+  try{for(;;){
+    const L=(await Lists.all()).filter(l=>!l.rev),jobs=[];
+    for(const l of L){for(const x of l.words)if(!x.say&&!x.mute)jobs.push([l.id,x.w]);for(const w of new Set(l.words.filter(x=>x.w.includes(' ')).flatMap(x=>x.w.split(' '))))if(!l.voices?.[w]&&!RECORDED.has(w)&&!l.words.some(x=>x.w===w))jobs.push([l.id,w,1])}
+    if(!jobs.length||!voxHas)break;const[id,w,part]=jobs[0];note(`Luke is recording your words. ${jobs.length} to go. You can keep playing.`);
+    let r=null;try{r=w.includes(' ')?{say:await Voice.sentence(w)}:await Voice.word(w)}catch(e){console.warn(e);if(!/no sounds|silent/.test(e.message)){bad=1;break}}
+    // the list may have changed meanwhile, so read it again before saving
+    const l=(await Lists.all()).find(x=>x.id===id);if(!l)continue;
+    if(part)(l.voices??={})[w]=r?.say||'-';else for(const x of l.words)if(x.w===w)r?Object.assign(x,r,{made:1}):x.mute=1;
+    if(!await Lists.put(l))break;const old=lists.find(x=>x.id===id);if(old){old.words=l.words;old.voices=l.voices}n++;mix()}}
+  finally{recording=false;note(bad?'Luke\u2019s voice stopped working, so your phone\u2019s voice reads the words you typed.':n?'Luke has recorded all the words you typed.':'')}}
 mo.onpointerdown=e=>{mo.classList.add('hold');ht=setTimeout(()=>{mo.classList.remove('hold');openSet(mo.classList.contains('news')?'lists':undefined)},900)};
 for(const n of['pointerup','pointerleave','pointercancel'])mo.addEventListener(n,()=>{clearTimeout(ht);mo.classList.remove('hold')});
 mo.onkeydown=e=>{if(e.key==='Enter')openSet(mo.classList.contains('news')?'lists':undefined)};mo.oncontextmenu=e=>e.preventDefault();
@@ -503,14 +551,15 @@ async function keep(a,lib){
   let kept=true,added=0;const now=await Lists.all();
   for(const d of a){if(!d.words.length)continue;const o=now.find(l=>l.name===(d.name||'New set'));
     // a grown-up's own photos stay when a set is updated
-    if(o)for(const x of d.words){const y=o.words.find(z=>z.w===x.w);if(y?.own){x.img=y.img;x.own=1}}
+    if(o)for(const x of d.words){const y=o.words.find(z=>z.w===x.w);if(y?.own){x.img=y.img;x.own=1}if(y?.made&&!x.say)Object.assign(x,{say:y.say,slow:y.slow,sec:y.sec,made:1})}
     kept=await Lists.put({id:o?.id||Date.now()-added,name:d.name||'New set',icon:d.icon||'',voices:d.voices||{},on:o?o.on:lib??a.length===1,rev:d.rev||'',words:d.words})&&kept;added++}
-  lists=await Lists.all();mix();mine();upShow();if(lib!==undefined&&kept)return;const n=added===1?`"${a.find(d=>d.words.length).name||'New set'}"`:`${added} word sets`;
+  lists=await Lists.all();mix();mine();upShow();if(typeof voxHas!=='undefined'&&voxHas)record();if(lib!==undefined&&kept)return;const n=added===1?`"${a.find(d=>d.words.length).name||'New set'}"`:`${added} word sets`;
   tell(added?`Added ${n}.${added>1?' Switch on the ones you want.':''}${kept?'':' This device could not save them, so they will be gone when you close the game.'}`:'I could not find any words in that file. Pick a word set file, which ends in .json.');$('msg').scrollIntoView({block:'center'});
 }
 // The library of word sets. The app reads it from the game's public GitHub page, when a grown-up taps the button and, unless it is switched off, once a day to see if anything is new
 const LIB=N?'https://raw.githubusercontent.com/pswiss/word-trucks/main/':'library/';
 $('ld').textContent=N?'Free word sets from the Word trucks page on GitHub. This needs the internet. Nothing about your child is sent.':'Free word sets, ready to add.';
+Voice.base=LIB;
 const grab=async f=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const x=await fetch(LIB+f,{signal:c.signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(!x.ok)throw Error(x.status);return await x.json()}finally{clearTimeout(t)}};
 let busyLib=false;
 const index=async()=>(await grab('index.json')).sets.filter(x=>/^sets\/[a-z0-9-]+\.json$/.test(x.file)&&typeof x.name==='string'),fetchSet=async(x,on)=>{const d=Lists.parse(JSON.stringify(await grab(x.file)));if(!d.words.length)throw 0;d.rev=x.rev;await keep([d],on)};
@@ -622,6 +671,7 @@ const tour=()=>{tourPage(0);if($('dlg').open)$('dlg').close();if(!$('tour').open
 $('tnext').onclick=()=>tp<TOUR().length-1?tourPage(tp+1):$('tour').close();$('tback').onclick=()=>tourPage(tp-1);$('tskip').onclick=()=>$('tour').close();$('retour').onclick=tour;
 $('tour').addEventListener('close',()=>{S.tour=1;save();$('stage').lastElementChild.innerHTML='';music()});
 const rows=[$('go'),$('row')],seen=v=>rows.forEach(e=>e.style.visibility=v);seen('hidden');setTimeout(()=>seen(''),4000);
+if(S.voice!==2){S.voice=2;delete S.chk;save()}
 Promise.race([Lists.all(),new Promise(y=>setTimeout(y,4000,[]))]).then(l=>{lists=l;seen('');mix();mine();icons();if(!S.setup)setup();else if(!S.tour)tour();music();upShow();upCheck();nativeShared()});
 $('ok').onclick=()=>{document.activeElement?.blur();if($('dlg').classList.contains('setup')&&at<2)step1(at+1);else $('dlg').close()};
 $('reset').onclick=()=>{S.s={};S.n=0;S.lvl=0;S.run=0;S.slips=[];S.tl=S.trun=0;save();show();$('reset').textContent='Progress cleared';setTimeout(()=>{$('reset').innerHTML='Start progress over';show()},2500)};
