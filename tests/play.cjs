@@ -4,7 +4,7 @@ const srv=http.createServer((q,r)=>{const f=__dirname+'/../game'+(q.url==='/'?'/
 eval(fs.readFileSync(__dirname+'/../game/words.js','utf8').replace('const WORDS','globalThis.WORDS'));const all=Object.keys(WORDS);
 (async()=>{const b=await chromium.launch();const bad=[];
 const open=async(init,w,h)=>{const p=await(await b.newContext({viewport:{width:w,height:h}})).newPage();p.on('pageerror',e=>bad.push(e.message));
- await p.addInitScript(i=>{if(!localStorage.truckWords)localStorage.truckWords=JSON.stringify({setup:1,...i});const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>st(f,ms/25,...a);window.LOG=[];HTMLMediaElement.prototype.play=function(){LOG.push(Object.keys(AUDIO).find(k=>AUDIO[k]===this.src));st(()=>this.dispatchEvent(new Event('ended')),3);return Promise.resolve()}},init);
+ await p.addInitScript(i=>{if(!localStorage.truckWords)localStorage.truckWords=JSON.stringify({setup:1,tour:1,...i});const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>st(f,ms/25,...a);window.LOG=[];HTMLMediaElement.prototype.play=function(){LOG.push(Object.keys(AUDIO).find(k=>AUDIO[k]===this.src));st(()=>this.dispatchEvent(new Event('ended')),3);return Promise.resolve()}},init);
  await p.goto('http://localhost:8131/');return p};
 const st=p=>p.evaluate(()=>JSON.parse(localStorage.truckWords||'{}'));
 const go=async p=>{await p.evaluate(()=>{LOG.length=0;document.getElementById('go').click()})};

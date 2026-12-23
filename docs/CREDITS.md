@@ -1,23 +1,20 @@
 # Credits and licenses
 
-Everything here is free to share. Some of it asks for credit, which is what this page is for.
+Everything here is free to share and to use, including commercially. Some of it asks for credit, which is what this page is for.
+
+Some truck photos show company names and logos. The photo licenses don't cover those trademarks.
 
 ## Photos in the built-in "Trucks and tools" set
 
-These are from Wikimedia Commons. Each was resized, and some were cropped. The photos marked CC BY-SA stay under that same license if you share or change them.
+These are from Wikimedia Commons. Each was resized. The photos marked CC BY-SA stay under that same license if you share or change them.
 
 | Word | By | Source | License |
 |---|---|---|---|
 | up | Rickjpelleg | [Rickjpelleg's uploads](https://commons.wikimedia.org/wiki/Special:ListFiles/Rickjpelleg) on Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| in | Bernd Schwabe in Hannover | [2022-11-01 Werner Zwingmann in seinem Laster in Benthe.jpg](https://commons.wikimedia.org/wiki/File%3A2022-11-01_Werner_Zwingmann_in_seinem_Laster_in_Benthe.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| on | Adario | [AlphaTauri AT03 on a flatbed truck at the 2022 Canadian Grand Prix.jpg](https://commons.wikimedia.org/wiki/File%3AAlphaTauri_AT03_on_a_flatbed_truck_at_the_2022_Canadian_Grand_Prix.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | van | Vauxford | [Vauxford's uploads](https://commons.wikimedia.org/wiki/Special:ListFiles/Vauxford) on Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| man | Duratray | [CAT 797 SDB BHPBilliton Escondida Chile 2 HR.jpg](https://commons.wikimedia.org/wiki/File%3ACAT_797_SDB_BHPBilliton_Escondida_Chile_2_HR.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | mud | Ildar Sagdejev (Specious) | [2003-11-27 Terex TA30 in the mud.jpg](https://commons.wikimedia.org/wiki/File%3A2003-11-27_Terex_TA30_in_the_mud.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| gas | Aaron Lawrence at English Wikipedia | [WaynePump-sm.jpg](https://commons.wikimedia.org/wiki/File%3AWaynePump-sm.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | mix | AndrewAthias | [AndrewAthias's uploads](https://commons.wikimedia.org/wiki/Special:ListFiles/AndrewAthias) on Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | log | Joe Mabel | [Joe Mabel's uploads](https://commons.wikimedia.org/wiki/Special:ListFiles/Joe_Mabel) on Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| fix | Sergey Rodovnichenko from Moscow, Russia | [A man working on an engine of a ZiL-5301.jpg](https://commons.wikimedia.org/wiki/File%3AA_man_working_on_an_engine_of_a_ZiL-5301.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | red | Jean Housen | [20110715 liege01.jpg](https://commons.wikimedia.org/wiki/File%3A20110715_liege01.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | big | Lechhabmed | [Caterpillar-797-haul-truck-the-big-mining-truck.jpg](https://commons.wikimedia.org/wiki/File%3ACaterpillar-797-haul-truck-the-big-mining-truck.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | dig | Jonn Leffmann | [Jonn Leffmann's uploads](https://commons.wikimedia.org/wiki/Special:ListFiles/Jonn_Leffmann) on Wikimedia Commons | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
@@ -35,12 +32,13 @@ These are from Wikimedia Commons. Each was resized, and some were cropped. The p
 ## Drawings
 
 - Luke the mole, the trucks, the trains, the scenery and the tool drawings were made for this game. They are released into the public domain under [CC0 1.0](../licenses/CC0-1.0.txt).
-- The pictures for the built-in sentences and for all the extra word sets use [Noto Emoji](https://github.com/googlefonts/noto-emoji), copyright Google LLC, under the [Apache License 2.0](../licenses/Apache-2.0.txt). The emoji were placed on backgrounds, resized and saved as JPEG. The backgrounds and layouts are CC0.
+- The pictures for the built-in sentences, for the words in, on, man, gas and fix, and for all the extra word sets use [Noto Emoji](https://github.com/googlefonts/noto-emoji), copyright Google LLC, under the [Apache License 2.0](../licenses/Apache-2.0.txt). The emoji were placed on backgrounds, resized and saved as JPEG. The backgrounds and layouts are CC0.
 
 ## Words and voices
 
 - The word lists and sentences are CC0.
 - The recordings were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache 2.0 text-to-speech model, and are released under CC0. The engine and horn sounds were made in code, and are CC0 too.
+- The title music was written for this game and made in code. It is CC0.
 
 ## Lettering
 
