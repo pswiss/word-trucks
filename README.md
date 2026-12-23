@@ -8,7 +8,7 @@ Word Trucks is a free game for young children who are starting to read. I say a 
 
 There are no ads, no accounts and nothing to buy.
 
-### [⬇️ Download the app for Android](https://github.com/pswiss/word-trucks/releases/latest/download/word-trucks.apk)
+### [⬇️ Download the app for Android](https://github.com/pswiss/word-trucks/raw/main/word-trucks.apk)
 
 It's about 73 MB, because my voice is packed inside. Wi-Fi is best.
 

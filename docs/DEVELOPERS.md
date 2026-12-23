@@ -13,7 +13,7 @@ The game is one plain web page, with no build step and no dependencies. The Andr
 
 ## Building the app
 
-The finished app is not in the repository. Each version is attached to a [release](https://github.com/pswiss/word-trucks/releases) as `word-trucks.apk`.
+The finished app is `word-trucks.apk`, in the top folder. It is about 73 MB, and GitHub refuses files over 100 MB.
 
 `android/build.sh` needs a JDK, Ubuntu's `aapt`, `dalvik-exchange`, `zipalign` and `apksigner` packages, and an `android.jar`.
 
