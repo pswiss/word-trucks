@@ -55,7 +55,7 @@ There are five buttons, one for each game: **Find the word**, **Sound train**, *
 
 **What helps first:** knowing the sound most letters make, such as "mmm" for m. If your child isn't there yet, sing the sounds together for a while, then come back.
 
-**Games marked "Experimental"** are new, and their letter sounds are still being improved.
+**Four games are marked "Experimental"**: Sound train, Build the word, Find the letter and Say the letter. They are new, and their letter sounds are still being improved.
 
 **After ten words** I park the trucks and say "All done! Great driving!" That makes it easier to put the phone down. You can tap **Keep playing**, or turn this off in Settings, under **Games**.
 
@@ -69,7 +69,7 @@ I say a word, and your child taps the truck that carries it. When they get it, t
 
 If they tap a different one, I say "Oops!", my hat falls over my eyes, and we wait two seconds. Then they try again. Nobody loses.
 
-### 2. Sound train
+### 2. Sound train (experimental)
 
 <img src="docs/img/game-sounds.png" width="420" alt="A train with one car for each sound: sh, i and p"> <img src="docs/img/game-syllables.png" width="420" alt="A train with one car for each syllable: trac and tor">
 
@@ -96,7 +96,7 @@ A truck rolls in with a word on it. Your child says it out loud, and the truck d
 
 A Bluetooth selfie remote usually works as the volume up button, so you can sit back and look innocent.
 
-### 4. Build the word
+### 4. Build the word (experimental)
 
 <img src="docs/img/game-build.png" width="420" alt="A train with room for three cars, one of them filled, and two loose cars below">
 
@@ -118,9 +118,8 @@ The same idea, with a short sentence. Each car carries one word.
 
 Tap **More** on the first screen.
 
-- **Find the letter.** I make a sound, such as "mmm". Your child taps the truck with that letter.
-- **Say the letter.** Your child sees a letter and says its sound. It works like Say the word: you open the road, and you secretly make the truck go.
-- Both letter games are marked "Experimental" for now.
+- **Find the letter (experimental).** I make a sound, such as "mmm". Your child taps the truck with that letter.
+- **Say the letter (experimental).** Your child sees a letter and says its sound. It works like Say the word: you open the road, and you secretly make the truck go.
 - **Letter pairs.** Switch this on to add **sh**, **ch** and **th**, and later ee, oo and more.
 - **How it's going.** Hold this button for one second. It shows which words your child knows, which sounds get mixed up, and one thing to try together away from the screen. It's a guess from taps, not a test, and it stays on your phone.
 - **Settings** live here too.
