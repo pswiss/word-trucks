@@ -58,3 +58,7 @@ Put a JSON file in `sets/`, using lowercase letters, digits and hyphens in its n
 - `voices`: recordings of other words that appear in the sentences.
 
 Only add pictures and recordings that are free to share, and credit them in [CREDITS.md](CREDITS.md).
+
+## Scenery
+
+`scene()` in `game/index.html` picks the background: a road for trucks, fields and a railway for trains. `banks()` finds each track in a game and puts a bank of grass under it, so trains never float in the sky.

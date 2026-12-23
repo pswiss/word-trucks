@@ -90,7 +90,7 @@ This one needs you, and it has a secret.
 
 A truck rolls in with a word on it. Your child says it out loud, and the truck drives off as if it heard them. **Really, it's you, pressing a volume button.**
 
-- **To start,** touch and hold the big padlock symbol on the screen for two seconds. It fills up green, then opens. A card reminds you which button does what. Until then, the road is closed and I'm busy digging, so your child won't get stuck if they open it alone.
+- **To start,** touch and hold the big padlock symbol on the screen for two seconds. It fills up green, then opens. A card reminds you which button does what. Until then, the road is closed, I say that we need a grown-up for this game, and I'm busy digging, so your child won't get stuck if they open it alone.
 - **Volume up:** they said it! The truck goes, and a picture appears. When the arrow shows, press volume up again for the next word.
 - **Volume down:** I sound the word out to help.
 
