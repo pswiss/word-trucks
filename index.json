@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "file": "sets/farm-animals.json",
+   "name": "Farm animals",
+   "icon": "🐷",
+   "words": 11,
+   "sentences": 6,
+   "bytes": 588130,
+   "rev": "c2c1260815"
+  },
+  {
+   "file": "sets/zoo-animals.json",
+   "name": "Zoo animals",
+   "icon": "🦁",
+   "words": 13,
+   "sentences": 6,
+   "bytes": 683607,
+   "rev": "4ac94e1773"
+  },
+  {
+   "file": "sets/bugs-and-garden.json",
+   "name": "Bugs and garden",
+   "icon": "🐞",
+   "words": 11,
+   "sentences": 6,
+   "bytes": 611526,
+   "rev": "983ee6e449"
+  },
+  {
+   "file": "sets/food.json",
+   "name": "Food",
+   "icon": "🍎",
+   "words": 13,
+   "sentences": 6,
+   "bytes": 749381,
+   "rev": "fca6f39b9d"
+  },
+  {
+   "file": "sets/clothes.json",
+   "name": "Clothes",
+   "icon": "👕",
+   "words": 13,
+   "sentences": 6,
+   "bytes": 641177,
+   "rev": "71db4062ff"
+  },
+  {
+   "file": "sets/my-body.json",
+   "name": "My body",
+   "icon": "👀",
+   "words": 12,
+   "sentences": 6,
+   "bytes": 581946,
+   "rev": "f0444c4442"
+  },
+  {
+   "file": "sets/at-home.json",
+   "name": "At home",
+   "icon": "🏠",
+   "words": 13,
+   "sentences": 6,
+   "bytes": 630807,
+   "rev": "5073931fa8"
+  },
+  {
+   "file": "sets/things-that-go.json",
+   "name": "Things that go",
+   "icon": "🚀",
+   "words": 12,
+   "sentences": 6,
+   "bytes": 742896,
+   "rev": "ac6a3a9768"
+  },
+  {
+   "file": "sets/sky-and-weather.json",
+   "name": "Sky and weather",
+   "icon": "🌈",
+   "words": 11,
+   "sentences": 6,
+   "bytes": 553888,
+   "rev": "8c054497d1"
+  },
+  {
+   "file": "sets/sea-animals.json",
+   "name": "Sea animals",
+   "icon": "🐳",
+   "words": 11,
+   "sentences": 6,
+   "bytes": 701309,
+   "rev": "951fceb9d0"
+  }
+ ]
+}

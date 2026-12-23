@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Truck word game</title>
+<meta name="claude:search" content="A listen-and-tap reading game for young children, made for iPad. The game says a short word and toy trucks roll in carrying written words, or trains carrying short sentences. Tapping the right truck shows a truck, tool or garage picture; a wrong tap makes a mole in a hard hat say uh oh, with a two second red light. Bright construction-site look. Also called a sight word, CVC word or phonics game.">
+<style>
+@font-face{font-family:Andika;src:url(andika.woff2) format("woff2");font-weight:700}
+:root{color-scheme:light;--ink:#1f2b36;--y:#ffc421;--o:#f26b21;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#8b5a35;color:var(--ink);font:700 17px/1.4 Andika,"Comic Sans MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:5px solid #fff;outline-offset:3px;border-radius:18px}
+[hidden]{display:none!important}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+#game{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto 27%}
+#sky{display:grid;place-items:center}
+#say{width:min(26vmin,220px);aspect-ratio:1;margin-top:var(--st)}
+#say svg,.truck svg,#go svg{display:block;width:100%;height:100%;overflow:visible}
+#say.talk svg{animation:talk .35s infinite alternate}
+#say:active{transform:scale(1.06,.9)}
+#trucks{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.5vw;padding:0 max(3vw,var(--sr)) 0 max(3vw,var(--sl));margin-bottom:-2vh;z-index:1}
+.truck{transition:opacity .15s}.bd,.car{transform-box:fill-box;transform-origin:50% 100%}.bd{transition:transform .09s ease-out}.truck:active .bd,#start button:active .bd{transform:scale(1.06,.88)}
+.wait .truck{opacity:.45}
+.in .truck{animation:drive .62s backwards;animation-delay:var(--d,0s)}.in .bd{animation:brake .62s backwards;animation-delay:var(--d,0s)}.in .wh{animation:spin .3s 2 linear;animation-delay:var(--d,0s)}.truck:nth-last-child(2){--d:.06s}.truck:nth-last-child(3){--d:.12s}.truck:nth-last-child(4){--d:.18s}
+.truck.no .bd{animation:nope .42s}
+.truck.hint svg{animation:bounce .62s infinite;transform-origin:50% 100%}
+#corner{position:fixed;right:calc(2vw + var(--sr));bottom:0;height:27vh;display:flex;align-items:flex-end;gap:1vw;pointer-events:none;z-index:2}
+#mole{height:26vh;width:auto;overflow:visible}
+#light{height:19vh;width:auto;margin-bottom:3vh}
+#mole #body{pointer-events:auto}
+#body,#armL,#armR{transition:transform .18s cubic-bezier(.3,1.6,.5,1)}#hat{transition:transform .26s cubic-bezier(.3,1.9,.5,1) .05s}#pup{transition:transform .1s}#mole{animation:breathe 1.7s infinite alternate ease-in-out;transform-origin:50% 100%}
+#body{transform-origin:105px 230px}#hat{transform-origin:105px 60px}#armR{transform-origin:160px 150px}#armL{transform-origin:50px 150px}
+#lids{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.5s infinite}
+#oh,#grin,#zz{display:none}
+.wait #hat{transform:translate(4px,34px) rotate(-7deg)}.wait #body{animation:bob .35s 3 alternate}
+.wait #armR,.wait #armL{transform:rotate(0)}.wait #smile{display:none}.wait #oh{display:block}
+[data-m=listen] #body{transform:rotate(-7deg)}[data-m=listen] #armR{transform:rotate(-100deg)}
+[data-m=cheer] #body{animation:jump .46s 2}[data-m=cheer] #hat{animation:lag .46s 2 .04s}[data-m=cheer] #armR{animation:flapR .15s 6 alternate}[data-m=cheer] #armL{animation:flapL .15s 6 alternate .03s}
+[data-m=cheer] #smile,[data-m=poke] #smile,[data-m=wave] #smile{display:none}[data-m=cheer] #grin,[data-m=poke] #grin,[data-m=wave] #grin{display:block}
+.big[data-m=cheer] #hat{animation:toss .8s cubic-bezier(.3,.2,.5,1)}
+[data-m=poke] #body{animation:duck .55s ease-in-out}
+[data-m=wave] #armL{animation:hey .3s 8 alternate ease-in-out}[data-m=wave] #body{transform:rotate(-4deg) translateY(-12px)}
+[data-m=sleep] #lids{animation:none;transform:scaleY(1)}[data-m=sleep] #body{animation:snore 1.8s infinite alternate ease-in-out}[data-m=sleep] #zz{display:block}[data-m=sleep] #smile{display:none}[data-m=sleep] #oh{display:block}
+#zz text{animation:zz 2.4s infinite}#zz text+text{animation-delay:.8s}
+.nudge #say svg{animation:talk .4s 6 alternate}
+.truck.go{z-index:5;animation:zoom-off .78s forwards}.truck.go .bd{animation:launch .78s forwards}.truck.go .wh{animation:spin .16s linear infinite}
+.truck .wh{transform-box:fill-box;transform-origin:center}.puff{display:none}.truck.go .puff{display:block;animation:puff .45s infinite}.truck.go .puff+.puff{animation-delay:.15s}
+.truck.bye{opacity:.25}.truck.bye .bd{transform:scale(1.02,.94)}
+#red{fill:#5b2320}#green{fill:#38d467}.wait #red{fill:#ff4a3d}.wait #green{fill:#1c4a2c}
+#uh,#hi{background:#fff;border:5px solid var(--ink);border-radius:26px;padding:.1em .6em;font-size:clamp(22px,5vmin,46px);margin-bottom:15vh;visibility:hidden}
+#hi{display:none}.hello #hi{display:block;visibility:visible;animation:pop .25s}.hello #uh,.hello #light{display:none}
+#corner{transition:transform .45s cubic-bezier(.3,1.3,.5,1);transform-origin:100% 100%}.hello #corner{transform:scale(1.7)}
+.hello #body{transform:rotate(-4deg) translateY(-12px)}.hello #armL{animation:hey .3s infinite alternate ease-in-out}.hello #hi{position:absolute;right:72%;bottom:94%;margin:0;white-space:nowrap}.hello #smile{display:none}.hello #grin{display:block;transform-box:fill-box;transform-origin:50% 0;animation:chat .16s infinite alternate}
+.wait #uh{visibility:visible;animation:pop .25s}
+#home{position:fixed;left:calc(14px + var(--sl));top:calc(14px + var(--st));width:52px;height:52px;opacity:.75;z-index:3}
+#win{position:fixed;inset:0;z-index:5;background:var(--y);display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%}
+#pic{position:relative;overflow:hidden;border-bottom:8px solid var(--ink);animation:zoom .34s;transform-origin:50% 80%}
+#pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#pic #pb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px);transform:scale(1.12)}#ph{z-index:1}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(4vw,var(--sr)) var(--sb) max(4vw,var(--sl))}
+#word{grid-column:2;white-space:nowrap;font-size:calc(var(--k,1)*clamp(90px,24vmin,230px));line-height:1.35;letter-spacing:.06em}
+#word span{display:inline-block;transition:color .12s,transform .12s}#word .lit{color:#c93a0a;transform:translateY(-6%);animation:leap .3s}#next{animation:pop .25s}
+#next{justify-self:end;width:clamp(70px,15vmin,130px);aspect-ratio:1;border-radius:50%;background:var(--o);border:6px solid var(--ink);display:grid;place-items:center}
+#next svg{width:56%}
+#start{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:2.4vh;padding:20px;text-align:center}
+#start h1{margin:0;background:#fff;border:5px solid var(--ink);border-radius:18px;padding:.15em .6em .2em;font-size:clamp(34px,6.4vmin,60px);line-height:1.1}
+#go{width:min(62vw,42vh,480px)}
+#more{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 18px;min-height:44px}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:auto;color:var(--ink);background:#fff;font-size:16px;-webkit-user-select:text;user-select:text}
+#top{position:sticky;top:0;z-index:2;background:var(--y);border-bottom:4px solid var(--ink);padding:calc(10px + var(--st)) max(18px,var(--sr)) 10px max(18px,var(--sl));display:flex;align-items:center;justify-content:space-between}
+#dt:focus{outline:0}#top h2{margin:0;font-size:28px;line-height:1.2}#top button{min-height:48px;padding:0 24px;border-radius:14px;background:var(--ink);color:#fff}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(18px,var(--sr)) 0 max(18px,var(--sl))}#tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:12px;background:#e9edf0}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
+.tab{padding:6px max(18px,var(--sr)) calc(40px + var(--sb)) max(18px,var(--sl));max-width:820px}
+dialog h3{margin:22px 0 8px;font-size:20px}dialog p,dialog li{margin:0 0 10px}dialog ol{margin:0 0 12px;padding-left:24px}
+#txt{width:100%;min-height:120px;font:inherit;font-size:18px;padding:12px;border:3px solid var(--ink);border-radius:14px;resize:vertical;background:#fff;color:inherit}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;background:var(--y);display:inline-flex;align-items:center;cursor:pointer}.btn.q{background:#e6eaee}.btn input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{background:#e2f4e6;border-radius:12px;padding:10px 14px}#prev{background:#fff4d1;border-radius:14px;padding:14px;margin-top:14px}#prev div,.lst div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#prev span,.lst .w{border:2px solid #b9c3cb;border-radius:12px;background:#fff;padding:6px 12px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:18px}
+.lst{border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:14px}.lst>label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:19px}.lst .w{cursor:pointer}.lst .w img{width:46px;height:32px;object-fit:cover;border-radius:6px}.lst .w input{position:absolute;opacity:0;width:1px;height:1px}
+#lib .set{display:flex;align-items:center;gap:12px;min-height:66px}#lib .set b{flex:1;line-height:1.25;font-size:19px}#lib .btn{flex:none}#lib .btn:disabled{background:#e2f4e6}
+#ask{background:#f0f3f5;border-radius:12px;padding:12px 14px}
+#go,#go2{position:relative}#go2{width:min(36vw,22vh,280px)}#go2,#go3{flex:none}#more{position:relative;overflow:hidden}#more i{position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:0 50%}#more.hold i{transform:none;transition:transform .9s linear}#more b{position:relative}
+.dirt{opacity:0}#row{display:flex;gap:4vw;justify-content:center;align-items:end}#go3{width:min(46vw,30vh,340px)}#go3 svg{display:block;width:100%;height:auto;overflow:visible}
+.train #trucks{grid-template-columns:minmax(0,1fr);gap:1.2vh;align-content:center}.train #trucks .truck{width:100%}.train .truck svg{height:auto;max-height:23vh}.train .truck.go{animation:chug 1.2s forwards}.train .truck.go .bd{animation:none}.train .truck.go .car{animation:tug .34s 2;animation-delay:calc(var(--i)*.035s)}.train .in .bd{animation:none}
+.steam{transform-box:fill-box;animation:steam 1.8s infinite}.steam+.steam{animation-delay:.6s}.steam+.steam+.steam{animation-delay:1.2s}.truck.go .steam{animation-duration:.6s}
+@media(orientation:landscape){.train#game{display:block}.train #sky{position:absolute;right:max(2vw,var(--sr));top:2vh;width:26vh;height:26vh}.train #say{width:24vh}.train #trucks{position:absolute;inset:0 calc(31vh + var(--sr)) 0 max(76px,calc(66px + var(--sl)));margin:0;padding:0}.train .truck svg{max-height:27vh}.train #light{display:none}}
+.dirt{opacity:0}.long #word{white-space:normal;text-align:center;line-height:1.2;letter-spacing:0;font-size:calc(var(--k,1)*13vmin)}.long #word span{margin:0 .14em}
+.sayit #say,.sayit #light{visibility:hidden}.sayit #trucks{grid-template-columns:min(80vw,46vh);justify-content:center;padding-left:0;padding-right:0}
+#shov{display:none;transform-origin:30px 190px}[data-m=dig] #shov{display:block;animation:dig .7s infinite alternate ease-in-out}[data-m=dig] #body{animation:bob .7s infinite alternate ease-in-out}[data-m=dig] .dirt{animation:fling 1.4s infinite}
+#wall{width:100%}#wall svg{display:block;width:100%;overflow:visible}#wall.no svg{animation:wob .4s 2}
+.truck.toot svg{animation:hop .16s 6 alternate}
+#mode{margin-bottom:12px}.pk{display:flex;flex-wrap:wrap;gap:8px}.pk label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid #b9c3cb;border-radius:12px;font-size:16px}#now{background:#ffe9ae;border-radius:12px;padding:10px 14px}#autoBox .row{margin-top:0}#list b{display:block;margin-bottom:6px}
+#list section{margin-bottom:18px}#list section>div{display:flex;flex-wrap:wrap;gap:8px}#list label,.lv label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid #b9c3cb;border-radius:12px;font-size:20px}
+.lv{display:grid;gap:8px}.lv label{font-size:16px;padding:8px 14px}
+#list :checked+span{color:#b33a08}input{width:20px;height:20px;accent-color:var(--o);flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.row button{min-height:48px;padding:0 22px;border-radius:14px;background:var(--y)}.row #reset{background:#e6eaee}
+#cred{font-size:13px;overflow-wrap:anywhere}
+@media(orientation:portrait){#win{grid-template-rows:auto minmax(0,1fr)}#pic{padding-top:var(--st);background:var(--ink)}#pic #ph{position:relative;display:block;height:42vh}#word{font-size:calc(var(--k,1)*min(44vw,24vh))}#next{position:absolute;right:5vw;bottom:calc(4vh + var(--sb));width:19vmin}#bar{padding-bottom:12vh}}
+@media(min-width:561px) and (orientation:portrait){.four #trucks{grid-template-columns:1fr 1fr;row-gap:2vh}}
+@media(max-width:560px) and (orientation:portrait){#game{grid-template-rows:minmax(0,1fr) auto 22%}#trucks{grid-template-columns:min(62vw,calc(90vh / var(--n,3)));justify-content:start;gap:4px;padding-left:6vw}#say{width:24vw}#corner,#mole{height:19vh}#light{height:14vh}.sayit #trucks{grid-template-columns:80vw}}
+@keyframes chug{0%{transform:none;animation-timing-function:ease-out}16%{transform:translateX(-1.6%);animation-timing-function:cubic-bezier(.6,0,.9,.6)}100%{transform:translateX(130vw)}}@keyframes tug{35%{transform:translateX(9px) skewX(5deg)}70%{transform:translateX(-4px) skewX(-2deg)}}@keyframes steam{from{transform:none;opacity:.95}to{transform:translate(-46px,-34px) scale(1.7);opacity:0}}
+@keyframes dig{from{transform:rotate(16deg)}to{transform:rotate(-26deg) translateY(-14px)}}@keyframes fling{0%,45%{opacity:0;transform:none}55%{opacity:1}100%{opacity:0;transform:translate(-90px,-70px)}}
+@keyframes hey{from{transform:rotate(62deg) scale(1.75)}to{transform:rotate(108deg) scale(1.75)}}@keyframes chat{from{transform:scaleY(.35)}}@keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}@keyframes jump{0%,100%{transform:none}18%{transform:scale(1.12,.84);animation-timing-function:ease-out}50%{transform:translateY(-56px) scale(.93,1.12);animation-timing-function:ease-in}84%{transform:scale(1.1,.87)}}@keyframes lag{30%{transform:translateY(5px)}62%{transform:translateY(-26px) rotate(-6deg)}88%{transform:translateY(7px) rotate(3deg)}}@keyframes breathe{to{transform:scaleY(1.018)}}
+@keyframes flapR{from{transform:rotate(-80deg)}to{transform:rotate(-125deg)}}@keyframes flapL{from{transform:rotate(80deg)}to{transform:rotate(125deg)}}
+@keyframes toss{12%{transform:translateY(8px)}55%{transform:translateY(-100px) rotate(210deg)}88%{transform:translateY(7px) rotate(360deg)}100%{transform:rotate(360deg)}}@keyframes duck{35%,55%{transform:translateY(150px)}80%{transform:translateY(-26px)}}
+@keyframes snore{to{transform:translateY(10px) rotate(3deg)}}@keyframes zz{0%{opacity:0;transform:translate(0,20px)}40%{opacity:1}100%{opacity:0;transform:translate(22px,-40px)}}
+@keyframes zoom-off{0%{transform:none;animation-timing-function:ease-out}24%{transform:translateX(-10%);animation-timing-function:cubic-bezier(.6,0,.9,.55)}100%{transform:translateX(130vw)}}@keyframes launch{0%{transform:none}22%{transform:scale(.95,.93) skewX(-7deg)}42%{transform:scale(1.05,.98) skewX(13deg)}100%{transform:scale(1.12,.95) skewX(17deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes puff{from{transform:none;opacity:.9}to{transform:translate(-60px,-26px);opacity:0}}
+@keyframes talk{to{transform:scale(1.07)}}@keyframes drive{from{transform:translateX(-112vw);animation-timing-function:cubic-bezier(.3,.6,.5,1)}66%{transform:translateX(3%)}84%{transform:translateX(-1%)}}@keyframes brake{0%,46%{transform:skewX(8deg)}68%{transform:skewX(-9deg) scaleY(.95)}84%{transform:skewX(3deg)}}@keyframes nope{12%{transform:translateX(-5%) skewX(5deg)}34%{transform:translateX(5%) skewX(-5deg)}56%{transform:translateX(-3%) skewX(3deg)}78%{transform:translateX(1.5%)}}@keyframes bounce{0%,100%{transform:scale(1.05,.92)}50%{transform:translateY(-8%) scale(.97,1.05)}}@keyframes leap{45%{transform:translateY(-22%) scale(.9,1.14)}75%{transform:translateY(-3%) scale(1.06,.94)}}
+@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}@keyframes hop{to{transform:translateY(-5%)}}
+@keyframes bob{to{transform:translateY(9px)}}@keyframes pop{from{transform:scale(.3)}65%{transform:scale(1.12,1.06)}}@keyframes zoom{from{transform:scale(.5) rotate(-3deg)}60%{transform:scale(1.05) rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.truck.hint{outline:8px solid #fff;border-radius:20px}}
+.set{border:3px solid var(--ink);border-radius:16px;padding:8px 14px;margin-bottom:10px}.set>label{display:flex;align-items:center;gap:12px;min-height:50px;font-size:19px;line-height:1.25;cursor:pointer}.set>label b{flex:1}.set small{display:block;font-size:14px}.set em{font-style:normal;font-size:32px;line-height:1}.set.on{background:#fff4d1}
+.sw{appearance:none;-webkit-appearance:none;width:58px;height:34px;border-radius:17px;background:#8895a0;position:relative;transition:background .15s;cursor:pointer}.sw::after{content:'';position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}.sw:checked{background:#23813f}.sw:checked::after{transform:translateX(24px)}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}summary::before{content:'+';width:1em;font-size:22px}details[open]>summary::before{content:'\2212'}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips .w{border:2px solid #b9c3cb;border-radius:12px;background:#fff;padding:6px 12px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:18px;cursor:pointer}.chips .w img{width:46px;height:32px;object-fit:cover;border-radius:6px}.chips .w input{position:absolute;opacity:0;width:1px;height:1px}
+.fld{width:100%;max-width:420px;font:inherit;font-size:20px;padding:10px 14px;min-height:50px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:inherit;display:block}.gm{border-bottom:2px solid #dbe2e7;padding:12px 0 14px}.gm h3{margin:0}.gm p{margin:0 0 8px}.pk label:has(:checked){border-color:var(--ink);background:#fff4d1}
+.setup #tabs,.setup .late{display:none}.setup .tab{padding-bottom:0}.setup #t-lists{padding-bottom:calc(40px + var(--sb))}
+</style></head><body>
+<svg id="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#3fa9e6"/><stop offset="1" stop-color="#c5ecf7"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-color="#a9713f"/><stop offset="1" stop-color="#7a4b2a"/></linearGradient></defs>
+<path fill="url(#s)" d="M0-900h1200V620H0z"/><circle cx="1010" cy="130" r="62" fill="#ffe27a"/>
+<g fill="#fff" opacity=".9"><path d="M770 190a34 34 0 0 1 60-24 44 44 0 0 1 82 10 28 28 0 0 1 4 54H776a22 22 0 0 1-6-40z"/><path d="M40 250a26 26 0 0 1 46-18 34 34 0 0 1 62 8 22 22 0 0 1 4 42H46a17 17 0 0 1-6-32z"/></g>
+<path fill="#9ccfd6" d="M0 470q170-120 340-40t330-50 530 70v180H0z"/><path fill="#6fae7c" d="M0 540q220-90 470-20t730-40v140H0z"/>
+<g fill="#e2905a"><path d="M905 330h210v230H905z"/><path fill="#c97440" d="M1070 330h45v230h-45z"/></g><g fill="#5c7f93"><path d="M925 352h36v44h-36zM980 352h36v44h-36zM925 418h36v44h-36zM980 418h36v44h-36zM925 484h36v44h-36zM980 484h36v44h-36z"/></g>
+<g stroke="#e0a400" stroke-width="7" fill="none"><path d="M150 560V60M186 560V60M150 100l36 40-36 40 36 40-36 40 36 40-36 40 36 40-36 40 36 40-36 40M60 60h620M60 34h620M60 60l26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26 26-26 26 26"/></g><path fill="#7b8894" d="M50 60h62v52H50z"/><path fill="#f26b21" d="M188 66h52v50h-52z"/><path fill="#c5ecf7" d="M206 74h26v24h-26z"/>
+<path d="M600 62v160" stroke="#1f2b36" stroke-width="6"/>
+<path fill="#55616c" d="M0 560h1200v90H0z"/><path stroke="#ffe27a" stroke-width="7" stroke-dasharray="60 40" d="M0 632h1200"/>
+<path fill="url(#d)" d="M0 648h1200v160H0z"/><g fill="#6b4023" opacity=".6"><ellipse cx="120" cy="720" rx="42" ry="12"/><ellipse cx="380" cy="762" rx="60" ry="13"/><ellipse cx="560" cy="700" rx="30" ry="9"/></g><g fill="#c08a55"><ellipse cx="250" cy="700" rx="16" ry="9"/><ellipse cx="480" cy="730" rx="20" ry="11"/><ellipse cx="60" cy="770" rx="22" ry="12"/></g>
+</svg>
+<main id="game">
+<div id="sky"><button id="say" aria-label="Hear the word again"><svg viewBox="0 0 200 200"><circle cx="100" cy="106" r="92" fill="#c98a00"/><circle cx="100" cy="100" r="92" fill="#ffc421" stroke="#1f2b36" stroke-width="8"/><path d="M48 80h28l38-32v104l-38-32H48z" fill="#1f2b36"/><path d="M130 76q18 24 0 48M148 58q34 42 0 84" fill="none" stroke="#1f2b36" stroke-width="10" stroke-linecap="round"/></svg></button></div>
+<div id="trucks"></div><div></div>
+<div id="corner" aria-hidden="true"><div id="uh">Uh oh!</div><div id="hi">Hi!</div>
+<svg id="light" viewBox="0 0 70 190"><path fill="#1f2b36" d="M29 120h12v70H29z"/><rect width="70" height="132" rx="16" fill="#1f2b36"/><circle id="red" cx="35" cy="36" r="24"/><circle id="green" cx="35" cy="95" r="24"/></svg>
+<svg id="mole" viewBox="0 0 210 240"><g id="body"><g stroke="#4d3b4f" stroke-width="24" stroke-linecap="round"><path id="armR" d="M160 150l40 40"/><path id="armL" d="M50 150l-40 40"/></g><path d="M30 420V120a75 78 0 0 1 150 0v300z" fill="#6a5170"/><path d="M150 60q30 24 30 60v300h-28q18-260-2-360z" fill="#553f5b"/><path d="M44 178h122v90H44z" fill="#f26b21"/><path d="M62 178h20v90H62zM128 178h20v90h-20z" fill="#ffe27a"/>
+<circle cx="78" cy="104" r="17" fill="#fff"/><circle cx="132" cy="104" r="17" fill="#fff"/><g id="pup"><circle cx="79" cy="106" r="8" fill="#1f2b36"/><circle cx="131" cy="106" r="8" fill="#1f2b36"/></g><g id="lids"><path d="M60 85h36v38H60zM114 85h36v38h-36z" fill="#6a5170"/><path d="M62 118q16 8 32 0M116 118q16 8 32 0" fill="none" stroke="#1f2b36" stroke-width="4"/></g><ellipse cx="105" cy="140" rx="40" ry="25" fill="#e9c3b4"/><ellipse cx="105" cy="126" rx="15" ry="11" fill="#e8557a"/><path id="smile" d="M86 146q19 16 38 0" stroke="#1f2b36" stroke-width="5" fill="none" stroke-linecap="round"/><path id="grin" d="M82 142h46q-3 26-23 26t-23-26z" fill="#1f2b36"/><ellipse id="oh" cx="105" cy="151" rx="9" ry="10" fill="#1f2b36"/>
+<g id="hat"><path d="M36 82a69 66 0 0 1 138 0z" fill="#ffc421"/><path d="M136 28q36 18 38 54h-26q4-32-12-54z" fill="#dc9c00"/><path d="M92 14h26v68H92z" fill="#ffe27a"/><rect x="22" y="76" width="166" height="15" rx="7" fill="#dc9c00"/></g></g>
+<g id="shov"><path d="M-6 210L60 96" stroke="#c98046" stroke-width="11" stroke-linecap="round"/><path d="M-30 196l30 18-16 34q-34 6-40-14z" fill="#cfd7de" stroke="#1f2b36" stroke-width="5" stroke-linejoin="round"/></g><g class="dirt" fill="#8a5a36"><circle cx="-34" cy="190" r="9" opacity="0"/><circle cx="-20" cy="176" r="7"/><circle cx="-46" cy="172" r="6"/></g><g id="zz" fill="#fff" font-size="40"><text x="176" y="60">z</text><text x="196" y="28">z</text></g>
+<path d="M-20 240q10-34 64-30 20-16 42-4 26-12 48 2 30-12 46 6 36 0 44 26v200H-20z" fill="#5c3820"/></svg></div>
+<button id="home" aria-label="Back to start"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#fff"/><path d="M12 26 26 13l14 13M16 24v15h20V24" fill="none" stroke="#1f2b36" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+</main>
+<button id="win" hidden aria-label="Next word"><span id="pic"><img id="pb" alt="" aria-hidden="true"><img id="ph" alt=""></span><span id="bar"><span id="word"></span><span id="next"><svg viewBox="0 0 60 60"><path d="M6 30h44M32 10l20 20-20 20" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
+<section id="start"><h1 id="ttl">Word trucks</h1><button id="go" aria-label="Play: listen and find the word"></button><div id="row"><button id="go2" aria-label="Say it game"></button><button id="go3" aria-label="Sentence game"></button></div><button id="more"><i></i><b>Hold for settings</b></button></section>
+<dialog id="dlg" aria-labelledby="dt"><div id="top"><h2 id="dt" tabindex="-1" autofocus>Settings</h2><button id="ok">Done</button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="kid">Child</button><button role="tab" data-t="games">Games</button><button role="tab" data-t="lists">Word sets</button><button role="tab" data-t="play">Difficulty</button><button role="tab" data-t="sayt">Say it game</button><button role="tab" data-t="about">About</button></div>
+<div class="tab" id="t-kid"><h3><label for="nm">Child's name</label></h3><input class="fld" id="nm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false"><p style="margin-top:8px">Luke the mole says hello by name. The name stays on this device.</p>
+<h3><label for="snd">How to say it, if the voice gets it wrong</label></h3><input class="fld" id="snd" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Such as shi vawn"><div class="row" style="margin-top:12px"><button class="btn" id="hear">Hear Luke say it</button></div><p id="hmsg" role="status"></p>
+<h3>Boy or girl</h3><div class="pk" id="sex"><label><input type="radio" name="sex" value="boy"><span>Boy</span></label><label><input type="radio" name="sex" value="girl"><span>Girl</span></label></div></div>
+<div class="tab" id="t-games"><h3 style="margin-bottom:0">Trucks or trains</h3><div class="gm"><h3>Words</h3><p>Luke says a word. <span class="p" data-p="He"></span> taps the one that carries it.</p><div class="pk" id="st-word"><label><input type="radio" name="st-word" value="truck"><span>🚚 Trucks</span></label><label><input type="radio" name="st-word" value="train"><span>🚂 Trains</span></label></div></div><div class="gm"><h3>Sentences</h3><p>Luke says a short sentence, with one word on each car.</p><div class="pk" id="st-sent"><label><input type="radio" name="st-sent" value="truck"><span>🚚 Trucks</span></label><label><input type="radio" name="st-sent" value="train"><span>🚂 Trains</span></label></div></div><div class="gm"><h3>Say it</h3><p><span class="p" data-p="He"></span> says the word, and you secretly make it go.</p><div class="pk" id="st-say"><label><input type="radio" name="st-say" value="truck"><span>🚚 Trucks</span></label><label><input type="radio" name="st-say" value="train"><span>🚂 Trains</span></label></div></div></div>
+<div class="tab" id="t-lists"><h3>Word sets</h3><p>Switch on the ones to play. You can mix as many as you like.</p><p id="msg" hidden role="status"></p>
+<div id="sets"><section class="set" id="base"><label><em>🚚</em><b>Trucks and tools<small id="bn"></small></b><input type="checkbox" class="sw" id="bs"></label><details class="late"><summary>See the words</summary><p>Untick any word to leave it out.</p><div id="list"></div></details></section><div id="mine"></div></div>
+<h3>Get more sets</h3><p id="ld"></p><div class="row" style="margin-top:0"><button class="btn" id="shop">See more sets</button></div><p id="lmsg" role="status" style="margin-top:10px"></p><div id="lib"></div>
+<h3>Load sets from a file</h3><p>Pick a word set file from Downloads. You can pick several at once.</p><div class="row" style="margin-top:0"><label class="btn">Load word sets<input type="file" id="file" multiple accept=".json,application/json,text/plain"></label></div>
+<details class="late" id="own" style="margin-top:20px"><summary>Make your own set</summary><p>Type or paste words, with an emoji after each one for its picture. Sentences of three to seven words go to the sentence game. Then tap "Check the words".</p>
+<textarea id="txt" aria-label="New word set" placeholder="Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button class="btn" id="check">Check the words</button></div>
+<div id="prev" hidden><p id="pvt"></p><div id="pvw"></div><p id="pvb"></p><button class="btn" id="add">Add this set</button></div>
+<h3>Let Claude write one</h3><p id="ask">Make a word set for my child's word game about <u>farm animals</u>. Give me 12 short words that are easy to sound out, on one line in this format: Set name: word 🙂, word 🙂</p><div class="row"><button class="btn q" id="copy">Copy this request</button></div><p id="how" style="margin-top:12px"></p></details></div>
+<div class="tab" id="t-play"><h3>Words</h3><div class="lv" id="mode"><label><input type="radio" name="mode" id="m-auto" value="auto"><span>Adjusts itself: harder after four right in a row, easier soon after a miss</span></label><label><input type="radio" name="mode" id="m-me" value="me"><span>I'll choose</span></label></div>
+<div id="autoBox"><p id="now" style="margin-top:12px"></p><div class="row"><button id="easier">Easier</button><button id="harder">Harder</button></div></div>
+<div id="meBox"><h3>How many to choose from</h3><div class="pk" id="ch"><label><input type="radio" name="ch" id="ch-3" value="3"><span>3 choices</span></label><label><input type="radio" name="ch" id="ch-4" value="4"><span>4 choices</span></label></div>
+<h3>Word length</h3><div class="pk" id="lens"><label><input type="checkbox" id="len-3" value="3"><span>2 and 3 letters</span></label><label><input type="checkbox" id="len-4" value="4"><span>4 letters</span></label><label><input type="checkbox" id="len-5" value="5"><span>5 letters</span></label><label><input type="checkbox" id="len-6" value="6"><span>6 or more</span></label></div>
+<h3>The other words</h3><div class="lv" id="lvs"><label><input type="radio" name="lv" id="lv-auto" value="auto"><span>Get closer as <span class="p" data-p="he"></span> gets each word right (first van, log, sun, later van, man, vet)</span></label><label><input type="radio" name="lv" id="lv-easy" value="easy"><span>Always start with a different letter</span></label><label><input type="radio" name="lv" id="lv-hard" value="hard"><span>Always look alike</span></label></div></div>
+
+<h3>Sentences</h3><p id="tnow"></p><div class="row"><button id="teasier">Easier</button><button id="tharder">Harder</button></div><p style="margin-top:12px">These always adjust themselves.</p>
+<h3>Progress</h3><div class="row"><button id="reset">Start <span class="p" data-p="his"></span> progress over</button></div></div>
+<div class="tab" id="t-sayt"><h3>How it works</h3><p>A truck or train rolls in with a word on it. <span class="p" data-p="He"></span> says the word, and you secretly make it go, as if it heard <span class="p" data-p="him"></span>. There is no wrong answer.</p><p>If <span class="p" data-p="he"></span> opens this game alone, the road is closed and the mole is digging. It stays that way until a grown-up does the trick.</p>
+<div id="hwk"><h3>Open the road</h3><p>Press the volume buttons in this order: up, down, up, down.</p><h3>While you play</h3><ol><li><b>Volume up</b>, or a Bluetooth selfie remote: <span class="p" data-p="he"></span> said it, so it goes. After the picture, press it again for the next word.</li><li><b>Volume down</b>: the word is sounded out slowly, then said, to help <span class="p" data-p="him"></span>.</li></ol><p>These buttons change the volume as usual everywhere else in the app.</p></div>
+<h3 id="tch">Without the buttons</h3><ol><li><b>Open the road:</b> hold a finger in the top right corner and another in the bottom left corner for one second.</li><li><b><span class="p" data-p="He"></span> said it:</b> hold the top right corner for half a second.</li><li><b>Help <span class="p" data-p="him"></span>:</b> hold the bottom left corner for half a second.</li></ol><p>The road closes again when you leave the game, or after three minutes without you.</p></div>
+<div class="tab" id="t-about"><h3>How it works</h3><p>The game says a word, and <span class="p" data-p="he"></span> taps the truck or train that carries it. The yellow button says it again. After two misses, the right one starts to hop. After a miss, the next word is one <span class="p" data-p="he"></span> knows.</p><div class="row"><button class="btn q" id="again">Open the setup screen</button></div><h3>Pictures</h3><p>The sentence pictures and the extra word sets use Google's Noto Emoji. These photos are from Wikimedia Commons, resized.</p><p id="cred"></p><p id="ver">Version 3.1</p></div></dialog>
+<script src="trains.js"></script><script src="lists.js"></script><script src="audio.js"></script><script src="words.js"></script>
+<script>{
+const $=i=>document.getElementById(i),B=document.body,G=$('game');
+const INK='#1f2b36',COL=['#e23b2e','#1f7fd1','#2f9e52','#8a4fbf'];
+const wheel=x=>`<g class="wh"><circle cx="${x}" cy="206" r="29" fill="${INK}"/><circle cx="${x}" cy="206" r="13" fill="#cfd7de"/><circle cx="${x}" cy="206" r="5" fill="${INK}"/><path d="M${x} 196v20M${x-10} 206h20" stroke="${INK}" stroke-width="3"/></g>`;
+const truck=(c,inner)=>`<svg viewBox="0 0 330 238" aria-hidden="true"><ellipse cx="165" cy="232" rx="160" ry="7" fill="#0003"/><g class="bd"><path d="M8 176h312v24H8z" fill="#55616c" stroke="${INK}" stroke-width="5"/><rect x="8" y="12" width="222" height="164" rx="12" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M238 78h44q8 0 12 8l20 40q6 3 6 12v52h-82z" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M252 92h26l15 32h-41z" fill="#c5ecf7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="309" cy="152" r="8" fill="#ffe27a" stroke="${INK}" stroke-width="4"/><rect x="250" y="64" width="22" height="14" rx="5" fill="#ffc421" stroke="${INK}" stroke-width="4"/>${inner}</g><g fill="#fff"><circle class="puff" cx="0" cy="212" r="22"/><circle class="puff" cx="-26" cy="200" r="16"/></g>${wheel(58)}${wheel(122)}${wheel(272)}</svg>`;
+// The same shape as the truck, on rails, so either fits the same places
+const loco=(c,inner)=>{const w=(x,r)=>`<g class="wh"><circle cx="${x}" cy="${230-r}" r="${r}" fill="${INK}"/><circle cx="${x}" cy="${230-r}" r="${r*.46}" fill="#cfd7de"/><path d="M${x} ${230-r*1.4}v${r*.8}M${x-r*.4} ${230-r}h${r*.8}" stroke="${INK}" stroke-width="3"/></g>`;
+  return `<svg viewBox="0 0 330 238" aria-hidden="true"><path d="M-6 234h342" stroke="#7a5a44" stroke-width="8"/><g fill="#fff"><circle class="steam" cx="299" cy="44" r="13"/><circle class="steam" cx="299" cy="44" r="13"/><circle class="steam" cx="299" cy="44" r="13"/></g><g class="bd"><path d="M216 184h30" stroke="${INK}" stroke-width="9"/><rect x="8" y="12" width="222" height="178" rx="12" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M12 178h214" stroke="${c}" stroke-width="16"/><path d="M288 62h24l-5 40h-14z" fill="${INK}"/><rect x="262" y="98" width="58" height="84" rx="22" fill="${c}" stroke="${INK}" stroke-width="6"/><path d="M240 60h38v124h-38z" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M234 58h50" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><rect x="248" y="74" width="22" height="32" rx="4" fill="#c5ecf7" stroke="${INK}" stroke-width="4"/><circle cx="316" cy="124" r="8" fill="#ffe27a" stroke="${INK}" stroke-width="4"/><path d="M238 182h78l14 28h-22" fill="#55616c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${inner}</g>${w(50,23)}${w(106,23)}${w(186,23)}${w(260,25)}${w(304,17)}</svg>`};
+const one=(st,c,inner)=>(st==='train'?loco:truck)(c,inner);
+// A train: one car for each word, and the engine in front on the right. W is the widest train on screen, so all share one size
+const CW=w=>Math.max(92,w.length*33+46);
+const trainW=(ws,st)=>ws.reduce((n,w)=>n+CW(w)+14,0)+(st==='truck'?112:176);
+const train=(st,c,ws,W=trainW(ws,st))=>{let x=6;const wh=(x,r=17)=>`<g class="wh"><circle cx="${x}" cy="${142-r}" r="${r}" fill="${INK}"/><circle cx="${x}" cy="${142-r}" r="${r*.45}" fill="#cfd7de"/><path d="M${x} ${142-r*1.4}v${r*.8}" stroke="${INK}" stroke-width="3"/></g>`,car=(i,h)=>`<g class="car" style="--i:${ws.length-i}">${h}</g>`;
+  const cars=ws.map((w,i)=>{const k=CW(w),o=car(i,`<path d="M${x+k-4} 112h22" stroke="${INK}" stroke-width="7"/><rect x="${x}" y="26" width="${k}" height="88" rx="10" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M${x+4} 104h${k-8}" stroke="${c}" stroke-width="10"/><text x="${x+k/2}" y="62" dominant-baseline="central" font-size="56" text-anchor="middle" fill="${INK}">${w}</text>${wh(x+24)}${wh(x+k-24)}`);x+=k+14;return o}).join('');
+  const cab=st==='truck'?`<g fill="#fff"><circle class="puff" cx="0" cy="124" r="14"/><circle class="puff" cx="-12" cy="116" r="10"/></g><path d="M0 104h92v14H0z" fill="#55616c" stroke="${INK}" stroke-width="5"/><path d="M6 20h48q9 0 13 8l18 34q9 3 9 13v36H6z" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M22 34h28l15 28H22z" fill="#c5ecf7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="87" cy="88" r="7" fill="#ffe27a" stroke="${INK}" stroke-width="4"/><rect x="18" y="8" width="20" height="12" rx="5" fill="#ffc421" stroke="${INK}" stroke-width="4"/>${wh(30,20)}${wh(74,20)}`
+    :`<g fill="#fff"><circle class="steam" cx="122" cy="8" r="12"/><circle class="steam" cx="122" cy="8" r="12"/><circle class="steam" cx="122" cy="8" r="12"/></g><path d="M110 22h26l-5 34h-16z" fill="${INK}"/><rect x="58" y="50" width="98" height="58" rx="22" fill="${c}" stroke="${INK}" stroke-width="6"/><path d="M4 14h66v94H4z" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M-2 14h78" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><rect x="18" y="30" width="36" height="32" rx="5" fill="#c5ecf7" stroke="${INK}" stroke-width="5"/><circle cx="153" cy="70" r="9" fill="#ffe27a" stroke="${INK}" stroke-width="4"/><path d="M0 108h152l16 26h-20" fill="#55616c" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>${wh(34,24)}${wh(88)}${wh(128)}`;
+  return `<svg viewBox="0 0 ${W} 150" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M0 145h${W}" stroke="${st==='truck'?'#3b454e':'#7a5a44'}" stroke-width="7"/>${cars}<g transform="translate(${x} 0)">${car(ws.length,cab)}</g></svg>`};
+// Saved progress. s: right-in-a-row per word. lvl 0-7 and run: the self-adjusting difficulty. off: unticked words.
+// mode 'auto' adjusts itself; 'me' uses the grown-up's ch (trucks), lens (word lengths) and lv (how alike the words look).
+let S={v:2,s:{},n:0,lvl:0,run:0,slips:[],off:[],mode:'auto',ch:3,lens:[3],lv:'auto',tl:0,trun:0,
+  name:'',snd:'',sex:'',st:{word:'truck',sent:'train',say:'truck'},base:true,setup:0};
+try{const o=JSON.parse(localStorage.truckWords||'{}');
+  if(o.s&&o.v!==2){o.v=2;o.lvl=Math.min(3,(o.n||0)/8|0);if((o.on||[]).some(g=>g!=='short'))o.lvl=4;o.lv='auto';delete o.on;delete o.g}
+  if(o.noBuilt)o.base=false;delete o.noBuilt;S={...S,...o,st:{...S.st,...o.st}}}catch{}
+const style=k=>S.st[k]==='train'?'train':'truck';
+// The start screen shows each game with its own trucks or trains
+function icons(){
+  $('go').innerHTML=one(style('word'),COL[0],'<path d="M86 44l76 50-76 50z" fill="#2f9e52" stroke="#1f2b36" stroke-width="7" stroke-linejoin="round"/>');
+  $('go2').innerHTML=one(style('say'),'#ffc421',`<path d="M60 60h64q26 0 26 24t-26 24H92l-22 22v-22H60q-26 0-26-24t26-24z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M168 64q14 20 0 40M188 52q24 32 0 64" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`);
+  $('go3').innerHTML=train(style('sent'),'#1f7fd1',['a','b']).replace(/<text.*?<\/text>/g,'').replace(/(<svg[^>]*>)(.*)(<g transform)/s,`$1$2<path d="M34 50h34M34 66h34M34 82h20M140 50h34M140 66h34M140 82h20" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>$3`);
+  const n=style('word')==='train'?'trains':'trucks';$('ttl').textContent=S.name?`${S.name}\u2019s word ${n}`:`Word ${n}`;
+}
+const save=()=>{try{localStorage.truckWords=JSON.stringify(S)}catch{}};
+// One audio element, unlocked by the Play tap, so iPad Safari lets later sounds play by themselves
+const A=new Audio(),FX=new Audio();A.preload='auto';
+// engine noises have their own player, so the picture and the word need not wait for them
+const fx=k=>{FX.src=AUDIO[k];FX.play().catch(()=>{})};
+let turn=0,pt=0;
+// Words that came without a recording are read by the device's own voice
+const N=window.Native,waits={};let sid=0;window.nativeSpoken=id=>{waits[id]?.();delete waits[id]};
+const speak=(w,rate,pitch=1)=>new Promise(r=>{const max=2500+w.length*130;
+  if(N){const id=++sid;waits[id]=r;setTimeout(()=>nativeSpoken(id),max);N.say(w,rate,pitch,id);return}
+  const y=window.speechSynthesis;if(!y)return r();y.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=rate;u.pitch=pitch;u.onend=u.onerror=r;setTimeout(r,max);y.speak(u)});
+const hush=()=>{A.pause();FX.pause();if(N)N.hush();else window.speechSynthesis?.cancel()};
+const play=k=>new Promise(r=>{const id=++pt;let t;const end=()=>{clearTimeout(t);A.removeEventListener('ended',end);r()};A.addEventListener('ended',end);t=setTimeout(end,6000);if(!AUDIO[k]){A.pause();speak(k.replace('_slow',''),k.endsWith('_slow')?.42:.8).then(end);return}A.src=AUDIO[k];A.play().catch(()=>{if(id===pt)end()})});
+// Luke the mole's own lines. With a name he speaks in the device's voice, pitched up; without one, or if it stays silent, in his recorded voice
+async function luke(text,rec){
+  if(S.name){if(N)for(let i=0;i<8&&!N.voice();i++)await nap(150);if(!N||N.voice()){const a=Date.now();await speak(`Hi, ${S.snd||S.name}! ${text}`,.95,1.35);if(Date.now()-a>500)return}}
+  await play(rec);
+}
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const BUILT=Object.keys(WORDS),RECORDED=new Set(Object.keys(AUDIO));let all=[...BUILT],lists=[];let cur='',miss=0,busy=true,recent=[],calm=false,eased=false;
+const len=w=>Math.min(6,Math.max(3,w.length)),ofLen=g=>all.filter(w=>len(w)===+g);
+const FIRST={...WORDS};
+// Puts the switched-on word sets in the game. The sets take turns, so every level has words from each of them
+function mix(){
+  const on=lists.filter(l=>l.on),base=S.base||!on.length;
+  for(const w in WORDS)delete WORDS[w];Object.assign(WORDS,FIRST);
+  for(const k in AUDIO)if(!RECORDED.has(k))delete AUDIO[k];
+  const decks=base?[BUILT]:[];
+  for(const l of on){const d=[];decks.push(d);
+    for(const k in l.voices||{})AUDIO[k]??=l.voices[k];
+    l.words.forEach((x,i)=>{if(x.say)AUDIO[x.w]??=x.say;if(x.w.includes(' '))return;if(x.slow)AUDIO[x.w+'_slow']??=x.slow;d.push(x.w);
+      if(BUILT.includes(x.w)&&(base||!x.img))return;if(WORDS[x.w]?.set)return;
+      WORDS[x.w]={...(x.img?{img:x.img}:Lists.pic(x,i)),alt:x.w,slow:FIRST[x.w]?.slow||(x.slow?x.sec||1.1:1.2),near:x.near?.length>2?x.near:FIRST[x.w]?.near||Lists.near(x.w,BUILT),set:1}})}
+  mixTrains(on,base);const out=new Set();
+  for(const g of[3,4,5,6]){const q=decks.map(d=>d.filter(w=>len(w)===g));while(q.some(a=>a.length))for(const a of q)if(a.length)out.add(a.shift())}
+  all=[...out];
+}
+// Each level: trucks, how many words of each length, how many of the other words look alike
+const LV=[[3,{3:6},0],[3,{3:10},0],[3,{3:14},1],[4,{3:20},1],[4,{3:25,4:5},1],[4,{3:25,4:10},2],[4,{3:25,4:10,5:8},2],[4,{3:25,4:10,5:8,6:10},3]];
+function pool(){
+  const q=S.mode==='auto'?LV[S.lvl][1]:Object.fromEntries(S.lens.map(g=>[g,99]));
+  const p=Object.entries(q).map(([g,k])=>ofLen(g).filter(w=>!S.off.includes(w)).slice(0,k)).filter(a=>a.length);
+  const f=p.flat();if(f.length>5)return p;
+  // too few words of the right length: add the shortest others
+  const more=all.filter(w=>!S.off.includes(w)&&!f.includes(w)).sort((a,b)=>a.length-b.length).slice(0,6-f.length);
+  return f.length+more.length?[...p,more].filter(a=>a.length):[BUILT.slice(0,6)];
+}
+// The train game. tm is true while it is open. SENT holds the sentences, TL its levels: trains on screen, fewest and most words, look-alikes
+let tm=false,SENT={};const nw=k=>k.split(' ').length;
+const TL=[[2,3,3,0],[3,3,3,0],[3,3,4,0],[3,4,4,1],[3,4,6,1],[3,5,7,2]];
+function mixTrains(on,base){
+  SENT={};for(const l of on)l.words.forEach((x,i)=>{if(x.w.includes(' '))SENT[x.w]??={...(x.img?{img:x.img}:Lists.pic(x,i)),alt:x.w}});
+  if(base||!Object.keys(SENT).length)for(const k of TRAINS)SENT[k]??={img:'img/s_'+k.replace(/ /g,'_')+'.jpg',alt:'A drawing: '+k};
+}
+const item=k=>WORDS[k]||SENT[k];
+const tpool=()=>{const[,a,b]=TL[S.tl],n=Object.keys(SENT),f=n.filter(k=>nw(k)>=a&&nw(k)<=b);return[f.length>2?f:n.sort((x,y)=>Math.abs(nw(x)-b)-Math.abs(nw(y)-b)).slice(0,4)]};
+function toptions(k){
+  const L=TL[S.tl],n=(calm?2:L[0])-1,a=k.split(' '),same=x=>{const b=x.split(' ');return a.filter(w=>b.includes(w)).length-Math.abs(a.length-b.length)};
+  const rest=shuf([...new Set([...Object.keys(SENT),...(Object.keys(SENT).length<6?TRAINS:[])])]).filter(x=>x!==k),by=[...rest].sort((x,y)=>same(y)-same(x)),far=[...rest].filter(x=>x.split(' ').at(-1)!==a.at(-1)&&Math.abs(nw(x)-nw(k))<2).sort((x,y)=>same(x)-same(y)).slice(0,6);
+  const o=calm?[]:by.slice(0,L[3]);for(const x of [...shuf(far),...rest])if(o.length<n&&!o.includes(x))o.push(x);
+  return shuf([k,...o.slice(0,n)]);
+}
+function pick(){
+  let g=tm?tpool():pool();const flat=g.flat();
+  // after a miss, the next word is one he already knows
+  if(calm){const k=flat.filter(w=>w!==cur&&S.s[w]>0).sort((a,b)=>S.s[b]-S.s[a]).slice(0,5);if(k.length)return k[Math.random()*k.length|0]}
+  const fresh=a=>a.filter(w=>!recent.includes(w));
+  let c=Math.random()<.5?fresh(g[Math.random()*g.length|0]):fresh(flat);if(!c.length)c=fresh(flat);if(!c.length)c=flat.filter(w=>w!==cur);if(!c.length)c=flat;
+  return c[Math.random()*c.length|0];
+}
+function options(w){
+  if(tm)return toptions(w);
+  const auto=S.mode==='auto',L=LV[S.lvl],n=(calm&&auto?3:auto?L[0]:S.ch)-1,st=S.s[w]||0;
+  // a word he is new to always gets easy company
+  const k=calm?0:auto?Math.min(L[2],st):S.lv==='easy'?0:S.lv==='hard'?n:Math.min(n,st>>1);
+  const hard=shuf(WORDS[w].near).slice(0,k),used=new Set([w[0],...hard.map(x=>x[0])]),easy=[];
+  for(const x of [...shuf(ofLen(len(w))),...shuf(all),...shuf(BUILT)])if(easy.length<n-hard.length&&!used.has(x[0])&&!Lists.alike(x,w)){easy.push(x);used.add(x[0])}
+  return shuf([w,...hard,...easy]);
+}
+// up a level after four first-try answers in a row; down one after two misses on a word, or misses on two of the last four words
+function score(ok){
+  if(tm){if(ok){if(++S.trun>=4){S.trun=0;S.tl=Math.min(TL.length-1,S.tl+1);return true}}else{S.trun=0;if(miss===2&&!eased){eased=true;S.tl=Math.max(0,S.tl-1)}}return}
+  if(S.mode!=='auto')return;
+  if(ok){S.slips=[...S.slips,0].slice(-4);if(++S.run>=4){S.run=0;S.slips=[];S.lvl=Math.min(LV.length-1,S.lvl+1);return true}}
+  else{S.run=0;if(miss===1)S.slips=[...S.slips,1].slice(-4);if(!eased&&(miss===2||S.slips.filter(Boolean).length>1)){eased=true;S.lvl=Math.max(0,S.lvl-1);S.slips=[]}}
+}
+// The mole: listen, cheer, wave, poke, sleep, or '' for idle. The uh oh pose comes from .wait
+const C=$('corner');let mt,i1,i2,row=0;
+const mood=(m,ms)=>{clearTimeout(mt);C.dataset.m=m;if(ms)mt=setTimeout(()=>C.dataset.m='',ms)};
+const look=(x,y)=>{const b=$('mole').getBoundingClientRect(),dx=x-b.left-b.width/2,dy=y-b.top-b.height*.42,d=Math.hypot(dx,dy)||1;$('pup').style.transform=`translate(${dx/d*7}px,${dy/d*7}px)`};
+const idle=()=>{clearTimeout(i1);clearTimeout(i2);G.classList.remove('nudge');if(C.dataset.m==='sleep')mood('');
+  i1=setTimeout(()=>{if(!busy&&!G.hidden){mood('wave',2400);look($('say').getBoundingClientRect().left,0);G.classList.add('nudge')}},9000);
+  i2=setTimeout(()=>{if(!busy&&!G.hidden)mood('sleep')},26000)};
+addEventListener('pointerdown',e=>{look(e.clientX,e.clientY);idle()});
+$('body').addEventListener('click',()=>{if(sm){if(sayBusy)return;const m=sm==='shut'?'dig':'listen';mood('');void C.offsetWidth;mood('poke');play('boing');const t=turn;setTimeout(()=>{if(t===turn&&C.dataset.m==='poke')mood(m)},900);return}if(busy||!cur)return;turn++;$('say').classList.remove('talk');mood('');void C.offsetWidth;mood('poke',900);const t=turn;play('boing').then(()=>nap(300)).then(()=>{if(t===turn&&!busy)say()})});
+async function say(){const t=++turn;$('say').classList.add('talk');mood('listen');await play(cur);if(t===turn){$('say').classList.remove('talk');mood('')}}
+async function round(){
+  const t=++turn;cur=pick();recent=[cur,...recent].slice(0,Math.min(3,(tm?tpool():pool()).flat().length-1));miss=0;eased=false;busy=false;idle();mood('');
+  const O=options(cur);calm=false;G.style.setProperty('--n',O.length);G.classList.toggle('four',!tm&&O.length>3);
+  G.classList.remove('wait');$('win').hidden=true;$('say').classList.remove('talk');
+  if(tm){const st=style('sent'),W=Math.max(...O.map(k=>trainW(k.split(' '),st)));$('trucks').innerHTML=O.map((k,i)=>`<button class="truck" data-w="${k}" aria-label="${k}">${train(st,COL[i],k.split(' '),W)}</button>`).join('')}
+  else{
+  $('trucks').innerHTML=O.map((w,i)=>`<button class="truck" data-w="${w}" aria-label="${w}">${one(style('word'),COL[i],`<text x="119" y="94" dominant-baseline="central" font-size="${94}" text-anchor="middle" fill="${INK}" letter-spacing="1">${w}</text>`)}</button>`).join('');
+  for(const x of $('trucks').querySelectorAll('text')){const l=x.getComputedTextLength();if(l>196)x.setAttribute('font-size',94*196/l)}
+  }
+  G.classList.remove('in');void G.offsetWidth;G.classList.add('in');
+  new Image().src=item(cur).img;
+  await nap(620);if(t===turn&&!busy)say();
+}
+async function wrong(b){
+  calm=true;
+  busy=true;const t=++turn;miss++;row=0;S.s[cur]=Math.min(1,(S.s[cur]||0)>>1);score(false);save();mood('');
+  $('say').classList.remove('talk');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');G.classList.add('wait');G.classList.remove('in');
+  play('uhoh');await nap(2000);if(t!==turn)return;
+  G.classList.remove('wait');b.classList.remove('no');busy=false;
+  if(miss>1)$('trucks').querySelector(`[data-w="${cur}"]`).classList.add('hint');
+  say();
+}
+// Shrinks the answer word until it fits on one line; runs again when the screen turns
+const fit=()=>{const W=$('word');if($('win').hidden||!W.firstChild)return;W.style.setProperty('--k',1);if(tm){const wide=innerWidth>innerHeight;W.style.whiteSpace=wide?'nowrap':'';W.style.setProperty('--k',wide?Math.min(1.3,innerWidth*.66/W.scrollWidth):Math.min(1,innerWidth*.9/Math.max(...[...W.children].map(e=>e.offsetWidth))));return}W.style.whiteSpace='';W.style.setProperty('--k',Math.min(1,innerWidth*(innerHeight>innerWidth?.88:.62)/(W.lastChild.getBoundingClientRect().right-W.firstChild.getBoundingClientRect().left)))};
+addEventListener('resize',fit);
+async function right(b){
+  busy=true;const t=++turn;if(!miss)S.s[cur]=(S.s[cur]||0)+1;S.n++;row=miss?0:row+1;const up=!miss&&score(true);save();
+  drive(b,t,!!up||row%3===0&&row>0);
+}
+// the truck drives off while the mole cheers, then the picture and the word
+async function drive(b,t,big){
+  const w=cur;$('say').classList.remove('talk');G.classList.remove('in');C.classList.toggle('big',big);mood('cheer',950);
+  for(const x of $('trucks').children)x.classList.add(x===b?'go':'bye');b.classList.remove('hint');
+  const tr=b.getBoundingClientRect();look(tr.right,tr.top);
+  fx(style(sm?'say':tm?'sent':'word')==='train'?'choo':'zoom'+(Math.random()*3|0));await nap(tm?1120:740);if(t!==turn)return;
+  const it=item(w);$('ph').src=it.img;$('ph').alt=it.alt;$('ph').style.objectPosition=it.pos||'50% 50%';$('win').classList.toggle('long',tm);
+  $('word').innerHTML=(tm?w.split(' '):[...w]).map(c=>`<span>${c}</span>`).join(tm?' ':'');const L=[...$('word').children];
+  const bg=it.bg;const whole=tm||it.set;$('ph').style.objectFit=bg||whole?'contain':'cover';$('pb').hidden=!whole;if(whole)$('pb').src=it.img;$('pic').style.background=bg||INK;
+  $('win').hidden=false;fit();$('next').style.visibility='hidden';
+  await nap(360);if(t!==turn)return;
+  await sweep(w,L,t);if(t!==turn)return;await nap(150);if(t!==turn)return;
+  await play(w);if(t!==turn)return;$('next').style.visibility='';
+}
+// the slow word, with the letters lighting up in one sweep
+const sweep=async(w,L,t)=>{
+  if(tm){for(const[i,x]of w.split(' ').entries()){L[i].classList.add('lit');await play(x);if(t!==turn)return}return}
+  const step=WORDS[w].slow*1000/L.length;L.forEach((e,i)=>{setTimeout(()=>t===turn&&e.classList.add('lit'),i*step)});return play(w+'_slow')};
+// The say it game. sm is '' (not playing), 'shut' (road closed) or 'open'. Only a grown-up's secret signals move it on
+let sm='',sayBusy=false,seq=[],shutT;
+const WALL=`<div id="wall"><svg viewBox="0 0 330 238"><g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><path d="M52 92v138M278 92v138" stroke-width="16"/><path d="M26 232h52M252 232h52" stroke-width="14" stroke-linecap="round"/><rect x="10" y="70" width="310" height="54" rx="8" fill="#fff"/><rect x="10" y="146" width="310" height="40" rx="8" fill="#fff"/></g><g fill="#f26b21"><path d="M20 73h34l-30 48H13V84zM92 73h40l-30 48H62zM170 73h40l-30 48h-40zM248 73h40l-30 48h-40zM317 88v33h-21zM20 149h34l-22 34H13v-22zM92 149h40l-22 34H70zM170 149h40l-22 34h-40zM248 149h40l-22 34h-40z"/></g><g stroke="${INK}" stroke-width="5"><circle cx="52" cy="50" r="19" fill="#ffc421"/><circle cx="278" cy="50" r="19" fill="#ffc421"/></g></svg></div>`;
+const keys=on=>N?.keys(!!on);
+function shut(){sm='shut';turn++;sayBusy=false;seq=[];busy=true;$('win').hidden=true;G.hidden=false;G.classList.remove('wait','hello','in');G.classList.add('sayit');G.style.setProperty('--n',1);$('trucks').innerHTML=WALL;mood('dig');keys(1)}
+const stay=()=>{clearTimeout(shutT);shutT=setTimeout(()=>sm==='open'&&shut(),180000)};
+async function sayRound(){
+  const t=++turn,f=pool().flat(),known=f.filter(w=>S.s[w]>0);let c=(known.length>3?known:f).filter(w=>!recent.includes(w));if(!c.length)c=f;
+  cur=c[Math.random()*c.length|0];recent=[cur,...recent].slice(0,Math.min(3,f.length-1));$('win').hidden=true;sayBusy=true;
+  $('trucks').innerHTML=`<button class="truck" data-w="${cur}" aria-label="${cur}">${one(style('say'),COL[Math.random()*4|0],`<text x="119" y="94" dominant-baseline="central" font-size="94" text-anchor="middle" fill="${INK}" letter-spacing="1">${[...cur].map(c=>`<tspan>${c}</tspan>`).join('')}</text>`)}</button>`;
+  const x=$('trucks').querySelector('text'),l=x.getComputedTextLength();if(l>196)x.setAttribute('font-size',94*196/l);
+  G.classList.remove('in');void G.offsetWidth;G.classList.add('in');mood('');await nap(640);if(t!==turn)return;mood('listen');sayBusy=false;
+}
+async function unlock(){
+  sm='open';sayBusy=true;const t=++turn;$('trucks').innerHTML='';G.classList.add('hello');look(innerWidth/2,innerHeight/2);stay();
+  $('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';await luke(`Say the word, and the ${style('say')} will go!`,style('say')==='train'?'sayhello_t':'sayhello');G.classList.remove('hello');if(t===turn)sayRound();
+}
+// k is 'up' (he said it) or 'down' (help him)
+async function signal(k){
+  if(sm==='shut'){const n=Date.now();seq=[...seq,[k,n]].slice(-4);if(seq.length===4&&seq.map(x=>x[0]).join()==='up,down,up,down'&&n-seq[0][1]<8000)unlock();return}
+  if(sm!=='open')return;stay();
+  if(!$('win').hidden){if(k==='up'&&$('next').style.visibility==='')sayRound();return}
+  const b=$('trucks').querySelector('.truck');if(sayBusy||!b)return;
+  sayBusy=true;const t=++turn;
+  if(k==='up'){drive(b,t,true);return}
+  const L=[...b.querySelectorAll('tspan')];L.forEach(e=>e.style.fill='');mood('wave');const w=cur,step=WORDS[w].slow*1000/L.length;
+  L.forEach((e,i)=>setTimeout(()=>{if(t===turn)e.style.fill='#c93a0a'},i*step));
+  await play(w+'_slow');if(t!==turn)return;await nap(200);if(t!==turn)return;await play(w);if(t!==turn)return;L.forEach(e=>e.style.fill='');mood('listen');sayBusy=false;
+}
+window.nativeKey=signal;
+addEventListener('keydown',e=>{if(!sm||e.repeat)return;const k={ArrowUp:'up',Enter:'up',AudioVolumeUp:'up',ArrowDown:'down',AudioVolumeDown:'down'}[e.key];if(k){e.preventDefault();signal(k)}});
+// secret corners, for devices whose volume buttons a page can't see
+const held={};
+addEventListener('pointerdown',e=>{if(!sm)return;const q=Math.max(70,Math.min(innerWidth,innerHeight)*.16),k=e.clientX>innerWidth-q&&e.clientY<q+44?'up':e.clientX<q&&e.clientY>innerHeight-q?'down':'';if(!k)return;
+  held[e.pointerId]={k,t:setTimeout(()=>{const ks=Object.values(held).map(h=>h.k);if(sm==='shut'){if(ks.includes('up')&&ks.includes('down'))unlock()}else if(ks.length===1)signal(k)},sm==='shut'?1000:500)}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{const h=held[e.pointerId];if(h){clearTimeout(h.t);delete held[e.pointerId]}});
+$('go2').onclick=()=>{$('start').hidden=true;play('boing');shut()};
+// his own taps in this game always get a friendly answer, and never move it on
+function sayTap(e){const b=e.target.closest('.truck,#wall');if(!b||sayBusy)return;const c=b.id?'no':'toot';b.classList.remove(c);void b.offsetWidth;b.classList.add(c);play(b.id?'boing':style('say')==='train'?'choo':'horn')}
+$('trucks').onclick=e=>{if(sm){sayTap(e);return}const b=e.target.closest('.truck');if(!b||busy)return;b.dataset.w===cur?right(b):wrong(b)};
+$('say').onclick=()=>{if(!busy)say()};
+$('win').onclick=()=>{if($('next').style.visibility==='')sm?sayRound():round()};
+// Each session opens with the mole waving and saying what to do. A tap skips it. Coming back after 10 minutes is a new session
+let last=0,skip=null;addEventListener('pointerdown',()=>{last=Date.now()});
+const hello=async t=>{G.classList.add('hello');$('trucks').innerHTML='';look(innerWidth/2,innerHeight/2);$('hi').textContent=S.name?`Hi, ${S.name}!`:'Hi!';$('hi').style.fontSize=S.name.length>5?`calc(clamp(22px,5vmin,46px)*${Math.max(.45,9/(S.name.length+4))})`:'';
+  const v=style(tm?'sent':'word');if(tm&&N)await nap(500);await Promise.race([luke(`Let's play word ${v}s! Touch the ${v} with the word${tm?'s':''} I say.`,tm?(v==='train'?'hellotrain':'hello_st'):v==='train'?'hello_wt':'hello').then(()=>nap(200)),new Promise(r=>skip=r)]);skip=null;if(t===turn)hush();G.classList.remove('hello');if(t===turn)round()};
+let met=false,metT=false;
+$('go3').onclick=()=>{tm=true;recent=[];G.classList.add('train');N?.wide?.(true);$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(metT)play(style('sent')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{metT=true;if(N||!S.name){A.src=AUDIO.boing;A.play().then(()=>{},()=>{})}hello(t)}};
+$('go').onclick=()=>{recent=[];$('start').hidden=true;G.hidden=false;busy=true;const t=++turn;if(met)play(style('word')==='train'?'choo':'horn').then(()=>{if(t===turn)round()});else{met=true;hello(t)}};
+G.addEventListener('click',e=>{if(skip&&!e.target.closest('#home'))skip()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(last&&Date.now()-last>6e5){met=metT=false;if(!G.hidden){$('win').hidden=true;$('home').click()}}});
+$('home').onclick=()=>{turn++;if(skip)skip();hush();busy=true;mood('');clearTimeout(i1);clearTimeout(i2);clearTimeout(shutT);if(sm){sm='';keys(0)}if(tm){tm=false;N?.wide?.(false)}G.classList.remove('wait','sayit','hello','train','four');cur='';calm=false;G.hidden=true;$('start').hidden=false};
+const NM={3:'2 and 3 letters',4:'4 letters',5:'5 letters',6:'6 or more letters'};
+$('list').innerHTML=Object.keys(NM).map(g=>`<section><b>${NM[g]}</b><div>${BUILT.filter(w=>len(w)===+g).map(w=>`<label><input type="checkbox" id="w-${w}" value="${w}"><span>${w}</span></label>`).join('')}</div></section>`).join('');
+// Words for the child: he or she once chosen, and "your child" until then
+const P=k=>({boy:{He:'He',he:'he',him:'him',his:'his'},girl:{He:'She',he:'she',him:'her',his:'her'}}[S.sex]||{He:'Your child',he:'your child',him:'your child',his:'your child\u2019s'})[k];
+const show=()=>{
+  document.querySelectorAll('.p').forEach(e=>e.textContent=P(e.dataset.p));
+  $('nm').value=S.name;$('snd').value=S.snd;for(const e of $('sex').querySelectorAll('input'))e.checked=e.value===S.sex;
+  for(const k in S.st)for(const e of $('st-'+k).querySelectorAll('input'))e.checked=e.value===style(k);
+  $('m-'+S.mode).checked=true;$('autoBox').hidden=S.mode!=='auto';$('meBox').hidden=S.mode==='auto';
+  const L=LV[S.lvl],m=Math.max(...Object.keys(L[1]));$('now').textContent=`${P('He')} is on level ${S.lvl+1} of ${LV.length}: ${L[0]} choices, words of up to ${m>5?'9':m} letters.`;
+  $('ch-'+S.ch).checked=true;$('lv-'+S.lv).checked=true;for(const g in NM)$('len-'+g).checked=S.lens.includes(+g);
+  const Q=TL[S.tl];$('tnow').textContent=`${P('He')} is on level ${S.tl+1} of ${TL.length}: ${Q[0]} choices, sentences of ${Q[1]===Q[2]?Q[1]:Q[1]+' to '+Q[2]} words.`;
+  BUILT.forEach(w=>$('w-'+w).checked=!S.off.includes(w))};
+const step=d=>{S.lvl=Math.max(0,Math.min(LV.length-1,S.lvl+d));S.run=0;S.slips=[];save();show()};
+const tstep=d=>{S.tl=Math.max(0,Math.min(TL.length-1,S.tl+d));S.trun=0;save();show()};$('teasier').onclick=()=>tstep(-1);$('tharder').onclick=()=>tstep(1);
+$('easier').onclick=()=>step(-1);$('harder').onclick=()=>step(1);
+$('mode').onchange=e=>{S.mode=e.target.value;save();show()};$('ch').onchange=e=>{S.ch=+e.target.value;save()};
+$('lens').onchange=()=>{S.lens=Object.keys(NM).filter(g=>$('len-'+g).checked).map(Number);if(!S.lens.length)S.lens=[3];save();show()};
+$('lvs').onchange=e=>{S.lv=e.target.value;save()};
+$('cred').textContent=BUILT.map(w=>w+': '+WORDS[w].by).join('. ')+'. Lettering: Andika by SIL, Open Font License. Links to every photo and license: github.com/pswiss/word-trucks';
+// Settings open only after a one-second hold, so he can't wander in
+let ht;const mo=$('more'),openSet=t=>{$('dlg').classList.remove('setup');$('dt').textContent='Settings';$('ok').textContent='Done';show();mine();tab(t||'kid');if(!$('dlg').open)$('dlg').showModal()};
+// The first start opens the same questions on one page
+const setup=()=>{$('dlg').classList.add('setup');$('dt').textContent='Set up the game';$('ok').textContent='Play';show();mine();for(const b of $('tabs').children)$('t-'+b.dataset.t).hidden=!['kid','games','lists'].includes(b.dataset.t);if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+$('dlg').addEventListener('close',()=>{S.setup=1;save();icons();hush()});$('again').onclick=setup;
+const clean=(e,n)=>e.value.replace(/[^\p{L}\p{M} .'\u2019-]/gu,'').replace(/\s+/g,' ').trim().slice(0,n);
+$('nm').oninput=()=>{S.name=clean($('nm'),16);save()};$('snd').oninput=()=>{S.snd=clean($('snd'),40);save()};
+for(const i of['nm','snd'])$(i).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('sex').onchange=e=>{S.sex=e.target.value;save();show()};
+for(const k in S.st)$('st-'+k).onchange=e=>{S.st[k]=e.target.value;save();icons()};
+$('hear').onclick=async()=>{const m=$('hmsg');m.textContent='';if(!S.name){m.textContent='Type a name first.';return}if(N&&!N.voice()){m.textContent='This phone has no English text-to-speech voice. Turn one on in the phone\u2019s settings, under text-to-speech.';return}await speak(`Hi, ${S.snd||S.name}! Let's play word ${style('word')}s!`,.95,1.35)};
+mo.onpointerdown=e=>{mo.classList.add('hold');ht=setTimeout(()=>{mo.classList.remove('hold');openSet()},900)};
+for(const n of['pointerup','pointerleave','pointercancel'])mo.addEventListener(n,()=>{clearTimeout(ht);mo.classList.remove('hold')});
+mo.onkeydown=e=>{if(e.key==='Enter')openSet()};mo.oncontextmenu=e=>e.preventDefault();
+const tab=n=>{for(const b of $('tabs').children){const on=b.dataset.t===n;b.setAttribute('aria-selected',on);$('t-'+b.dataset.t).hidden=!on;if(on)$('tabs').scrollLeft=b.offsetLeft-60}$('dlg').scrollTop=0};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+$('hwk').hidden=!N;$('tch').textContent=N?'Without the buttons':'The secret signals';
+$('how').textContent=N?'Paste the request into Claude. When the words come back, hold your finger on them, tap Share and choose Truck words. You can also copy them and paste them above.':'Paste the request into Claude, then copy the words that come back and paste them above.';
+$('list').onchange=()=>{S.off=[...S.off.filter(w=>!BUILT.includes(w)),...BUILT.filter(w=>!$('w-'+w).checked)];save()};
+// word lists
+const count=a=>{const s=a.filter(x=>x.w.includes(' ')).length,w=a.length-s,p=(n,t)=>n?[n+' '+t+(n===1?'':'s')]:[];return[...p(w,'word'),...p(s,'sentence')].join(', ')};
+let draft=null;const tell=m=>{$('msg').textContent=m;$('msg').hidden=!m};
+function preview(text){
+  draft=Lists.parse(text);const n=draft.words.length;tell('');$('prev').hidden=false;$('add').hidden=!n;
+  $('pvt').textContent=n?`${draft.name||'New set'}: ${count(draft.words)}`:'I found no words in that. Put a comma between words, like: pig 🐷, hen 🐔';
+  $('pvw').replaceChildren(...draft.words.map(x=>{const s=document.createElement('span');s.textContent=x.w+(x.img?' 🖼️':x.e?' '+x.e:'');return s}));
+  $('pvb').textContent=draft.bad.length?'Left out, because each item must be one word, or a sentence of three to seven words, with only letters: '+draft.bad.slice(0,8).join(', '):'';
+  $('own').open=true;if(N&&!N.voice()&&draft.words.some(x=>!x.say))tell('This phone has no English text-to-speech voice, so new words would be silent. Turn one on in the phone\'s settings, under text-to-speech.');
+  $('prev').scrollIntoView({block:'nearest'});
+}
+$('check').onclick=()=>{$('txt').blur();preview($('txt').value)};
+// Saves sets. One with the same name as before takes its place. A single new set is switched on; from a batch, the grown-up picks
+async function keep(a,lib){
+  let kept=true,added=0;const now=await Lists.all();
+  for(const d of a){if(!d.words.length)continue;const o=now.find(l=>l.name===(d.name||'New set'));
+    // a grown-up's own photos stay when a set is updated
+    if(o)for(const x of d.words){const y=o.words.find(z=>z.w===x.w);if(y?.own){x.img=y.img;x.own=1}}
+    kept=await Lists.put({id:o?.id||Date.now()-added,name:d.name||'New set',icon:d.icon||'',voices:d.voices||{},on:o?o.on:lib??a.length===1,rev:d.rev||'',words:d.words})&&kept;added++}
+  lists=await Lists.all();mix();mine();if(lib!==undefined&&kept)return;const n=added===1?`"${a.find(d=>d.words.length).name||'New set'}"`:`${added} word sets`;
+  tell(added?`Added ${n}.${added>1?' Switch on the ones you want.':''}${kept?'':' This device could not save them, so they will be gone when you close the game.'}`:'I could not find any words in that file. Pick a word set file, which ends in .json.');$('msg').scrollIntoView({block:'center'});
+}
+// The library of word sets. The app reads it from the game's public GitHub page, and only when a grown-up taps the button
+const LIB=N?'https://raw.githubusercontent.com/pswiss/word-trucks/main/':'library/';
+$('ld').textContent=N?'Free word sets from the Word trucks page on GitHub. This needs the internet. Nothing about your child is sent.':'Free word sets, ready to add.';
+const grab=async f=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const x=await fetch(LIB+f,{signal:c.signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(!x.ok)throw Error(x.status);return await x.json()}finally{clearTimeout(t)}};
+let busyLib=false;
+async function shop(){
+  if(busyLib)return;busyLib=true;$('shop').textContent='Looking\u2026';$('lmsg').textContent='';
+  let g=null;try{g=(await grab('index.json')).sets.filter(x=>/^sets\/[a-z0-9-]+\.json$/.test(x.file)&&typeof x.name==='string')}catch{}
+  busyLib=false;$('shop').textContent=g?'Look again':'See more sets';
+  if(!g){$('lib').replaceChildren();$('lmsg').textContent='I could not reach the word sets. Check the internet connection and try again.';return}
+  const mk=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+  const rows=g.map(x=>{const have=()=>lists.find(l=>l.name===x.name),b=mk('button',{className:'btn'}),lab=()=>{const h=have();b.textContent=!h?'Add':h.rev===x.rev?'Added':'Update';b.disabled=h?.rev===x.rev;b.setAttribute('aria-label',b.textContent+' '+x.name)};lab();
+    const get=async on=>{b.disabled=true;b.textContent='Adding\u2026';try{const d=Lists.parse(JSON.stringify(await grab(x.file)));if(!d.words.length)throw 0;d.rev=x.rev;await keep([d],on);lab();return true}catch{lab();b.disabled=false;$('lmsg').textContent=`I could not get "${x.name}". Check the internet connection and try again.`;return false}};
+    b.onclick=()=>{$('lmsg').textContent='';get(true)};
+    return{el:mk('div',{className:'set'},mk('em',{textContent:x.icon||'📄'}),mk('b',{},x.name,mk('small',{textContent:`${+x.words} words, ${+x.sentences} sentences, ${(x.bytes/1e6).toFixed(1)} MB`})),b),get,b}});
+  const all=mk('button',{className:'btn q',textContent:'Add them all'});all.onclick=async()=>{all.disabled=true;$('lmsg').textContent='';for(const r of rows)if(!r.b.disabled&&!await r.get(false))break;all.disabled=false;if(!$('lmsg').textContent)$('lmsg').textContent='All added. Switch on the ones you want at the top of this page.'};
+  $('lib').replaceChildren(...rows.map(r=>r.el),all);
+}
+$('shop').onclick=shop;
+$('file').onchange=async e=>{const f=[...e.target.files];let a=[];for(const x of f)if(x.size<6e7)a.push(...Lists.many(await x.text()));e.target.value='';if(f.length)keep(a)};
+$('add').onclick=async()=>{if(!draft?.words.length)return;const d=draft;draft=null;$('prev').hidden=true;$('txt').value='';await keep([d])};
+$('copy').onclick=async()=>{let ok=false;try{if(N){N.copy($('ask').textContent);ok=true}else{await navigator.clipboard.writeText($('ask').textContent);ok=true}}catch{}
+  if(!ok){const s=getSelection();s.selectAllChildren($('ask'))}$('copy').textContent=ok?'Copied':'Selected, now tap Copy';setTimeout(()=>$('copy').textContent='Copy this request',2500)};
+function mine(){
+  const box=$('mine');box.replaceChildren();$('bn').textContent=count([...BUILT,...TRAINS].map(w=>({w})));
+  const none=!lists.some(l=>l.on);$('bs').checked=S.base||none;$('base').classList.toggle('on',$('bs').checked);
+  const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+  for(const l of lists){
+    const ck=el('input',{type:'checkbox',className:'sw',checked:l.on});ck.onchange=async()=>{l.on=ck.checked;await Lists.put(l);if(!l.on&&!lists.some(x=>x.on)&&!S.base){S.base=true;save();tell('One set has to stay on, so Trucks and tools is back on.')}mix();mine()};
+    const de=el('details',{className:'late'},el('summary',{textContent:'See the words'}));
+    // pictures are only made when someone looks
+    de.ontoggle=()=>{if(!de.open||de.children.length>1)return;const ws=el('div',{className:'chips'});l.words.forEach((x,i)=>{const f=el('input',{type:'file',accept:'image/*'}),im=el('img',{alt:'',src:x.img||FIRST[x.w]?.img||Lists.pic(x,i).img});f.onchange=async()=>{const p=f.files[0]&&await shrink(f.files[0]);if(!p)return;x.img=p;x.own=1;im.src=p;await Lists.put(l);mix()};ws.append(el('label',{className:'w'},im,x.w,f))});
+      const rm=el('button',{className:'btn q',textContent:'Remove set'});rm.onclick=async()=>{if(rm.dataset.sure){await Lists.del(l.id);lists=await Lists.all();if(!lists.some(x=>x.on))S.base=true;save();mix();mine()}else{rm.dataset.sure=1;rm.textContent='Tap again to remove'}};
+      de.append(el('p',{textContent:'Tap a word to give it your own photo.'}),ws,rm)};
+    box.append(el('section',{className:'set'+(l.on?' on':'')},el('label',{},el('em',{textContent:l.icon||l.words.find(x=>x.e)?.e||'📄'}),el('b',{},l.name,el('small',{textContent:count(l.words)})),ck),de));
+  }
+}
+$('bs').onchange=()=>{if(!$('bs').checked&&!lists.some(l=>l.on)){$('bs').checked=true;tell('One set has to stay on. Switch on another one first.');return}S.base=$('bs').checked;save();mix();mine()};
+// photos are made small before they are saved
+const shrink=async f=>{try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.82)}catch{return''}};
+// a list shared to the app from another app
+window.nativeShared=()=>{const t=N?.shared();if(!t)return;if(!G.hidden||!$('win').hidden){$('win').hidden=true;$('home').click()}openSet('lists');const a=t.trim()[0]==='{'?Lists.many(t):[];if(a.length)keep(a);else preview(t)};
+// the play buttons appear once the saved sets are in, a moment after the start
+const rows=[$('go'),$('row')],seen=v=>rows.forEach(e=>e.style.visibility=v);seen('hidden');setTimeout(()=>seen(''),4000);
+Lists.all().then(l=>{lists=l;seen('');mix();mine();icons();if(!S.setup)setup();nativeShared()});
+$('ok').onclick=()=>$('dlg').close();
+$('reset').onclick=()=>{S.s={};S.n=0;S.lvl=0;S.run=0;S.slips=[];S.tl=S.trun=0;save();show();$('reset').textContent='Progress cleared';setTimeout(()=>{$('reset').innerHTML='Start <span class="p" data-p="his"></span> progress over';show()},2500)};
+document.addEventListener('gesturestart',e=>e.preventDefault());
+G.hidden=true;mix();icons();
+}</script></body></html>

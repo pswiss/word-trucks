@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><style name="T" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/sky</item></style><color name="sky">#7cc6ee</color></resources>
