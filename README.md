@@ -22,7 +22,7 @@ Never installed an app this way? No problem. It takes a couple of minutes, and I
 
 1. **On the phone your child will use**, tap the download link above.
 2. Your phone may say this kind of file can be harmful. It says that about every app that doesn't come from the Play Store. Tap **Download anyway** if you're happy to go on.
-3. When it finishes, tap **Open**. If you missed it, look in your **Downloads** folder for `word-trucks.apk`.
+3. Wait for it to finish. It's 74 MB, so Wi-Fi is best. Then tap **Open**. If you missed it, look in your **Downloads** folder for `word-trucks.apk`.
 4. Your phone may say it isn't allowed to install apps from here. Tap **Settings**, turn on **Allow from this source**, then go back.
 5. Tap **Install**, then **Open**. That's it!
 
@@ -168,6 +168,7 @@ To hand the game to another child, or just begin again, go to Settings, then **H
 
 - **No sound?** Turn up the volume while the game is open, and check the phone isn't connected to a speaker in another room.
 - **I don't say your child's name?** I learn it in the first few seconds. If I only say "Hi!", go to Settings, then **Child**, and tap **Hear Luke say it**.
+- **The download stops or fails?** The app is 74 MB, because my voice comes with it. Use Wi-Fi, keep the screen on, and open this page in Chrome, not inside another app such as Facebook or your email. If it stops partway, open Chrome's menu, tap **Downloads**, and tap the arrow to carry on. If that doesn't work, delete the unfinished file and download it again.
 - **It won't install?** Your phone needs Android 7 or newer.
 - **The word sets won't load?** Check the internet connection and tap **See more sets** again.
 
