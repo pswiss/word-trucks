@@ -98,16 +98,6 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 
 <img src="docs/img/luke-listen.png" align="right" width="170" alt="Luke cupping his ear to listen">
 
-## Teach me your child's name
-
-At first, your phone's own voice says your child's name, and I say the rest. I can learn to say it myself:
-
-1. Connect to Wi-Fi. My voice is a one-time download of 92 MB.
-2. Hold the **Hold for settings** button. Under **Child**, tap **Download Luke's voice**.
-3. Wait a moment while I practice. Then you'll hear me say hello.
-
-If I say it wrong, spell it the way it sounds, such as `shi vawn`, and tap **Hear Luke say it**. I'll also record any words you type in yourself. After the download, all of this works without the internet.
-
 ## A few tips from me
 
 - **Let them lead.** If they want to play twice and wander off, that's a fine day.
@@ -118,12 +108,12 @@ If I say it wrong, spell it the way it sounds, such as `shi vawn`, and tap **Hea
 
 ## Is it private?
 
-Yes. Your child's name and progress stay on your phone. The app goes online only to look for word sets on this page, and to download the sets you choose and my voice if you want it. The daily look can be switched off. When I learn a name, your phone does all the work itself. It never sends your child's name or progress.
+Yes. Your child's name and progress stay on your phone. The app goes online only to look for word sets on this page and to download the ones you choose. The daily look can be switched off. It never sends your child's name or progress.
 
 ## Something isn't working?
 
 - **No sound?** Turn up the volume while the game is open, and check the phone isn't connected to a speaker in another room.
-- **I don't say your child's name?** Your phone may not have an English voice turned on. Look in the phone's settings for **Text-to-speech**, or download my voice in the app's settings.
+- **I don't say your child's name?** Your phone may not have an English voice turned on. Look in the phone's settings for **Text-to-speech**.
 - **It won't install?** Your phone needs Android 7 or newer.
 - **The word sets won't load?** Check the internet connection and tap **See more sets** again.
 

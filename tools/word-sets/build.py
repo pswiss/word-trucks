@@ -1,7 +1,7 @@
 import json,base64,subprocess,os,soundfile as sf,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from sets import SETS
-O="/path/to/work/tts/out3/"
+O="/path/to/work/tts/out/"
 BUILTIN=set(sum(json.load(open("/path/to/work/groups.json")).values(),[]))|set("wet dog hot hat fat pig cat run bug hen bed the a is".split())
 def mp3(n):
     a,s=sf.read(O+n+".wav");a=np.concatenate([np.zeros(1200),a/abs(a).max()*.85,np.zeros(1200)]);t=f"/tmp/b_{n}.wav";sf.write(t,a,s)

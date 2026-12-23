@@ -12,7 +12,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
-import android.speech.tts.Voice;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,8 +41,6 @@ public class Main extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private volatile boolean ttsReady;
-    /** True when the phone's voice is a man's: then it is pitched up like Luke's. */
-    private volatile boolean lowVoice;
     /** True only while the "say it" game is open: then the volume buttons are the grown-up's secret signals. */
     private volatile boolean catchKeys;
     private String shared;
@@ -81,7 +78,7 @@ public class Main extends Activity {
                 }
                 String path = r.getUrl().getPath().substring(1);
                 try {
-                    return new WebResourceResponse(type(path), path.endsWith("jpg") || path.endsWith("woff2") || path.endsWith("wasm") || path.endsWith("bin") ? null : "utf-8",
+                    return new WebResourceResponse(type(path), path.endsWith("jpg") || path.endsWith("woff2") ? null : "utf-8",
                             getAssets().open(path));
                 } catch (IOException e) {
                     return null;
@@ -131,7 +128,6 @@ public class Main extends Activity {
             public void onInit(int status) {
                 if (status != TextToSpeech.SUCCESS) return;
                 int r = tts.setLanguage(Locale.US);
-                pickVoice();
                 ttsReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
             }
         });
@@ -156,23 +152,6 @@ public class Main extends Activity {
         web.loadUrl(ORIGIN + "index.html");
     }
 
-    /** Luke's recordings are a man's voice pitched up, so one of the phone's own male voices fits best, if it has one. */
-    private void pickVoice() {
-        try {
-            for (Voice v : tts.getVoices()) {
-                String n = v.getName().toLowerCase(Locale.US);
-                if (n.matches("en-us-x-(iom|iol|tpd)-.*") && !v.isNetworkConnectionRequired()
-                        && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
-                        && tts.setVoice(v) == TextToSpeech.SUCCESS) {
-                    lowVoice = true;
-                    return;
-                }
-            }
-        } catch (RuntimeException e) {
-            // some speech engines can't list their voices: keep the default one
-        }
-    }
-
     /** What the page can ask the phone to do. Only the packed page is ever loaded, so nothing else can reach this. */
     private class Bridge {
         @JavascriptInterface
@@ -182,7 +161,7 @@ public class Main extends Activity {
                 return;
             }
             tts.setSpeechRate(rate);
-            tts.setPitch(lowVoice ? pitch : 0.95f);
+            tts.setPitch(pitch);
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, String.valueOf(id));
         }
 
@@ -340,9 +319,6 @@ public class Main extends Activity {
     private static String type(String p) {
         if (p.endsWith("html")) return "text/html";
         if (p.endsWith("js")) return "text/javascript";
-        if (p.endsWith("txt")) return "text/plain";
-        if (p.endsWith("wasm")) return "application/wasm";
-        if (p.endsWith("bin")) return "application/octet-stream";
         if (p.endsWith("woff2")) return "font/woff2";
         return "image/jpeg";
     }

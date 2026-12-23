@@ -40,10 +40,6 @@ These are from Wikimedia Commons. Each was resized. The photos marked CC BY-SA s
 - The recordings were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache 2.0 text-to-speech model, and are released under CC0. The engine and horn sounds were made in code, and are CC0 too.
 - The title music was written for this game and made in code. It is CC0.
 
-- The voice that people can download in the app is the same model, in `voice/`: the 8-bit version from [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), cut into parts and otherwise unchanged, under the [Apache License 2.0](../licenses/Apache-2.0.txt). `game/voice/luke.bin` is part of its `am_fenrir` voice.
-- It runs on [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), copyright Microsoft Corporation, under the [MIT License](../licenses/MIT-onnxruntime.txt).
-- `game/voice/names.txt` is made from the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), copyright Carnegie Mellon University, under [its own license](../licenses/CMUdict.txt). The sounds were rewritten in the letters that the voice uses.
-
 ## Lettering
 
 [Andika](https://software.sil.org/andika/) by SIL International, under the [SIL Open Font License 1.1](../licenses/OFL-1.1.txt). It is made for new readers.
