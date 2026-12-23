@@ -138,7 +138,17 @@ You need the internet to add a set. After that, it works without it.
 
 **New sets find you.** About once a day, when you open the app, it looks here for new and updated sets. If there are any, the **More** button on the title screen gets an orange dot, and the settings button behind it says **Grown-ups: hold for new word sets**. Nothing downloads until you say so, and progress is kept. To look right away, go to **Word sets** and tap **Check for new words now**. To turn the daily look off, switch off **Check by itself** there.
 
-You can also make your own set. In **Word sets**, open **Make your own set** and type something like this:
+### Make your own set
+
+**[Open the word set maker](https://pswiss.github.io/word-trucks/maker/)**, on your phone or your computer. It's free, and it needs no account.
+
+1. Type your words and short phrases. Many get a picture by themselves. Tap a word to pick another one or use your own photo.
+2. Tap **Save the set file**. Do this on the phone that has the game, or send the file to it.
+3. In the game, tap **More**, hold **Hold for settings**, tap **Word sets**, then **Load word sets**, and pick your file.
+
+Your sets and photos stay in your browser, so keep the file if you want a copy. Made one that other families would like? Tap **Contact the owner on GitHub** on that page to send in your words. That needs a free GitHub account, and anyone can read what you post there.
+
+**In a hurry?** You can type a quick set right in the game. In **Word sets**, open **Make your own set** and write something like this:
 
 ```
 Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
