@@ -1,0 +1,46 @@
+// New install: the packed sets are there and switched on. Update from 3.10.2: old sets keep their switch and photos, and give way to their 1 and 2.
+// Needs the older sets: node tests/sets.cjs <folder with index.json, farm-animals.json, food.json and three-letters-1.json from commit 3c30b5d>
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),D=__dirname+'/../',OLD=process.argv[2];
+const T={html:'text/html',js:'text/javascript',jpg:'image/jpeg',woff2:'font/woff2',json:'application/json'};
+const srv=http.createServer((q,r)=>{const f=D+'game'+(q.url==='/'?'/index.html':q.url);try{let b=fs.readFileSync(f);/* the test looks inside the game's own block */if(f.endsWith('html'))b=b.toString().replace('<script>{','<script>').replace(/\n\}<\/script>/,'\n</script>');r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8141);
+(async()=>{const b=await chromium.launch(),bad=[];const t=(n,x)=>{console.log(x?'ok  ':'BAD ',n);if(!x)bad.push(n)};
+const page=async state=>{const p=await(await b.newContext({viewport:{width:360,height:800}})).newPage();p.on('pageerror',e=>bad.push('error '+e.message));
+ await p.route(u=>u.hostname==='raw.githubusercontent.com',r=>{const f=r.request().url().split('/main/')[1];r.fulfill({body:fs.readFileSync(D+f),contentType:'application/json',headers:{'access-control-allow-origin':'*'}})});
+ await p.addInitScript(s=>{if(s&&!localStorage.truckWords)localStorage.truckWords=s;HTMLMediaElement.prototype.play=function(){setTimeout(()=>this.dispatchEvent(new Event('ended')),5);return Promise.resolve()};window.Native={wide(){},hush(){},say:(w,r,pi,id)=>setTimeout(()=>nativeSpoken(id),5),voice:()=>true,keys(){},copy(){},shared:()=>''}},state&&JSON.stringify(state));return p};
+const look=p=>p.evaluate(async()=>({pack:S.pack,base:S.base,l:Object.fromEntries((await Lists.all()).map(l=>[l.name,l.on])),all:all.length,sent:Object.keys(SENT).length}));
+const ready=p=>p.waitForFunction(()=>typeof S!=="undefined"&&S.pack>0&&!unpacking&&document.querySelector('#mine .set'),null,{timeout:30000});
+const SIX=['Trucks and tools 1','Trucks and tools 2','Three letters 1','Three letters 2','Four letters 1','Four letters 2'];
+// a new install
+{const p=await page();const t0=Date.now();await p.goto('http://localhost:8141/');await ready(p);console.log('unpacked in',Date.now()-t0,'ms');let x=await look(p);
+ t('new install has the six sets, all on',SIX.every(n=>x.l[n]===true)&&Object.keys(x.l).length===6&&!x.base);t('words '+x.all+', phrases '+x.sent,x.all>220&&x.sent>190);
+ const o=await p.evaluate(()=>{const three=all.filter(w=>w.length===3),A=lists.find(l=>l.name==='Three letters 1').words.map(x=>x.w).filter(w=>!w.includes(' ')),B=lists.find(l=>l.name==='Three letters 2').words.map(x=>x.w).filter(w=>!w.includes(' ')),T=new Set(lists.filter(l=>/^Trucks/.test(l.name)).flatMap(l=>l.words.map(x=>x.w)));const a=A.filter(w=>!T.has(w)),z=B.filter(w=>!T.has(w));const gone=[...a,...z].filter(w=>!three.includes(w));if(gone.length)return 'missing '+gone;const x=Math.max(...a.map(w=>three.indexOf(w))),y=Math.min(...z.map(w=>three.indexOf(w)));return[x<y,three[x],three[y]].join()});t('words of set 1 come before set 2 '+o,/^true/.test(o));
+ t('early phrases leave out set 2',await p.evaluate(()=>{const s=S.tl;S.tl=1;const f=tpool()[0];S.tl=s;return f.length>9&&f.every(k=>!SENT[k].late)}));
+ await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog'))if(d.open)d.close();S.setup=S.tour=S.duo=1;save()});await p.reload();await ready(p);await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog'))if(d.open)d.close();openSet('lists')});await p.waitForTimeout(400);
+ const L=await p.$$eval('#mine>.set>label b',e=>e.map(x=>x.innerText.replace(/\n/g,' | ')));t('groups '+L.join('; '),L.length===3&&/^Trucks/.test(L[0]));await p.screenshot({path:'/tmp/sets_1.png',fullPage:false});
+ await p.click('#mine>.set>>nth=1>>details>summary');await p.waitForTimeout(150);await p.locator('#mine>.set>>nth=1').scrollIntoViewIfNeeded();await p.screenshot({path:'/tmp/sets_2.png'});
+ await p.click('#mine>.set>>nth=1>>.sub>>nth=1>>.sw');await p.waitForTimeout(500);x=await look(p);t('one switch turns off just set 2',x.l['Three letters 2']===false&&x.l['Three letters 1']===true);
+ t('its group stays open',await p.evaluate(()=>document.querySelectorAll('#mine>.set')[1].querySelector('details').open));await p.screenshot({path:'/tmp/sets_3.png'});
+ await p.click('#mine>.set>>nth=1>>label>>nth=0>>.sw');await p.waitForTimeout(500);x=await look(p);t('group switch turns off both',!x.l['Three letters 1']&&!x.l['Three letters 2']);
+ await p.click('#mine>.set>>nth=1>>label>>nth=0>>.sw');await p.waitForTimeout(500);x=await look(p);t('group switch turns on both',x.l['Three letters 1']&&x.l['Three letters 2']);
+ await p.click('#mine>.set>>nth=1>>label>>nth=0>>.sw');await p.waitForTimeout(400);await p.click('#mine>.set>>nth=2>>label>>nth=0>>.sw');await p.waitForTimeout(400);await p.click('#mine>.set>>nth=0>>label>>nth=0>>.sw');await p.waitForTimeout(400);x=await look(p);t('the last group stays on',x.l['Trucks and tools 1']&&/has to stay on/.test(await p.textContent('#msg')));
+ await p.click('#mine>.set>>nth=0>>details>summary');await p.click('#leave>summary');await p.click('#w-truck');await p.waitForTimeout(200);t('a word can be left out',await p.evaluate(()=>S.off.includes('truck')&&!!document.getElementById('w-robot')));
+ await p.click('#shop');await p.waitForFunction(()=>document.querySelectorAll('#lib .set').length>0);const R=await p.$$eval('#lib .set',e=>e.map(x=>x.innerText.replace(/\n+/g,' | ')));t('library has '+R.length+' rows: '+R[3],R.length===13&&/Added/.test(R[0]));await p.locator('#lib').scrollIntoViewIfNeeded();await p.screenshot({path:'/tmp/sets_4.png'});
+ await p.click('#lib .set>>nth=3>>button');await p.waitForFunction(()=>/Added/.test(document.querySelectorAll('#lib .set')[3].innerText),null,{timeout:20000});x=await look(p);t('adding a group adds its 1 and 2',x.l['Farm animals 1']&&x.l['Farm animals 2']);
+ t('no side scroll',await p.evaluate(()=>scr.scrollWidth<=scr.clientWidth));
+ await p.reload();await p.waitForTimeout(1500);x=await look(p);t('sets stay as they were after a restart',Object.keys(x.l).length===8&&x.l['Four letters 1']===false);
+ await p.evaluate(async()=>{for(const l of await Lists.all())if(l.name==='Four letters 2')await Lists.del(l.id)});await p.reload();await p.waitForTimeout(1500);x=await look(p);t('a removed set stays removed',!('Four letters 2' in x.l));await p.context().close()}
+// an update
+{const I=JSON.parse(fs.readFileSync(OLD+'/index.json')).sets,known=Object.fromEntries(I.map(x=>[x.name,x.rev]));
+ const p=await page({setup:1,tour:1,duo:1,vask:1,voice:3,base:true,auto:true,known,chk:Date.now(),off:['up'],s:{van:3}});
+ // the older sets are put in before the app starts
+ await p.route('http://localhost:8141/empty',r=>r.fulfill({body:'<script src="/lists.js"></script>',contentType:'text/html'}));await p.goto('http://localhost:8141/empty');
+ for(const[f,on]of[['farm-animals',true],['food',false],['three-letters-1',false]])await p.evaluate(async([j,on,rev,id])=>{const d=Lists.parse(j);if(d.name==='Farm animals'){d.words[0].img='data:image/jpeg;base64,AAAA';d.words[0].own=1}await Lists.put({id,name:d.name,icon:d.icon,voices:d.voices,on,rev,words:d.words})},[fs.readFileSync(OLD+'/'+f+'.json','utf8'),on,known[I.find(x=>x.file.endsWith('/'+f+'.json')).name],f.length+Date.now()]);
+ await p.evaluate(()=>{const s=JSON.parse(localStorage.truckWords);s.pack=0;localStorage.truckWords=JSON.stringify(s)});
+ await p.goto('http://localhost:8141/');await ready(p);let x=await look(p);console.log(JSON.stringify(x.l));
+ t('update adds the missing sets, on',['Trucks and tools 1','Trucks and tools 2','Three letters 2','Four letters 1','Four letters 2'].every(n=>x.l[n]));t('a set that was off stays off',x.l['Three letters 1']===false);t('older sets stay until their 1 and 2 arrive',x.l['Farm animals']===true&&x.l.Food===false);
+ t('the refreshed set has the new words',await p.evaluate(()=>lists.find(l=>l.name==='Three letters 1').words.some(x=>x.w==='jam')));t('progress is kept',await p.evaluate(()=>S.s.van===3&&S.off.includes('up')));
+ await p.evaluate(async()=>{await upCheck(true)});const P=await p.evaluate(()=>pending().map(x=>x.name).join(', '));t('offers only what this family has: '+P,P==='Farm animals 1, Farm animals 2, Food 1, Food 2');
+ await p.evaluate(()=>openSet('lists'));await p.waitForTimeout(300);await p.screenshot({path:'/tmp/sets_5.png'});await p.click('#upy');await p.waitForFunction(()=>/Done/.test(document.getElementById('msg').textContent),null,{timeout:30000});x=await look(p);
+ t('the older sets give way',!('Farm animals' in x.l)&&!('Food' in x.l)&&x.l['Farm animals 1']&&x.l['Farm animals 2']);t('a set that was off gives two that are off',x.l['Food 1']===false&&x.l['Food 2']===false);
+ t('a family photo moves along',await p.evaluate(()=>lists.some(l=>/^Farm/.test(l.name)&&l.words.some(x=>x.own&&/AAAA/.test(x.img)))));t('nothing left to offer',await p.evaluate(()=>upCheck(true).then(()=>!pending().length)));}
+console.log(bad.length?'PROBLEMS '+bad.join(' / '):'all good');await b.close();srv.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

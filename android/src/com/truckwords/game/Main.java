@@ -360,6 +360,7 @@ public class Main extends Activity {
         if (p.endsWith("html")) return "text/html";
         if (p.endsWith("js")) return "text/javascript";
         if (p.endsWith("txt")) return "text/plain";
+        if (p.endsWith("json")) return "application/json";
         if (p.endsWith("wasm")) return "application/wasm";
         if (p.endsWith("bin")) return "application/octet-stream";
         if (p.endsWith("woff2")) return "font/woff2";

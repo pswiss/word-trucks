@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs');
 const T={html:'text/html',js:'text/javascript',jpg:'image/jpeg',woff2:'font/woff2'};
-const srv=http.createServer((q,r)=>{const f=__dirname+'/../game'+(q.url==='/'?'/index.html':q.url);try{let b=fs.readFileSync(f);if(f.endsWith('html'))b=b.toString().replace('--st:env(safe-area-inset-top,0px)','--st:44px');r.writeHead(200,{'content-type':T[f.split('.').pop()]});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8131);
+const srv=http.createServer((q,r)=>{const f=__dirname+'/../game'+(q.url==='/'?'/index.html':q.url);try{let b=fs.readFileSync(f);if(f.endsWith('html'))b=b.toString().replace('--st:env(safe-area-inset-top,0px)','--st:44px');r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/json'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8131);
 eval(fs.readFileSync(__dirname+'/../game/words.js','utf8').replace('const WORDS','globalThis.WORDS'));const all=Object.keys(WORDS);
 (async()=>{const b=await chromium.launch();const bad=[];
 const open=async(init,w,h)=>{const p=await(await b.newContext({viewport:{width:w,height:h}})).newPage();p.on('pageerror',e=>bad.push(e.message));

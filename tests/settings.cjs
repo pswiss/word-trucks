@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs');
 const T={html:'text/html',js:'text/javascript',jpg:'image/jpeg',woff2:'font/woff2'};
-const srv=http.createServer((q,r)=>{const f=__dirname+'/../game'+(q.url==='/'?'/index.html':q.url);try{const b=fs.readFileSync(f);r.writeHead(200,{'content-type':T[f.split('.').pop()]});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8140);
+const srv=http.createServer((q,r)=>{const f=__dirname+'/../game'+(q.url==='/'?'/index.html':q.url);try{const b=fs.readFileSync(f);r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/json'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8140);
 (async()=>{const b=await chromium.launch();
 await Promise.all([['ph',360,800,1],['la',800,360,1],['ip',1180,820,0],['pp',820,1180,0]].map(async([n,w,h,nat])=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true});const p=await c.newPage(),er=[],ok=[];const t=(x,y)=>(y?ok:er).push(x);p.on('pageerror',e=>er.push(e.message));p.on('dialog',d=>{er.push('dialog');d.dismiss()});
  await p.addInitScript(nat=>{if(!localStorage.truckWords)localStorage.truckWords='{"setup":1,"tour":1,"duo":1,"vask":1}';window.LOG=[];window.SPOKE=[];const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){LOG.push(Object.keys(AUDIO).find(k=>AUDIO[k]===this.src));return o.call(this)};
@@ -25,9 +25,9 @@ await Promise.all([['ph',360,800,1],['la',800,360,1],['ip',1180,820,0],['pp',820
  await p.evaluate(()=>hubgo.click());const bx=await p.locator('#more').boundingBox();await p.mouse.move(bx.x+9,bx.y+9);await p.mouse.down();await p.waitForTimeout(1000);await p.mouse.up();t('hold opens settings',await p.evaluate(()=>dlg.open));await p.screenshot({path:`/tmp/x_${n}_4.png`});
  if(nat){await p.evaluate(()=>{ok.click();SH='Farm animals: pig 🐷, hen 🐔, cow 🐄, dog 🐶, <img src=x onerror=alert(1)>, sheep 🐑, up';nativeShared()})}else{await p.click('[data-t=lists]');await p.click('#own>summary');await p.fill('#txt','Farm animals: pig 🐷, hen 🐔, cow 🐄, dog 🐶, sheep 🐑, up');await p.click('#check')}
  await p.waitForTimeout(150);await p.screenshot({path:`/tmp/x_${n}_5.png`});await p.click('#add');await p.waitForTimeout(300);
- await p.setInputFiles('#file',{name:'l.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({name:'Two',words:[{word:'bee',emoji:'🐝'},{word:'duck',img:'data:image/svg+xml,x'}]}))});await p.waitForTimeout(200);t('file added '+await p.textContent('#msg'),/Added "Two"/.test(await p.textContent('#msg')));await p.waitForTimeout(300);
- await p.click('#mine .set >> nth=0 >> summary');await p.waitForTimeout(150);
- await p.setInputFiles('#mine .set >> nth=0 >> .w input >> nth=0',__dirname+'/../game/img/mud.jpg');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_6.png`});
+ await p.setInputFiles('#file',{name:'l.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({name:'Two',words:[{word:'bee',emoji:'🐝'},{word:'duck',img:'data:image/svg+xml,x'}]}))});await p.waitForFunction(()=>/Two/.test(msg.textContent),null,{timeout:9000});t('file added '+await p.textContent('#msg'),/Added "Two"/.test(await p.textContent('#msg')));await p.waitForTimeout(300);
+ await p.click('#mine .set:has-text("Two") >> summary');await p.waitForTimeout(150);
+ await p.setInputFiles('#mine .set:has-text("Two") >> .w input >> nth=0',__dirname+'/../game/img/mud.jpg');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_6.png`});
  if(n==='ph'){await p.click('#copy');t('copy',await p.evaluate(()=>/farm animals/.test(COPIED)))}
  for(const q of['kid','games','lists','play','sayt','about']){await p.evaluate(q=>document.querySelector(`[data-t=${q}]`).click(),q);t(q+' no side scroll',await p.evaluate(()=>scr.scrollWidth<=scr.clientWidth));if(n==='ph')await p.screenshot({path:`/tmp/x_ph_${q}.png`})}
  await p.reload();await p.waitForTimeout(400);t('lists kept '+await p.evaluate(()=>Object.keys(WORDS).length),await p.evaluate(()=>'pig' in WORDS&&'bee' in WORDS&&/jpeg/.test(WORDS.bee.img)));

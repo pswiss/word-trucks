@@ -12,7 +12,7 @@ There are no ads, no accounts and nothing to buy.
 
 ### [⬇️ Download the app for Android](https://github.com/pswiss/word-trucks/raw/main/word-trucks.apk)
 
-It's about 73 MB, because my voice is packed inside. Wi-Fi is best.
+It's about 88 MB, because my voice and the first word sets are packed inside. Wi-Fi is best.
 
 <img src="docs/img/luke-wave.png" align="right" width="170" alt="Luke waving">
 
@@ -22,7 +22,7 @@ Never installed an app this way? No problem. It takes a couple of minutes, and I
 
 1. **On the phone your child will use**, tap the download link above.
 2. Your phone may say this kind of file can be harmful. It says that about every app that doesn't come from the Play Store. Tap **Download anyway** if you're happy to go on.
-3. Wait for it to finish. It's 74 MB, so Wi-Fi is best. Then tap **Open**. If you missed it, look in your **Downloads** folder for `word-trucks.apk`.
+3. Wait for it to finish. It's 88 MB, so Wi-Fi is best. Then tap **Open**. If you missed it, look in your **Downloads** folder for `word-trucks.apk`.
 4. Your phone may say it isn't allowed to install apps from here. Tap **Settings**, turn on **Allow from this source**, then go back.
 5. Tap **Install**, then **Open**. That's it!
 
@@ -128,14 +128,19 @@ Tap **More** on the first screen.
 
 ## More words
 
-The game comes with trucks and tools. There are fourteen more sets to add.
+The game comes with three groups of words, all switched on:
 
-- **Four big picture sets, with a truck in almost every picture.** *Three letters 1* and *2* have 100 short words such as "sun" and "pig". Start with the first one: most of its words begin with a sound you can stretch, like "mmman", which makes them easier to read. *Four letters 1* has words such as "duck" and "jump", and *Four letters 2* has trickier ones such as "cake" and "boat". Every word also turns up in a short phrase, such as "the fox is on the log", for **Find the phrase**.
-- **Ten themed sets, with at least 40 words each:** farm animals, zoo animals, bugs and garden, food, clothes, my body, at home, things that go, sky and weather, and sea animals.
+- **Trucks and tools,** such as "van", "digger" and "toolbox".
+- **Three letters,** with 100 short words such as "sun" and "pig".
+- **Four letters,** with 100 words such as "duck", "jump" and "cake".
+
+You can add **ten themes** too: farm animals, zoo animals, bugs and garden, food, clothes, my body, at home, things that go, sky and weather, and sea animals.
+
+**Every group has a set 1 and a set 2.** Set 1 is easier. Set 2 has longer or trickier words, and the game brings those in as your child gets better. A theme has at least 40 words and 40 short phrases in each set. The phrases mix in three and four letter words, such as "the cow is in the barn", for **Find the phrase**.
 
 1. Tap **More**, hold the **Hold for settings** button, then tap **Word sets**.
 2. Tap **See more sets**, then **Add** next to the ones you like, or **Add them all**.
-3. Use the switches to choose which sets to play. Mix as many as you want.
+3. Use the switches to choose which groups to play. Mix as many as you want. Tap **Choose 1 or 2** to switch on just the easier or the harder set.
 
 You need the internet to add a set. After that, it works without it.
 
@@ -181,7 +186,7 @@ To hand the game to another child, or just begin again, go to Settings, then **H
 
 - **No sound?** Turn up the volume while the game is open, and check the phone isn't connected to a speaker in another room.
 - **I don't say your child's name?** I learn it in the first few seconds. If I only say "Hi!", go to Settings, then **Child**, and tap **Hear Luke say it**.
-- **The download stops or fails?** The app is 74 MB, because my voice comes with it. Use Wi-Fi, keep the screen on, and open this page in Chrome, not inside another app such as Facebook or your email. If it stops partway, open Chrome's menu, tap **Downloads**, and tap the arrow to carry on. If that doesn't work, delete the unfinished file and download it again.
+- **The download stops or fails?** The app is 88 MB, because my voice and the first word sets come with it. Use Wi-Fi, keep the screen on, and open this page in Chrome, not inside another app such as Facebook or your email. If it stops partway, open Chrome's menu, tap **Downloads**, and tap the arrow to carry on. If that doesn't work, delete the unfinished file and download it again.
 - **It won't install?** Your phone needs Android 7 or newer.
 - **The word sets won't load?** Check the internet connection and tap **See more sets** again.
 

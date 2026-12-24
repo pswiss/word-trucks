@@ -4,7 +4,7 @@ Everything here is free to share and to use, including commercially. Some of it 
 
 Some truck photos show company names and logos. The photo licenses don't cover those trademarks.
 
-## Photos in the built-in "Trucks and tools" set
+## Photos in the "Trucks and tools" sets
 
 These are from Wikimedia Commons. Each was resized. The photos marked CC BY-SA stay under that same license if you share or change them.
 
@@ -32,8 +32,8 @@ These are from Wikimedia Commons. Each was resized. The photos marked CC BY-SA s
 ## Drawings
 
 - Luke the mole, the trucks, the trains, the scenery and the tool drawings were made for this game. They are released into the public domain under [CC0 1.0](../licenses/CC0-1.0.txt).
-- The pictures in the sets Three letters 1 and 2 and Four letters 1 and 2, and the words added to the ten themed sets in December 2026, were drawn for this game. The drawn parts are CC0. Many also include Noto Emoji, copyright Google LLC, drawn with the Noto Color Emoji font, which is under the [SIL Open Font License 1.1](../licenses/OFL-1.1.txt). The lettering in them is Andika.
-- The pictures for the built-in phrases, for the words in, on, man, gas and fix, and for the first words and the phrases in the ten themed word sets use [Noto Emoji](https://github.com/googlefonts/noto-emoji), copyright Google LLC, under the [Apache License 2.0](../licenses/Apache-2.0.txt). The emoji were placed on backgrounds, resized and saved as JPEG. The backgrounds and layouts are CC0.
+- The pictures in the word sets, except for the photos listed above, were drawn for this game. The drawn parts are CC0. Many also include Noto Emoji, copyright Google LLC, drawn with the Noto Color Emoji font, which is under the [SIL Open Font License 1.1](../licenses/OFL-1.1.txt). The lettering in them is Andika.
+- The pictures for the built-in phrases, for the words in, on, man, gas and fix, and for some of the words and phrases in the ten themes use [Noto Emoji](https://github.com/googlefonts/noto-emoji), copyright Google LLC, under the [Apache License 2.0](../licenses/Apache-2.0.txt). The emoji were placed on backgrounds, resized and saved as JPEG. The backgrounds and layouts are CC0.
 
 ## Words and voices
 

@@ -2,130 +2,238 @@
  "version": 1,
  "sets": [
   {
+   "file": "sets/trucks-and-tools-1.json",
+   "name": "Trucks and tools 1",
+   "icon": "🚚",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 2747523,
+   "rev": "339f5040e0"
+  },
+  {
+   "file": "sets/trucks-and-tools-2.json",
+   "name": "Trucks and tools 2",
+   "icon": "🚚",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3319893,
+   "rev": "117ddc4bff"
+  },
+  {
    "file": "sets/three-letters-1.json",
    "name": "Three letters 1",
    "icon": "🚚",
    "words": 50,
    "sentences": 30,
-   "bytes": 4374971,
-   "rev": "e4cafe408c"
+   "bytes": 3978363,
+   "rev": "3a94d33508"
   },
   {
    "file": "sets/three-letters-2.json",
    "name": "Three letters 2",
    "icon": "🚛",
    "words": 50,
-   "sentences": 29,
-   "bytes": 4176146,
-   "rev": "3d181ecc0e"
+   "sentences": 30,
+   "bytes": 4213642,
+   "rev": "d73ba3cdfc"
   },
   {
    "file": "sets/four-letters-1.json",
    "name": "Four letters 1",
    "icon": "🚜",
    "words": 50,
-   "sentences": 29,
-   "bytes": 4167466,
-   "rev": "d03364aad4"
+   "sentences": 30,
+   "bytes": 4178491,
+   "rev": "327206b537"
   },
   {
    "file": "sets/four-letters-2.json",
    "name": "Four letters 2",
-   "icon": "🚒",
+   "icon": "🏗️",
    "words": 50,
    "sentences": 30,
-   "bytes": 4266767,
-   "rev": "8a6a39cfc1"
+   "bytes": 4209566,
+   "rev": "b2124acc21"
   },
   {
-   "file": "sets/farm-animals.json",
-   "name": "Farm animals",
-   "icon": "🐷",
-   "words": 41,
-   "sentences": 6,
-   "bytes": 1801535,
-   "rev": "85f4eca680"
+   "file": "sets/farm-animals-1.json",
+   "name": "Farm animals 1",
+   "icon": "🐖",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3342160,
+   "rev": "3799cd6be5"
   },
   {
-   "file": "sets/zoo-animals.json",
-   "name": "Zoo animals",
+   "file": "sets/farm-animals-2.json",
+   "name": "Farm animals 2",
+   "icon": "🐖",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3367306,
+   "rev": "054582dc95"
+  },
+  {
+   "file": "sets/zoo-animals-1.json",
+   "name": "Zoo animals 1",
    "icon": "🦁",
-   "words": 41,
-   "sentences": 6,
-   "bytes": 1745962,
-   "rev": "8a59b900ea"
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3325737,
+   "rev": "82b3672178"
   },
   {
-   "file": "sets/bugs-and-garden.json",
-   "name": "Bugs and garden",
+   "file": "sets/zoo-animals-2.json",
+   "name": "Zoo animals 2",
+   "icon": "🦁",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3376855,
+   "rev": "6b9c06766c"
+  },
+  {
+   "file": "sets/bugs-and-garden-1.json",
+   "name": "Bugs and garden 1",
    "icon": "🐞",
-   "words": 41,
-   "sentences": 6,
-   "bytes": 1839868,
-   "rev": "a937b585b1"
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3304112,
+   "rev": "0f39aeccc1"
   },
   {
-   "file": "sets/food.json",
-   "name": "Food",
+   "file": "sets/bugs-and-garden-2.json",
+   "name": "Bugs and garden 2",
+   "icon": "🐞",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3277767,
+   "rev": "79d9e22dd3"
+  },
+  {
+   "file": "sets/food-1.json",
+   "name": "Food 1",
    "icon": "🍎",
-   "words": 45,
-   "sentences": 6,
-   "bytes": 2247987,
-   "rev": "dd670e5ac9"
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3613702,
+   "rev": "fb71cd8429"
   },
   {
-   "file": "sets/clothes.json",
-   "name": "Clothes",
+   "file": "sets/food-2.json",
+   "name": "Food 2",
+   "icon": "🍎",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3668869,
+   "rev": "e0ebd533d4"
+  },
+  {
+   "file": "sets/clothes-1.json",
+   "name": "Clothes 1",
    "icon": "👕",
-   "words": 42,
-   "sentences": 6,
-   "bytes": 1914712,
-   "rev": "6a54070fe1"
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3329165,
+   "rev": "7f0256b6ab"
   },
   {
-   "file": "sets/my-body.json",
-   "name": "My body",
-   "icon": "👀",
-   "words": 42,
-   "sentences": 6,
-   "bytes": 2036958,
-   "rev": "49980f5d5f"
+   "file": "sets/clothes-2.json",
+   "name": "Clothes 2",
+   "icon": "👕",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3526845,
+   "rev": "df7aca84d7"
   },
   {
-   "file": "sets/at-home.json",
-   "name": "At home",
+   "file": "sets/my-body-1.json",
+   "name": "My body 1",
+   "icon": "👃",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3337180,
+   "rev": "95a6468589"
+  },
+  {
+   "file": "sets/my-body-2.json",
+   "name": "My body 2",
+   "icon": "👃",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3338000,
+   "rev": "266c4b669a"
+  },
+  {
+   "file": "sets/at-home-1.json",
+   "name": "At home 1",
    "icon": "🏠",
-   "words": 45,
-   "sentences": 6,
-   "bytes": 1945356,
-   "rev": "890458a9dc"
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3401960,
+   "rev": "3873c25d32"
   },
   {
-   "file": "sets/things-that-go.json",
-   "name": "Things that go",
-   "icon": "🚀",
-   "words": 42,
-   "sentences": 6,
-   "bytes": 2203191,
-   "rev": "ddad140583"
+   "file": "sets/at-home-2.json",
+   "name": "At home 2",
+   "icon": "🏠",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3339724,
+   "rev": "6af403b5ca"
   },
   {
-   "file": "sets/sky-and-weather.json",
-   "name": "Sky and weather",
-   "icon": "🌈",
-   "words": 41,
-   "sentences": 6,
-   "bytes": 1771413,
-   "rev": "c47945aa2b"
+   "file": "sets/things-that-go-1.json",
+   "name": "Things that go 1",
+   "icon": "✈️",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3830963,
+   "rev": "350fd9e150"
   },
   {
-   "file": "sets/sea-animals.json",
-   "name": "Sea animals",
-   "icon": "🐳",
-   "words": 41,
-   "sentences": 6,
-   "bytes": 2215342,
-   "rev": "bc7d1eca9c"
+   "file": "sets/things-that-go-2.json",
+   "name": "Things that go 2",
+   "icon": "✈️",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 4049630,
+   "rev": "02d6383411"
+  },
+  {
+   "file": "sets/sky-and-weather-1.json",
+   "name": "Sky and weather 1",
+   "icon": "⛅",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3194036,
+   "rev": "31f8b5c3cd"
+  },
+  {
+   "file": "sets/sky-and-weather-2.json",
+   "name": "Sky and weather 2",
+   "icon": "⛅",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3394283,
+   "rev": "f50b5e2ecb"
+  },
+  {
+   "file": "sets/sea-animals-1.json",
+   "name": "Sea animals 1",
+   "icon": "🐙",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3675393,
+   "rev": "89b73a5ea0"
+  },
+  {
+   "file": "sets/sea-animals-2.json",
+   "name": "Sea animals 2",
+   "icon": "🐙",
+   "words": 40,
+   "sentences": 40,
+   "bytes": 3787383,
+   "rev": "08110b9aa0"
   }
  ]
 }

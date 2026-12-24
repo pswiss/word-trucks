@@ -3,8 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 
-ORDER = ["three-letters-1", "three-letters-2", "four-letters-1", "four-letters-2", "farm-animals", "zoo-animals", "bugs-and-garden", "food", "clothes", "my-body", "at-home",
-         "things-that-go", "sky-and-weather", "sea-animals"]
+ORDER = [f"{name}-{half}" for name in [
+    "trucks-and-tools", "three-letters", "four-letters", "farm-animals", "zoo-animals", "bugs-and-garden", "food", "clothes",
+    "my-body", "at-home", "things-that-go", "sky-and-weather", "sea-animals"] for half in (1, 2)]
 
 entries = []
 for path in Path("sets").glob("*.json"):
