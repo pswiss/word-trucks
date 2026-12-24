@@ -130,8 +130,8 @@ Tap **More** on the first screen.
 
 The game comes with trucks and tools. There are fourteen more sets to add.
 
-- **Four big picture sets, with a truck in almost every picture.** *Three letters 1* and *2* have 100 short words such as "sun" and "pig". Start with the first one: most of its words begin with a sound you can stretch, like "mmman", which makes them easier to read. *Four letters 1* has words such as "duck" and "jump", and *Four letters 2* has trickier ones such as "cake" and "boat".
-- **Ten themed sets:** farm animals, zoo animals, bugs and garden, food, clothes, my body, at home, things that go, sky and weather, and sea animals.
+- **Four big picture sets, with a truck in almost every picture.** *Three letters 1* and *2* have 100 short words such as "sun" and "pig". Start with the first one: most of its words begin with a sound you can stretch, like "mmman", which makes them easier to read. *Four letters 1* has words such as "duck" and "jump", and *Four letters 2* has trickier ones such as "cake" and "boat". Every word also turns up in a short phrase, such as "the fox is on the log", for **Find the phrase**.
+- **Ten themed sets, with at least 40 words each:** farm animals, zoo animals, bugs and garden, food, clothes, my body, at home, things that go, sky and weather, and sea animals.
 
 1. Tap **More**, hold the **Hold for settings** button, then tap **Word sets**.
 2. Tap **See more sets**, then **Add** next to the ones you like, or **Add them all**.
