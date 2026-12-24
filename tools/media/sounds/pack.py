@@ -2,9 +2,13 @@
 import sys;sys.argv=["x"]
 import json,base64,subprocess,soundfile as sf,numpy as np
 from table import *
+import os
+T4="/path/to/work/tts/out4/"
+def tidy(f): # the copy with a clean n or m, made by tail.py
+    g=T4+os.path.basename(f);return g if os.path.exists(g) else f
 s=24000;T=json.load(open("time.json"));A={}
 def mp3(f):
-    a,_=sf.read(f);sf.write("/tmp/pk.wav",np.concatenate([np.zeros(960),a,np.zeros(1200)]),s);subprocess.run(["ffmpeg","-v","error","-y","-i","/tmp/pk.wav","-ac","1","-b:a","48k","/tmp/pk.mp3"],check=True);return "data:audio/mpeg;base64,"+base64.b64encode(open("/tmp/pk.mp3","rb").read()).decode()
+    a,_=sf.read(tidy(f));sf.write("/tmp/pk.wav",np.concatenate([np.zeros(960),a,np.zeros(1200)]),s);subprocess.run(["ffmpeg","-v","error","-y","-i","/tmp/pk.wav","-ac","1","-b:a","48k","/tmp/pk.mp3"],check=True);return "data:audio/mpeg;base64,"+base64.b64encode(open("/tmp/pk.mp3","rb").read()).decode()
 for k in SOUNDS:
     if k!="qu":A["s_"+k]=mp3(f"out/s_{k}.wav")
 for w,(p,_) in T["y"].items():

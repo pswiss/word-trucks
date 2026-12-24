@@ -8,7 +8,7 @@
    "words": 14,
    "sentences": 6,
    "bytes": 706802,
-   "rev": "744c028c4b"
+   "rev": "3492b866ed"
   },
   {
    "file": "sets/zoo-animals.json",
@@ -17,7 +17,7 @@
    "words": 16,
    "sentences": 6,
    "bytes": 790777,
-   "rev": "dc3f4a5b39"
+   "rev": "79e63e68b3"
   },
   {
    "file": "sets/bugs-and-garden.json",
@@ -26,7 +26,7 @@
    "words": 14,
    "sentences": 6,
    "bytes": 727120,
-   "rev": "657bf256a1"
+   "rev": "b2280686f4"
   },
   {
    "file": "sets/food.json",
@@ -35,7 +35,7 @@
    "words": 16,
    "sentences": 6,
    "bytes": 884859,
-   "rev": "aeb63fc211"
+   "rev": "7862ccff2e"
   },
   {
    "file": "sets/clothes.json",
@@ -44,7 +44,7 @@
    "words": 16,
    "sentences": 6,
    "bytes": 757230,
-   "rev": "ba46237b53"
+   "rev": "3038ba2302"
   },
   {
    "file": "sets/my-body.json",
@@ -53,7 +53,7 @@
    "words": 15,
    "sentences": 6,
    "bytes": 684340,
-   "rev": "543ae5a6e4"
+   "rev": "15d74833cd"
   },
   {
    "file": "sets/at-home.json",
@@ -62,7 +62,7 @@
    "words": 16,
    "sentences": 6,
    "bytes": 736841,
-   "rev": "0b4b319bf1"
+   "rev": "ea11e8b6e5"
   },
   {
    "file": "sets/things-that-go.json",
@@ -71,7 +71,7 @@
    "words": 15,
    "sentences": 6,
    "bytes": 870902,
-   "rev": "b5cb20da26"
+   "rev": "73fe993dc6"
   },
   {
    "file": "sets/sky-and-weather.json",
@@ -80,7 +80,7 @@
    "words": 14,
    "sentences": 6,
    "bytes": 664858,
-   "rev": "8c069e8f5c"
+   "rev": "6296ad9cca"
   },
   {
    "file": "sets/sea-animals.json",
@@ -89,7 +89,7 @@
    "words": 14,
    "sentences": 6,
    "bytes": 847025,
-   "rev": "2605aef5e0"
+   "rev": "0733eaefe1"
   }
  ]
 }

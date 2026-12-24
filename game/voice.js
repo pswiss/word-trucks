@@ -51,6 +51,16 @@ const Voice=(()=>{
     const ids=[...ph].map(c=>VOCAB[c]).filter(x=>x!==undefined).slice(0,LAST);
     await open();try{return await ask({ids,style:new Float32Array(style,ids.length*1024,256),speed:speed/UP})}finally{off=setTimeout(close,60000)}}
   const trim=a=>{let i=a.findIndex(x=>Math.abs(x)>.012),j=a.length-1;while(j>0&&Math.abs(a[j])<=.012)j--;if(i<0)throw Error('silent');return a.subarray(Math.max(0,i-700),Math.min(a.length,j+2000))};
+  // After a last n or m comes a small puff of air that sounds like a d or t ("hend"). This fades the hum out just before it
+  function hum(a,ph){
+    if(!/[nmŋ][^a-zæɑɔəɛɜɪʊʌθðʃʒŋɡɹ]*$/i.test(ph))return a;
+    const h=120,w=360,f=1-Math.exp(-2*Math.PI*600/RATE),y=[0,0,0,0],l=new Float32Array(a.length),g=[];
+    for(let i=0;i<a.length;i++){let x=a[i];for(let k=0;k<4;k++)x=y[k]+=f*(x-y[k]);l[i]=x} // only the hum is this low
+    for(let i=0;i<a.length;i+=h){let e=0;for(let k=Math.max(0,i-w/2);k<Math.min(a.length,i+w/2);k++)e+=l[k]*l[k];g.push(Math.sqrt(e/w))}
+    const top=Math.max(...g),last=v=>{let i=g.length-1;while(i>0&&g[i]<=v)i--;return i},t0=last(.05*top),q=g.slice(Math.max(0,t0-24),Math.max(1,t0-8)).sort((x,y)=>x-y);
+    const end=Math.min(a.length,last(Math.max(.4*q[q.length>>1],.03*top))*h+360),n=Math.min(end,1200),b=a.slice(0,end);
+    for(let i=0;i<n;i++)b[end-n+i]*=.5+.5*Math.cos(Math.PI*i/n);
+    return b}
   // what follows the last pause: a word sounds better at the end of a sentence than alone
   function tail(a){const h=240,on=[];for(let i=0;i*h<a.length;i++){let m=0;for(let k=i*h;k<Math.min(a.length,i*h+h);k++)m=Math.max(m,Math.abs(a[k]));if(m>.015)on.push(i)}
     let g=0;for(let i=1;i<on.length;i++)if(on[i]-on[i-1]>=14)g=i;return g&&on.length-g>8?a.subarray(Math.max(0,on[g]*h-960)):null}
@@ -69,7 +79,7 @@ const Voice=(()=>{
     const u=new Uint8Array(b.buffer);let s='';for(let k=0;k<u.length;k+=8192)s+=String.fromCharCode(...u.subarray(k,k+8192));return'data:audio/wav;base64,'+btoa(s)}
   // one at a time
   const turn=f=>line=line.catch(()=>{}).then(f);
-  const name=text=>turn(async()=>{const p=await sounds(text);if(!p)throw Error('no sounds');return wav(await run(`hˈI, ${p}!`,.95))});
-  const word=text=>turn(async()=>{const p=await sounds(text);if(!p)throw Error('no sounds');let a=tail(await run(`ðə wˈɜɹd ɪz… ${p}.`,.8));a=trim(a||await run(p+'.',.75));return{say:wav(a),slow:wav(slow(a)),sec:Math.round(a.length*2/RATE/UP*100)/100}});
-  const sentence=text=>turn(async()=>{const D=await words();return wav(await run(text.toLowerCase().split(' ').map(w=>D.get(w)||stress(spell(w).join(''),true)).join(' ')+'.',.8))});
-  return{sounds,close,name,word,sentence}})();
+  const name=text=>turn(async()=>{const p=await sounds(text);if(!p)throw Error('no sounds');return wav(hum(await run(`hˈI, ${p}!`,.95),p))});
+  const word=text=>turn(async()=>{const p=await sounds(text);if(!p)throw Error('no sounds');let a=tail(await run(`ðə wˈɜɹd ɪz… ${p}.`,.8));a=hum(trim(a||await run(p+'.',.75)),p);return{say:wav(a),slow:wav(slow(a)),sec:Math.round(a.length*2/RATE/UP*100)/100}});
+  const sentence=text=>turn(async()=>{const D=await words();const p=text.toLowerCase().split(' ').map(w=>D.get(w)||stress(spell(w).join(''),true)).join(' ');return wav(hum(await run(p+'.',.8),p))});
+  return{sounds,close,name,word,sentence,hum}})();
