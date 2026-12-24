@@ -2,6 +2,42 @@
  "version": 1,
  "sets": [
   {
+   "file": "sets/three-letters-1.json",
+   "name": "Three letters 1",
+   "icon": "🚚",
+   "words": 50,
+   "sentences": 0,
+   "bytes": 2893217,
+   "rev": "77bb336d54"
+  },
+  {
+   "file": "sets/three-letters-2.json",
+   "name": "Three letters 2",
+   "icon": "🚛",
+   "words": 50,
+   "sentences": 0,
+   "bytes": 2730640,
+   "rev": "1cfc22f1f3"
+  },
+  {
+   "file": "sets/four-letters-1.json",
+   "name": "Four letters 1",
+   "icon": "🚜",
+   "words": 59,
+   "sentences": 0,
+   "bytes": 3251019,
+   "rev": "240d297d58"
+  },
+  {
+   "file": "sets/four-letters-2.json",
+   "name": "Four letters 2",
+   "icon": "🚒",
+   "words": 41,
+   "sentences": 0,
+   "bytes": 2277958,
+   "rev": "574329fa93"
+  },
+  {
    "file": "sets/farm-animals.json",
    "name": "Farm animals",
    "icon": "🐷",

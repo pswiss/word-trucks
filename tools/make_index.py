@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ORDER = ["farm-animals", "zoo-animals", "bugs-and-garden", "food", "clothes", "my-body", "at-home",
+ORDER = ["three-letters-1", "three-letters-2", "four-letters-1", "four-letters-2", "farm-animals", "zoo-animals", "bugs-and-garden", "food", "clothes", "my-body", "at-home",
          "things-that-go", "sky-and-weather", "sea-animals"]
 
 entries = []
