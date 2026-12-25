@@ -1,6 +1,6 @@
 exec(open("pack.py").read().split("SINGLE=")[0].replace('if k!="qu":','if k not in("qu","y","z"):'))
 import re,os
-for k in("y","z","qu"):A["s_"+k]=mp3(f"out/s_{k}.wav")
+for k in("y","z","qu","ng","igh","oi","uu"):A["s_"+k]=mp3(f"out/s_{k}.wav")
 for v in("truck","train"):
     for l in("l_let_","l_slet_"):A[l+v]=mp3(f"out/{l}{v}.wav")
 for w in "ant apple bat cat dog duck egg fox fish goat hat hen jet kite lion leaf moon nose ox octopus pig panda rain rocket tiger umbrella web box yo-yo zebra queen ship sheep chick cheese thumb tooth bee tree spoon train boat star corn fork cow".split():

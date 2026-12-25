@@ -67,16 +67,19 @@ I say a word, and your child taps the truck that carries it. When they get it, t
 
 If they tap a different one, I say "Oops!", my hat falls over my eyes, and we wait two seconds. Then they try again. Nobody loses.
 
+The other trucks get more alike as it gets harder, such as "map" and "man". Words that sound nearly the same, such as "hem" and "hen", never come together.
+
 ### 2. Sound train
 
 <img src="docs/img/game-sounds.png" width="420" alt="A train with one car for each sound: sh, i and p"> <img src="docs/img/game-syllables.png" width="420" alt="A train with one car for each syllable: trac and tor">
 
-Each car carries one sound, such as **m** or **sh**. Your child taps the cars. I make each sound, and the cars hook up. Then I say the sounds joined together, and off goes the train with a picture.
+Each car carries one sound, such as **m** or **sh**. Your child taps the cars. I make each sound, and the cars hook up. Then I say the sounds joined together, and off goes the train. When the picture and the word appear, I say each sound once more and then the word, as in "c, o, g, cog".
 
 - **There's nothing to get wrong.** I never ask for an answer.
 - **It leaves a little gap** before I say the word, and the gap grows as your child plays. If they jump in and say it first, great. If they don't, that's fine too.
-- **It starts short,** with words like "man". Words with "sh" and "ch" come later, then words like "truck".
+- **It starts with stretchy words,** like "sun" and "man". You can hold every sound in them, so they're the easiest to join. Words with "sh" and "ch" come later, then words like "truck".
 - **Tricky words come back.** If a word was hard in any game, it quietly turns up here again.
+- **New words travel.** A word they put together here, or in Build the word, comes up next in Find the word, and then in Say the word.
 - **The switch at the top** changes it to one car for each syllable, such as "trac" and "tor".
 - **Not tapping?** The yellow button does the next car for them.
 
@@ -90,7 +93,7 @@ A truck rolls in with a word on it. Your child says it out loud, and the truck d
 
 - **To start,** touch and hold the big padlock symbol on the screen for two seconds. It fills up green, then opens. A card reminds you which button does what. Until then, the road is closed, I say that we need a grown-up for this game, and I'm busy digging, so your child won't get stuck if they open it alone.
 - **Volume up:** they said it! The truck goes, and a picture appears. When the arrow shows, press volume up again for the next word.
-- **Volume down:** I sound the word out to help.
+- **Volume down:** I help, one step for each press. First I say the sounds, then the word stretched out, then the word.
 
 A Bluetooth selfie remote usually works as the volume up button, so you can sit back and look innocent.
 
@@ -168,7 +171,7 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 - **If they get stuck, just tell them.** No quizzing needed.
 - **Let them lead.** If they want to play twice and wander off, that's a fine day.
 - **It adjusts itself.** It gets harder after a few right answers and easier after a couple of misses. You can also choose the level in Settings.
-- **Tap the yellow button** to hear the word again.
+- **Tap the yellow button, or me,** to hear the word again.
 - **Not a fan of my music?** It only plays on the title screen. Tap the little note there to turn it off.
 - **Tap me.** I know eight tricks, and you never get the same one twice in a row.
 

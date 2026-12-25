@@ -12,9 +12,9 @@ const Lists=(()=>{
   // pairs that sound alike must never be offered together
   const SAME='sun son|see sea|to two too|blue blew|red read|right write|tail tale|pear pair bear bare|flower flour|eye i|one won|four for|ate eight|meat meet|deer dear|hair hare|sail sale|week weak|be bee|road rode|plane plain|rain reign|nose knows|not knot|new knew|hole whole|our hour|toe tow|wheel weal|brake break|bore boar|heel heal|male mail|made maid|piece peace|steel steal|ant aunt|rose rows|by buy bye|no know|night knight|horse hoarse|bean been|cell sell|sent cent scent|wood would|pie pi|tea tee|key quay|lone loan|root route|some sum|main mane'.split('|').map(x=>x.split(' '));
   const alike=(a,b)=>a===b||SAME.some(s=>s.includes(a)&&s.includes(b));
-  function near(w,more){
+  function near(w,more,n=4){
     const score=x=>{let n=x[0]===w[0]?2:0;for(let i=0;i<w.length;i++)if(x[i]===w[i])n+=1.5;else if(x.includes(w[i]))n+=.5;if(x.at(-1)===w.at(-1))n+=1;return n-Math.abs(x.length-w.length)*1.6};
-    return [...new Set([...BANK,...more])].filter(x=>!alike(x,w)).map(x=>[score(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(a=>a[1]);
+    return [...new Set([...BANK,...more])].filter(x=>!alike(x,w)).map(x=>[score(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1]);
   }
   const okImg=s=>typeof s==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
   const okSnd=s=>typeof s==='string'&&/^data:audio\/(mpeg|mp4|wav|ogg|webm)(;[\w=.-]+)?;base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';

@@ -11,6 +11,7 @@ The game is one plain web page, with no build step and no dependencies. The Andr
 | `maker/` | The word set maker, a web page for parents. It uses `game/lists.js`, so it accepts the same words as the app. GitHub Pages serves it, and `.nojekyll` makes Pages serve the files as they are. |
 | `tests/` | Browser tests with Playwright: `npm i playwright`, `npx playwright install chromium`, then `node tests/play.cjs` and `node tests/settings.cjs`. `tests/allsets.cjs` plays every word set, and `tests/sets.cjs` checks new installs and updates. |
 | `tools/make_index.py` | Rebuilds `index.json`. |
+| `tools/make_phonics.py` | Rebuilds `game/phonics.js`: which words sound alike, and the sounds in each word. Run it after adding words to a set that is packed in the app. |
 | `tools/word-sets/`, `tools/media/` | The scripts that made the pictures and voices. They are kept as a record: replace `/path/to/work` before running one. |
 
 ## Building the app

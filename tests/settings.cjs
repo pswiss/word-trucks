@@ -18,7 +18,8 @@ await Promise.all([['ph',360,800,1],['la',800,360,1],['ip',1180,820,0],['pp',820
  await p.waitForFunction(()=>document.querySelector('.sayit .truck'),null,{timeout:6000});await p.waitForTimeout(1000);await p.screenshot({path:`/tmp/x_${n}_2.png`});
  const w1=await p.evaluate(()=>document.querySelector('.truck').dataset.w);await p.click('.truck');await p.waitForTimeout(300);t('a tap does not advance',await p.evaluate(w=>win.hidden&&document.querySelector('.truck').dataset.w===w,w1));
  const sig=async k=>{if(nat)return p.evaluate(k=>nativeKey(k),k);await tl({type:'touchStart',touchPoints:[k==='up'?{x:w-20,y:20,id:1}:{x:20,y:h-20,id:1}]});await p.waitForTimeout(600);await tl({type:'touchEnd',touchPoints:[]})};
- await sig('down');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_3.png`});await p.waitForTimeout(2600);t('help says word '+await p.evaluate(()=>LOG.slice(-2).join()),await p.evaluate(w=>LOG.at(-1)===w&&win.hidden,w1));
+ await sig('down');await p.waitForTimeout(500);await p.screenshot({path:`/tmp/x_${n}_3.png`});await p.waitForTimeout(2600);t('help 1: the sounds '+await p.evaluate(()=>LOG.slice(-3).join()),await p.evaluate(()=>/^[sy]_/.test(LOG.at(-1))&&win.hidden));
+ await sig('down');await p.waitForTimeout(3200);t('help 2: the slow word',await p.evaluate(w=>LOG.at(-1)===w+'_slow',w1));await sig('down');await p.waitForTimeout(2000);t('help 3: the word',await p.evaluate(w=>LOG.at(-1)===w&&win.hidden,w1));
  await sig('up');await p.waitForFunction(()=>!win.hidden&&next.style.visibility==='',null,{timeout:9000});t('up shows picture',true);await sig('up');await p.waitForTimeout(1200);const w2=await p.evaluate(()=>win.hidden&&document.querySelector('.truck')?.dataset.w);t('next word '+w1+'>'+w2,w2&&w2!==w1);
  await p.click('#home');if(nat)t('keys off',await p.evaluate(()=>KEYS===false));
  // lists
