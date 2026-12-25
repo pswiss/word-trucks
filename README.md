@@ -14,9 +14,9 @@ There are no ads, no accounts and nothing to buy.
 
 It's about 88 MB, because my voice and the first word sets are packed inside. Wi-Fi is best.
 
-<img src="docs/img/luke-wave.png" align="right" width="170" alt="Luke waving">
-
 ## Putting it on your phone or tablet
+
+<img src="docs/img/luke-wave.png" align="right" width="170" alt="Luke waving">
 
 Never installed an app this way? No problem. It takes a couple of minutes, and I'll walk you through it. You need an Android phone or tablet.
 
@@ -83,9 +83,9 @@ Each car carries one sound, such as **m** or **sh**. Your child taps the cars. I
 - **The switch at the top** changes it to one car for each syllable, such as "trac" and "tor".
 - **Not tapping?** The yellow button does the next car for them.
 
-<img src="docs/img/luke-dig.png" align="right" width="170" alt="Luke with a shovel">
-
 ### 3. Say the word
+
+<img src="docs/img/luke-dig.png" align="right" width="170" alt="Luke with a shovel">
 
 This one needs you, and it has a secret.
 
@@ -163,9 +163,9 @@ Your sets and photos stay in your browser, so keep the file if you want a copy. 
 Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 ```
 
-<img src="docs/img/luke-listen.png" align="right" width="170" alt="Luke cupping his ear to listen">
-
 ## A few tips from me
+
+<img src="docs/img/luke-listen.png" align="right" width="170" alt="Luke cupping his ear to listen">
 
 - **Keep reading stories together.** Talking about a book gives your child words and ideas that no app can.
 - **If they get stuck, just tell them.** No quizzing needed.
@@ -174,6 +174,8 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 - **Tap the yellow button, or me,** to hear the word again.
 - **Not a fan of my music?** It only plays on the title screen. Tap the little note there to turn it off.
 - **Tap me.** I know eight tricks, and you never get the same one twice in a row.
+
+<br clear="both">
 
 ## Is it private?
 
