@@ -67,7 +67,7 @@ I say a word, and your child taps the truck that carries it. When they get it, t
 
 If they tap a different one, I say "Oops!", my hat falls over my eyes, and we wait two seconds. Then they try again. Nobody loses.
 
-The other trucks get more alike as it gets harder, such as "map" and "man". Words that sound nearly the same, such as "hem" and "hen", never come together.
+The other trucks get more alike as it gets harder, such as "map" and "man". On the top levels, they all start with the same letter. Words that sound nearly the same, such as "hem" and "hen", never come together.
 
 ### 2. Sound train
 
@@ -171,9 +171,8 @@ Pets: dog 🐶, cat 🐱, the cat is on the mat 🐱
 - **If they get stuck, just tell them.** No quizzing needed.
 - **Let them lead.** If they want to play twice and wander off, that's a fine day.
 - **It adjusts itself.** It gets harder after a few right answers and easier after a couple of misses. You can also choose the level in Settings.
-- **Tap the yellow button, or me,** to hear the word again.
+- **Tap me in any game** and I'll repeat myself: the word to find, or what to do. I also know eight tricks, and you never get the same one twice in a row.
 - **Not a fan of my music?** It only plays on the title screen. Tap the little note there to turn it off.
-- **Tap me.** I know eight tricks, and you never get the same one twice in a row.
 
 <br clear="both">
 
